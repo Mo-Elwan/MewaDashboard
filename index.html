@@ -465,6 +465,15 @@ footer{color:#384250}
 .ds-chip input{accent-color:#14573a;width:13px;height:13px;margin:0;cursor:pointer}
 .ds-chip-del{margin-inline-start:2px;font-size:13px;line-height:1;opacity:.75;padding:0 2px}
 .ds-chip-del:hover{opacity:1;color:#fde68a}
+.admin-lock-wrap{max-width:440px;margin:48px auto;padding:0 8px}
+.admin-lock-card{background:#fff;border:1px solid #d8ece1;border-radius:16px;padding:28px 24px;box-shadow:0 12px 32px rgba(6,25,16,.08);text-align:center}
+.admin-lock-icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#e8f5ee,#d1fae5);color:#14573a;display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px;border:1px solid #b8e0ca}
+.admin-pwd-wrap{position:relative;display:flex;align-items:center}
+.admin-pwd-wrap .admin-input{padding-inline-end:40px;text-align:center;letter-spacing:2px;font-size:15px;font-weight:700}
+.admin-pwd-toggle{position:absolute;inset-inline-end:8px;background:transparent;border:0;color:#4d5761;cursor:pointer;padding:4px;font-size:13px;line-height:1}
+.admin-pwd-toggle:hover{color:#14573a}
+.admin-lock-err{margin-top:10px;padding:8px 12px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:12px;font-weight:600;display:none}
+.admin-lock-err.show{display:block}
 .last\:border-b-0:last-child{border-bottom-width:0}
 .gap-x-2{column-gap:8px}
 .gap-x-6{column-gap:24px}
@@ -1037,36 +1046,64 @@ footer{color:#384250}
   <!-- PAGE 3: ZERO-CODE ADMIN CONTROL PANEL (لوحة تحكم الإدارة الكاملة)       -->
   <!-- ===================================================================== -->
   <main id="pageAdmin" class="hidden max-w-[1520px] mx-auto px-4 sm:px-6 py-6 space-y-5">
-    <!-- Admin Header Banner -->
-    <div class="naama-card p-5 naama-hero-bg text-white border-0">
-      <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded bg-white/15 border border-white/25 mb-1.5" data-i18n="adminBadge">إدارة بدون برمجة — Zero-Code DXP Admin</span>
-          <h2 class="text-xl font-bold text-white" data-i18n="adminPageTitle">لوحة تحكم الإدارة وتخصيص الداش بورد</h2>
-          <p class="text-xs text-emerald-100/90 mt-1" data-i18n="adminPageDesc">تحكّم كامل في ترتيب الأقسام، الأرقام والمؤشرات، إضافة حقول جديدة لأي قسم، تعديل مصادر المعلومات، مصفوفة ربط الفلاتر، وتصدير نسخة جاهزة للنشر بدون أي كود</p>
+    <!-- Admin Password Lock Screen -->
+    <div id="adminLockScreen" class="admin-lock-wrap">
+      <div class="admin-lock-card">
+        <div class="admin-lock-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="exportAdminJSON()" class="admin-btn bg-white/15 hover:bg-white/25 text-white border border-white/30" data-i18n="adminExportJson">تصدير JSON</button>
-          <button type="button" onclick="document.getElementById('adminImportInput').click()" class="admin-btn bg-white/15 hover:bg-white/25 text-white border border-white/30" data-i18n="adminImportJson">استيراد JSON</button>
-          <input id="adminImportInput" type="file" accept=".json,application/json" class="hidden" onchange="importAdminJSON(event)" />
-          <button type="button" onclick="exportStandaloneHTML()" class="admin-btn bg-[#fff8e1] hover:bg-[#ffefc0] text-[#5c3d00] border border-[#ecd9a0]" data-i18n="adminExportHtml">تصدير نسخة HTML جاهزة</button>
-          <button type="button" onclick="resetAdminConfig()" class="admin-btn bg-red-900/50 hover:bg-red-900/75 text-white border border-red-300/40" data-i18n="adminReset">استعادة الافتراضي</button>
-          <button type="button" onclick="switchPage('main')" class="admin-btn bg-white text-[#14573a] hover:bg-emerald-50" data-i18n="backToDashboard">معاينة اللوحة</button>
+        <h2 id="adminLockTitle" class="text-lg font-bold text-[#14573a]">دخول لوحة تحكم الإدارة</h2>
+        <p id="adminLockDesc" class="text-xs text-[#4d5761] mt-1 mb-4">يرجى إدخال كلمة المرور للمتابعة إلى إعدادات الداش بورد</p>
+        <div class="admin-pwd-wrap">
+          <input id="adminLockInput" type="password" class="admin-input" placeholder="••••" autocomplete="current-password" onkeydown="if(event.key==='Enter'){unlockAdminPanel();}" />
+          <button type="button" class="admin-pwd-toggle" onclick="toggleAdminPwdVisibility('adminLockInput', this)" aria-label="Show password">👁</button>
         </div>
+        <div id="adminLockErr" class="admin-lock-err"></div>
+        <div class="flex items-center justify-center gap-2 mt-4">
+          <button type="button" id="adminLockSubmitBtn" class="admin-btn admin-btn-primary" onclick="unlockAdminPanel()">دخول</button>
+          <button type="button" id="adminLockCancelBtn" class="admin-btn admin-btn-outline" onclick="switchPage('main')">العودة للوحة</button>
+        </div>
+        <p id="adminLockHint" class="text-[11px] text-[#6c737f] mt-4">كلمة المرور الافتراضية: <strong class="text-[#14573a]">1234</strong> — يمكنك تغييرها من تبويب «5. الهوية والإعدادات العامة»</p>
       </div>
     </div>
 
-    <!-- Admin 5-Tab Navigation -->
-    <div class="flex flex-wrap items-center gap-2" id="adminTabsBar">
-      <button type="button" data-admin-tab="sections" class="admin-tab is-active" onclick="switchAdminTab('sections')" data-i18n="adminTabSections">1. الأقسام وترتيب العرض</button>
-      <button type="button" data-admin-tab="kpis" class="admin-tab" onclick="switchAdminTab('kpis')" data-i18n="adminTabKpis">2. الأرقام والمؤشرات والحقول الجديدة</button>
-      <button type="button" data-admin-tab="filters" class="admin-tab" onclick="switchAdminTab('filters')" data-i18n="adminTabFilters">3. ربط الفلاتر ومصادر المعلومات</button>
-      <button type="button" data-admin-tab="data" class="admin-tab" onclick="switchAdminTab('data')" data-i18n="adminTabData">4. بيانات الخدمات والاستبيانات والتكاملات</button>
-      <button type="button" data-admin-tab="settings" class="admin-tab" onclick="switchAdminTab('settings')" data-i18n="adminTabSettings">5. الهوية والإعدادات العامة</button>
-    </div>
+    <!-- Admin Protected Area -->
+    <div id="adminProtectedArea" class="hidden space-y-5">
+      <!-- Admin Header Banner -->
+      <div class="naama-card p-5 naama-hero-bg text-white border-0">
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded bg-white/15 border border-white/25 mb-1.5" data-i18n="adminBadge">إدارة بدون برمجة — Zero-Code DXP Admin</span>
+            <h2 class="text-xl font-bold text-white" data-i18n="adminPageTitle">لوحة تحكم الإدارة وتخصيص الداش بورد</h2>
+            <p class="text-xs text-emerald-100/90 mt-1" data-i18n="adminPageDesc">تحكّم كامل في ترتيب الأقسام، الأرقام والمؤشرات، إضافة حقول جديدة لأي قسم، تعديل مصادر المعلومات، مصفوفة ربط الفلاتر، وتصدير نسخة جاهزة للنشر بدون أي كود</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="exportAdminJSON()" class="admin-btn bg-white/15 hover:bg-white/25 text-white border border-white/30" data-i18n="adminExportJson">تصدير JSON</button>
+            <button type="button" onclick="document.getElementById('adminImportInput').click()" class="admin-btn bg-white/15 hover:bg-white/25 text-white border border-white/30" data-i18n="adminImportJson">استيراد JSON</button>
+            <input id="adminImportInput" type="file" accept=".json,application/json" class="hidden" onchange="importAdminJSON(event)" />
+            <button type="button" onclick="exportStandaloneHTML()" class="admin-btn bg-[#fff8e1] hover:bg-[#ffefc0] text-[#5c3d00] border border-[#ecd9a0]" data-i18n="adminExportHtml">تصدير نسخة HTML جاهزة</button>
+            <button type="button" onclick="resetAdminConfig()" class="admin-btn bg-red-900/50 hover:bg-red-900/75 text-white border border-red-300/40" data-i18n="adminReset">استعادة الافتراضي</button>
+            <button type="button" id="btnLockAdmin" onclick="lockAdminPanel()" class="admin-btn bg-white/15 hover:bg-white/25 text-white border border-white/30">🔒 قفل</button>
+            <button type="button" onclick="switchPage('main')" class="admin-btn bg-white text-[#14573a] hover:bg-emerald-50" data-i18n="backToDashboard">معاينة اللوحة</button>
+          </div>
+        </div>
+      </div>
 
-    <!-- Admin Dynamic Tab Content Container -->
-    <div id="adminTabContent" class="space-y-5"></div>
+      <!-- Admin 5-Tab Navigation -->
+      <div class="flex flex-wrap items-center gap-2" id="adminTabsBar">
+        <button type="button" data-admin-tab="sections" class="admin-tab is-active" onclick="switchAdminTab('sections')" data-i18n="adminTabSections">1. الأقسام وترتيب العرض</button>
+        <button type="button" data-admin-tab="kpis" class="admin-tab" onclick="switchAdminTab('kpis')" data-i18n="adminTabKpis">2. الأرقام والمؤشرات والحقول الجديدة</button>
+        <button type="button" data-admin-tab="filters" class="admin-tab" onclick="switchAdminTab('filters')" data-i18n="adminTabFilters">3. ربط الفلاتر ومصادر المعلومات</button>
+        <button type="button" data-admin-tab="data" class="admin-tab" onclick="switchAdminTab('data')" data-i18n="adminTabData">4. بيانات الخدمات والاستبيانات والتكاملات</button>
+        <button type="button" data-admin-tab="settings" class="admin-tab" onclick="switchAdminTab('settings')" data-i18n="adminTabSettings">5. الهوية والإعدادات العامة</button>
+      </div>
+
+      <!-- Admin Dynamic Tab Content Container -->
+      <div id="adminTabContent" class="space-y-5"></div>
+    </div>
   </main>
 
   <script>
@@ -3343,6 +3380,7 @@ footer{color:#384250}
     function makeDefaultAdminConfig() {
       return {
         version: 1,
+        adminPassword: '1234',
         sections: JSON.parse(JSON.stringify(DEFAULT_SECTIONS)),
         kpiOrder: [...DEFAULT_KPI_IDS],
         kpiOverrides: {},
@@ -3609,7 +3647,89 @@ footer{color:#384250}
       renderAdminPage();
     }
 
+    const ADMIN_SESSION_KEY = 'naama_dxp_admin_unlocked_v1';
+    let adminUnlocked = false;
+    try {
+      adminUnlocked = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+    } catch (e) {}
+
+    function getAdminPassword() {
+      const p = String(ADMIN_CONFIG?.adminPassword ?? '').trim();
+      return p || '1234';
+    }
+
+    function toggleAdminPwdVisibility(inputId, btn) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      const show = el.type === 'password';
+      el.type = show ? 'text' : 'password';
+      if (btn) btn.textContent = show ? '🙈' : '👁';
+    }
+
+    function syncAdminAuthUI() {
+      const lockEl = document.getElementById('adminLockScreen');
+      const protEl = document.getElementById('adminProtectedArea');
+      if (!lockEl || !protEl) return true;
+      const isAr = currentLang === 'ar';
+
+      const setTxt = (id, ar, en) => { const n = document.getElementById(id); if (n) n.textContent = isAr ? ar : en; };
+      setTxt('adminLockTitle', 'دخول لوحة تحكم الإدارة', 'Admin Control Panel Access');
+      setTxt('adminLockDesc', 'يرجى إدخال كلمة المرور للمتابعة إلى إعدادات الداش بورد', 'Enter the password to access dashboard configuration');
+      setTxt('adminLockSubmitBtn', 'دخول', 'Unlock');
+      setTxt('adminLockCancelBtn', 'العودة للوحة', 'Back to Dashboard');
+      setTxt('btnLockAdmin', '🔒 قفل', '🔒 Lock');
+      const hint = document.getElementById('adminLockHint');
+      if (hint) {
+        hint.innerHTML = isAr
+          ? 'كلمة المرور الافتراضية: <strong class="text-[#14573a]">1234</strong> — يمكنك تغييرها من تبويب «5. الهوية والإعدادات العامة»'
+          : 'Default password: <strong class="text-[#14573a]">1234</strong> — you can change it in Tab 5 (Global Settings)';
+      }
+
+      lockEl.classList.toggle('hidden', adminUnlocked);
+      protEl.classList.toggle('hidden', !adminUnlocked);
+      if (!adminUnlocked) {
+        const inp = document.getElementById('adminLockInput');
+        if (inp) {
+          setTimeout(() => { try { inp.focus(); } catch (e) {} }, 30);
+        }
+      }
+      return adminUnlocked;
+    }
+
+    function unlockAdminPanel() {
+      const inp = document.getElementById('adminLockInput');
+      const err = document.getElementById('adminLockErr');
+      const val = String(inp?.value ?? '');
+      const isAr = currentLang === 'ar';
+      if (val === getAdminPassword()) {
+        adminUnlocked = true;
+        try { sessionStorage.setItem(ADMIN_SESSION_KEY, '1'); } catch (e) {}
+        if (err) { err.textContent = ''; err.classList.remove('show'); }
+        if (inp) inp.value = '';
+        renderAdminPage();
+        showAdminToast(isAr ? 'تم فتح لوحة التحكم بنجاح' : 'Admin panel unlocked');
+      } else {
+        if (err) {
+          err.textContent = isAr ? 'كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى.' : 'Incorrect password. Please try again.';
+          err.classList.add('show');
+        }
+        if (inp) { inp.focus(); inp.select(); }
+      }
+    }
+
+    function lockAdminPanel() {
+      adminUnlocked = false;
+      try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) {}
+      const err = document.getElementById('adminLockErr');
+      if (err) { err.textContent = ''; err.classList.remove('show'); }
+      const box = document.getElementById('adminTabContent');
+      if (box) box.innerHTML = '';
+      syncAdminAuthUI();
+      showAdminToast(currentLang === 'ar' ? 'تم قفل لوحة التحكم' : 'Admin panel locked');
+    }
+
     function renderAdminPage() {
+      if (!syncAdminAuthUI()) return;
       const box = document.getElementById('adminTabContent');
       if (!box) return;
       if (currentAdminTab === 'sections') box.innerHTML = buildAdminSectionsTab();
@@ -4297,7 +4417,72 @@ footer{color:#384250}
               <input type="checkbox" ${faChecked ? 'checked' : ''} onchange="setFilterApplicabilityVisible(this.checked)" class="w-4 h-4 accent-[#1b8354]" />
             </label>
           </div>
+        </div>
+
+        <div class="naama-card p-5 space-y-4">
+          <div class="pb-2 border-b border-[#e5e7eb] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-[#14573a]">${isAr ? '🔒 حماية لوحة التحكم بكلمة مرور' : '🔒 Admin Panel Password Protection'}</h3>
+              <p class="text-[11px] text-[#4d5761] mt-0.5">${isAr ? 'كلمة المرور الافتراضية هي 1234 — يتم التحقق محلياً داخل المتصفح وتُحفظ مع إعدادات النسخة المصدّرة.' : 'Default password is 1234 — verified client-side and saved with exported configs.'}</p>
+            </div>
+            <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="lockAdminPanel()">${isAr ? '🔒 قفل اللوحة الآن' : '🔒 Lock Now'}</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div>
+              <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'كلمة المرور الحالية' : 'Current Password'}</label>
+              <input id="admPwdCurrent" type="password" class="admin-input" placeholder="••••" autocomplete="current-password" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'كلمة المرور الجديدة' : 'New Password'}</label>
+              <input id="admPwdNew" type="password" class="admin-input" placeholder="••••" autocomplete="new-password" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'تأكيد كلمة المرور الجديدة' : 'Confirm New Password'}</label>
+              <input id="admPwdConfirm" type="password" class="admin-input" placeholder="••••" autocomplete="new-password" onkeydown="if(event.key==='Enter'){adminChangePassword();}" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" class="admin-btn admin-btn-primary" onclick="adminChangePassword()">${isAr ? 'تحديث كلمة المرور' : 'Update Password'}</button>
+            <span id="admPwdMsg" class="text-[11.5px] font-semibold"></span>
+          </div>
         </div>`;
+    }
+
+    function adminChangePassword() {
+      const isAr = currentLang === 'ar';
+      const curEl = document.getElementById('admPwdCurrent');
+      const newEl = document.getElementById('admPwdNew');
+      const cnfEl = document.getElementById('admPwdConfirm');
+      const msgEl = document.getElementById('admPwdMsg');
+      const setMsg = (txt, ok) => {
+        if (!msgEl) return;
+        msgEl.textContent = txt;
+        msgEl.style.color = ok ? '#14573a' : '#b91c1c';
+      };
+
+      const cur = String(curEl?.value ?? '');
+      const nw = String(newEl?.value ?? '').trim();
+      const cnf = String(cnfEl?.value ?? '').trim();
+
+      if (cur !== getAdminPassword()) {
+        setMsg(isAr ? 'كلمة المرور الحالية غير صحيحة' : 'Current password is incorrect', false);
+        return;
+      }
+      if (!nw || nw.length < 3) {
+        setMsg(isAr ? 'يجب أن تكون كلمة المرور الجديدة 3 أحرف أو أرقام على الأقل' : 'New password must be at least 3 characters', false);
+        return;
+      }
+      if (nw !== cnf) {
+        setMsg(isAr ? 'كلمتا المرور غير متطابقتين' : 'New passwords do not match', false);
+        return;
+      }
+
+      ADMIN_CONFIG.adminPassword = nw;
+      saveAdminConfig(isAr ? 'تم تحديث كلمة مرور لوحة التحكم' : 'Admin password updated');
+      if (curEl) curEl.value = '';
+      if (newEl) newEl.value = '';
+      if (cnfEl) cnfEl.value = '';
+      setMsg(isAr ? '✓ تم تحديث كلمة المرور وحفظها بنجاح' : '✓ Password updated and saved', true);
     }
 
     function adminUpdateBranding(prop, val) {
