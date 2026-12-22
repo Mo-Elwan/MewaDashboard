@@ -319,8 +319,13 @@ h1,h2,h3,strong{font-weight:700}
 ::-webkit-scrollbar-thumb:hover{background:#9da4ae}
 /* الحاوية بعرض نسخة محمد */
 .max-w-\[1520px\]{width:min(100% - 80px,1320px);max-width:1320px;margin-inline:auto;padding-inline:0}
-@media(max-width:1000px){.max-w-\[1520px\]{width:calc(100% - 48px)}}
-@media(max-width:700px){.max-w-\[1520px\]{width:calc(100% - 32px)}}
+@media(max-width:1000px){.max-w-\[1520px\]{width:100%}}
+@media(max-width:700px){.max-w-\[1520px\]{width:100%;padding-inline:12px}}
+body{overflow-x:clip}
+.overflow-x-auto,.scroll-list,.scroll-list-sm{-webkit-overflow-scrolling:touch}
+.mobile-nav-toggle{display:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;border:1px solid #d5dde0;background:#fff;color:#14573a;cursor:pointer;flex-shrink:0;transition:background .15s,border-color .15s}
+.mobile-nav-toggle:hover{background:#e8f5ee;border-color:#94c7ab}
+.mobile-nav-toggle svg{width:20px;height:20px}
 /* الهيدر / الشريط العلوي للتنقل + الهيرو الأخضر المصغّر */
 .naama-hero-bg{background:#166a47;color:#fff;position:relative;isolation:isolate;overflow:hidden;box-shadow:none}
 .naama-hero-bg::before{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(103deg,#0f5238 0%,#166b4b 60%,#197750 100%)}
@@ -420,22 +425,49 @@ body.hide-filter-compat #filterApplicabilityPanel{display:none!important}
 .scroll-list-sm{max-height:260px;overflow-y:auto;padding-inline-end:4px}
 .empty-state{border:1px dashed #a9d3bb;background:#f9fafb;color:var(--muted);border-radius:10px;padding:18px 14px;text-align:center;font-size:13px;font-weight:600}
 footer{color:#384250}
+@media(max-width:768px){
+  .mobile-nav-toggle{display:inline-flex}
+  .naama-topbar-inner{flex-wrap:wrap;align-items:center;gap:6px;min-height:52px;padding-block:6px}
+  .naama-brand-slot img{height:30px !important}
+  .naama-nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:2px;border-top:1px solid #e5ece8;padding-top:6px;padding-bottom:4px;overflow-x:visible;white-space:normal}
+  .naama-nav.is-open{display:flex}
+  .naama-nav-btn{min-height:42px;padding:8px 12px;border-radius:8px;justify-content:flex-start;font-size:13.5px}
+  .naama-nav-btn.is-active::after{display:none}
+  .naama-nav-btn-admin{border-top:1px dashed #d8ece1;margin-top:4px;padding-top:10px}
+}
 @media(max-width:700px){
-  .naama-topbar-inner{flex-wrap:wrap;gap:4px;min-height:auto}
-  .naama-nav{width:100%;border-top:1px solid #edf0f1}
-  .naama-nav-btn{min-height:42px;padding:0 12px;font-size:12.5px}
-  header.naama-hero-bg>.naama-hero-inner{padding-block:12px 14px}
-  header h1{font-size:19px}
-  header p{font-size:12px;white-space:normal}
-  section h2,main h2{font-size:19px}
-  .naama-card{padding:13px}
-  .naama-card[data-filter-field]{padding-top:42px}
-  .filter-select,.filter-input{min-height:42px;font-size:13.5px}
+  header.naama-hero-bg>.naama-hero-inner{padding-block:10px 12px}
+  header h1{font-size:18px;line-height:1.35}
+  header p{font-size:11.5px;white-space:normal;overflow:visible;text-overflow:clip}
+  .naama-hero-inner > .flex{flex-direction:column;align-items:stretch;gap:10px}
+  .naama-hero-inner > .flex > .flex{justify-content:flex-start;width:100%}
+  .naama-hero-inner button{min-height:38px;flex:1 1 auto;justify-content:center}
+  section h2,main h2{font-size:17.5px;line-height:1.35}
+  #globalFilterBar>div{padding-block:8px}
+  #globalFilterBar .mb-2\.5{margin-bottom:6px}
+  .naama-card{padding:12px}
+  .naama-card[data-filter-field]{padding-top:38px}
+  .filter-select,.filter-input{min-height:40px;font-size:14px}
   #filterApplicabilityPanel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:56vh}
-  .filter-compat-badge{font-size:10.5px;padding:3px 7px}
-  .section-anchor{scroll-margin-top:140px}
-  #filtersGrid{grid-template-columns:1fr 1fr;gap:9px}
+  .filter-compat-badge{font-size:10px;padding:2px 6px}
+  .section-anchor{scroll-margin-top:105px}
+  #filtersGrid{grid-template-columns:1fr 1fr;gap:8px}
   #filtersGrid label{font-size:11px}
+  #adminTabsBar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;gap:6px}
+  #adminTabsBar::-webkit-scrollbar{display:none}
+  .admin-tab{padding:8px 12px;font-size:12px;flex-shrink:0}
+  #adminProtectedArea .naama-hero-bg .flex.flex-wrap.items-center.gap-2{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+  #adminProtectedArea .naama-hero-bg .admin-btn{width:100%;font-size:11.5px;padding:8px 8px}
+  .admin-lock-wrap{margin:18px auto;padding:0 2px}
+  .admin-lock-card{padding:22px 16px;border-radius:14px}
+  .admin-input,.admin-select,.admin-textarea{min-height:38px;font-size:14px}
+  .admin-toast{inset-inline:12px;bottom:12px;justify-content:center;text-align:center}
+  .ds-chip{padding:6px 10px;font-size:11.5px}
+  svg{max-width:100%}
+}
+@media(max-width:440px){
+  #filtersGrid{grid-template-columns:1fr}
+  .max-w-\[1520px\]{padding-inline:10px}
 }
 /* ===== لوحة تحكم الإدارة (Admin Control Panel) ===== */
 .admin-tab{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:7px;font-size:13px;font-weight:700;color:#384250;background:#fff;border:1px solid #d5dde0;transition:all .15s;cursor:pointer;white-space:nowrap}
@@ -518,6 +550,9 @@ footer{color:#384250}
         <div class="naama-brand-slot">
           <img width="84" height="40" alt="نما" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTMwIiBoZWlnaHQ9IjYyIiB2aWV3Qm94PSIwIDAgMTMwIDYyIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPg0KPG1hc2sgaWQ9Im1hc2swXzU1MTRfMjgxNjMiIHN0eWxlPSJtYXNrLXR5cGU6bHVtaW5hbmNlIiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4PSIwIiB5PSIwIiB3aWR0aD0iMTMwIiBoZWlnaHQ9IjYyIj4NCjxwYXRoIGQ9Ik0xMjkuNjE2IDBIMC40NDkyMTlWNjJIMTI5LjYxNlYwWiIgZmlsbD0id2hpdGUiLz4NCjwvbWFzaz4NCjxnIG1hc2s9InVybCgjbWFzazBfNTUxNF8yODE2MykiPg0KPHBhdGggZD0iTTQuNjU4NDcgNTIuMjg5N0wzLjU0NDk3IDUwLjA1NzhIMy40OTcwMlY1Ny43OTI2SDEuNTY4MzZWNDcuMDYyNUgzLjgxMTM1TDcuMDU1OTcgNTIuNTY1NEw4LjE2OTQ4IDU0Ljc5NzNIOC4yMTc0M1Y0Ny4wNjI1SDEwLjE0NjFWNTcuNzkyNkg3LjkwMzA5TDQuNjU4NDcgNTIuMjg5N1oiIGZpbGw9IiMxMDVDMzciLz4NCjxwYXRoIGQ9Ik0yMy4zNjkzIDU3Ljc5MjZMMjIuNTA2MiA1NS4wNTdIMTguNjc1NUwxNy44Mjg0IDU3Ljc5MjZIMTUuNzU1OUwxOS4zNzM0IDQ3LjA2MjVIMjEuOTA5NEwyNS40OTUgNTcuNzkyNkgyMy4zNzk5SDIzLjM2OTNaTTIwLjYyMDEgNDguOTA3NEgyMC41NDAyTDE5LjE2NTYgNTMuMzE4MkgyMi4wMTA3TDIwLjYyMDEgNDguOTA3NFoiIGZpbGw9IiMxMDVDMzciLz4NCjxwYXRoIGQ9Ik0zNy45NDE1IDU3Ljc5MjZMMzcuMDc4NCA1NS4wNTdIMzMuMjQ3N0wzMi40MDA2IDU3Ljc5MjZIMzAuMzI4MUwzMy45NDU3IDQ3LjA2MjVIMzYuNDgxN0w0MC4wNjczIDU3Ljc5MjZIMzcuOTUyMkgzNy45NDE1Wk0zNS4xOTI0IDQ4LjkwNzRIMzUuMTEyNUwzMy43Mzc5IDUzLjMxODJIMzYuNTgyOUwzNS4xOTI0IDQ4LjkwNzRaIiBmaWxsPSIjMTA1QzM3Ii8+DQo8cGF0aCBkPSJNNTMuODA1NyA1MC4wODk2SDUzLjc0MThMNTIuOTA1NCA1MS43OTY3TDUwLjY5NDQgNTUuODU3NUw0OC40ODM0IDUxLjc5NjdMNDcuNjQ2OSA1MC4wODk2SDQ3LjU4M1Y1Ny43OTI2SDQ1LjY1NDNWNDcuMDYyNUg0Ny45NTU5TDUwLjcyMSA1Mi4zMDU2SDUwLjc4NUw1My41MTgxIDQ3LjA2MjVINTUuNzI5MVY1Ny43OTI2SDUzLjgwMDRWNTAuMDg5Nkg1My44MDU3WiIgZmlsbD0iIzEwNUMzNyIvPg0KPHBhdGggZD0iTTY4Ljk2MyA1Ny43OTI2TDY4LjA5OTkgNTUuMDU3SDY0LjI2OTJMNjMuNDIyMSA1Ny43OTI2SDYxLjM0OTZMNjQuOTY3MiA0Ny4wNjI1SDY3LjUwMzJMNzEuMDg4OCA1Ny43OTI2SDY4Ljk3MzdINjguOTYzWk02Ni4yMTM5IDQ4LjkwNzRINjYuMTM0TDY0Ljc1OTQgNTMuMzE4Mkg2Ny42MDQ0TDY2LjIxMzkgNDguOTA3NFoiIGZpbGw9IiMxMDVDMzciLz4NCjxwYXRoIGQ9Ik05Ni41ODMgMjcuODg5NVYxMC44MjQyTDg4LjQ0MjEgMTYuNzY3MUM4NS41OTE4IDE4Ljg1MDYgODMuOTA4MiAyMi4xNTMzIDgzLjkwODIgMjUuNjczNVY1NS4zOTMyTDkyLjA0OSA0OS40NTAzQzk0Ljg5OTQgNDcuMzY2OCA5Ni41ODMgNDQuMDY0MSA5Ni41ODMgNDAuNTQzOVYzMy4yMzg2TDkxLjI1NTIgMzMuMTk2Mkw5Ni41ODMgMjcuODk0OFYyNy44ODk1WiIgZmlsbD0iIzAwOEU0QiIvPg0KPHBhdGggZD0iTTEyMS40NzkgMjIuNDEzNkMxMTguNjI5IDI0LjQ5NyAxMTYuOTQ1IDI3Ljc5OTggMTE2Ljk0NSAzMS4zMlYzMi44OTQ1TDEyMi4wOTcgMzguMDIwOUgxMTYuOTQ1VjU1LjM4ODRMMTI1LjA4NiA0OS40NDU1QzEyNy45MzcgNDcuMzY3MyAxMjkuNjIgNDQuMDU5MiAxMjkuNjIgNDAuNTM5MVYxNi40NzA3TDEyMS40NzkgMjIuNDEzNloiIGZpbGw9IiMxQjQ4MzEiLz4NCjxwYXRoIGQ9Ik0xMTIuOTU2IDMyLjgzNjlWMEwxMDQuODE1IDUuOTQyODhDMTAxLjk2NSA4LjAyMTA0IDEwMC4yODEgMTEuMzI5MSAxMDAuMjgxIDE0Ljg0OTNWMjcuODkwN0wxMDUuNjA5IDMzLjE5MjFIMTAwLjI4MVY2MkwxMDguNDIyIDU2LjA1NzFDMTExLjI3MiA1My45NzkgMTEyLjk1NiA1MC42NzA5IDExMi45NTYgNDcuMTUwOFYzOC4wMjE3SDEwNy43NDVMMTEyLjk1NiAzMi44MzY5WiIgZmlsbD0iIzYwQjg3QyIvPg0KPHBhdGggZD0iTTY3LjM4OCAxNy45NDU5SDY4LjIxMzhDNjguOTkxNiAxNy45NDU5IDY5LjYyNTYgMTcuNzEyNyA3MC4xMzE4IDE3LjI0NjJDNzAuNjMyNiAxNi43Nzk2IDcwLjg4MyAxNi4wMzIxIDcwLjg4MyAxNS4wMDM3QzcwLjg4MyAxMy45NzUyIDcwLjYzMjYgMTMuMTggNzAuMTMxOCAxMi43MTM1QzY5LjYzMSAxMi4yNDY5IDY4Ljk5MTYgMTIuMDEzNyA2OC4yMTM4IDEyLjAxMzdINjcuMzg4QzY2LjYxMDEgMTIuMDEzNyA2NS45NzA4IDEyLjI0NjkgNjUuNDcgMTIuNzEzNUM2NC45NjkyIDEzLjE4IDY0LjcxODggMTMuOTQzNCA2NC43MTg4IDE1LjAwMzdDNjQuNzE4OCAxNi4wNjM5IDY0Ljk2OTIgMTYuNzc5NiA2NS40NyAxNy4yNDYyQzY1Ljk3MDggMTcuNzEyNyA2Ni42MTAxIDE3Ljk0NTkgNjcuMzg4IDE3Ljk0NTlaIiBmaWxsPSIjMTA1QzM3Ii8+DQo8cGF0aCBkPSJNNzEuOTQ4IDI5LjkzOTJDNzEuODUyMSAyOC44OTQ4IDcxLjcxODkgMjcuODI0IDcxLjU1OTEgMjYuNzI2Nkw3MC44ODI0IDIyLjM4NDdMNjYuMTMwMSAyMy4xNTg3TDY2LjkwNzkgMjcuNTAwNkM2Ny4xMzE3IDI4LjgyMDYgNjcuMjg2MiAyOS44NzU2IDY3LjM3MTQgMzAuNjYwMkM2Ny40NTE0IDMxLjQ1MDEgNjcuNDk0IDMyLjEwMjIgNjcuNDk0IDMyLjYxNjRDNjcuNDk0IDMzLjg0MTEgNjcuMDYyNCAzNC42ODQgNjYuMjEgMzUuMTUwNUM2NS4zNTIyIDM1LjYxNyA2My43OTEyIDM1Ljg1MDMgNjEuNTI2OSAzNS44NTAzSDU5LjAwNjhDNTcuOTQxMyAzNS44NTAzIDU3LjEzNjggMzUuNjQ4OCA1Ni42MDQgMzUuMjQ1OUM1Ni4wNzEyIDM0Ljg0MyA1NS41NzU3IDM0LjAzMTkgNTUuMTIyOSAzMi44MDczTDUxLjM4ODEgMjIuODYxOEg0NS43NjJMNDIuODUzIDI0LjYwMDdDMzguMjkyNCAyNy4yNzI2IDM2LjAxMjEgMzAuNDU4OCAzNi4wMTIxIDM0LjE1OTFDMzYuMDEyMSAzNC40MTg5IDM2LjAxNzUgMzQuNjU3NSAzNi4wMzg4IDM0Ljg4NTRDMzYuMDU0OCAzNS4xMTM0IDM2LjA4MTQgMzUuMzM2MSAzNi4xMTM0IDM1LjU1ODdDMzUuNTY0NiAzNS42ODU5IDM0Ljk3ODUgMzUuNzcwOCAzNC4zNjU5IDM1LjgwMjZDMzMuNzUzMiAzNS44MzQ0IDMyLjk3NTMgMzUuODUwMyAzMi4wMzc2IDM1Ljg1MDNIOS42MTgzM0M4LjE2Mzg0IDM1Ljg1MDMgNy4xMzU1OCAzNS42MDY0IDYuNTM4ODcgMzUuMTI0QzUuOTQyMTYgMzQuNjQxNiA1LjY0MzggMzMuNzA4NSA1LjY0MzggMzIuMzI0OVY1LjkyMzgzSDAuNDQ5MjE5VjMzLjAwMzRDMC40NDkyMTkgMzYuMjg1IDEuMjAwNDQgMzguNjMzNSAyLjcwMjg3IDQwLjA0OUM0LjIwNTMgNDEuNDY0NSA2LjU2MDE4IDQyLjE3NDkgOS43NjIxOCA0Mi4xNzQ5SDkuODEwMTNIMzAuNzExQzMzLjU4OCA0Mi4xNzQ5IDM1LjQ0NzQgNDAuNjQ4MSAzNi4yODkyIDM3LjU4OTJIMzYuNjc4MUMzNy4yNTg4IDM4Ljk3MjggMzguMjU1MSA0MC4wODYxIDM5LjY2MTcgNDAuOTE4NEM0MS4wNjgyIDQxLjc1NjEgNDIuOTA2MyA0Mi4xNzQ5IDQ1LjE2NTMgNDIuMTc0OUg1MS4yMjgzVjM4LjQxMDlMNTEuNTIxMyAzOC4zNjMyQzUyLjMzMTEgMzkuNzE1IDUzLjI5MDEgNDAuNjkwNSA1NC40MDkgNDEuMjg0MkM1NS41MjI1IDQxLjg3OCA1Ny4wNTE1IDQyLjE3NDkgNTguOTk2MiA0Mi4xNzQ5SDYxLjUxNjJDNjUuMjAzIDQyLjE3NDkgNjcuODg4MiA0MS40MDA5IDY5LjU2NjUgMzkuODU4MkM3MS4yNTAxIDM4LjMxNTQgNzIuMDg2NSAzNS44OTggNzIuMDg2NSAzMi42MTY0QzcyLjA4NjUgMzEuODc0MiA3Mi4wMzg2IDMwLjk4MzYgNzEuOTQyNyAyOS45MzkySDcxLjk0OFpNNDMuNzY0MSAzNS44NTAzQzQyLjYyOTIgMzUuODUwMyA0MS43MzQyIDM1LjY3NTMgNDEuMDczNSAzNS4zMjAxQzQwLjQwNzYgMzQuOTY1IDQwLjA3NzIgMzQuMzcxMiA0MC4wNzcyIDMzLjUzMzZDNDAuMDc3MiAzMi44Mjg1IDQwLjQyMzUgMzIuMTY1OCA0MS4xMjE1IDMxLjU1NjFDNDEuODE0MSAzMC45NDY1IDQyLjgxMDQgMzAuMzYzMyA0NC4xMDUgMjkuODE3M0w0Ny40OTg4IDI4LjMyMjNMNTAuMzU5OCAzNS44NTU2SDQzLjc2NDFWMzUuODUwM1oiIGZpbGw9IiMxMDVDMzciLz4NCjwvZz4NCjwvc3ZnPg0K" style="display:block;height:36px;width:auto">
         </div>
+        <button type="button" id="mobileNavToggle" class="mobile-nav-toggle" onclick="toggleMobileNav()" aria-label="فتح القائمة" aria-expanded="false" aria-controls="topMainNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
         <nav class="naama-nav" id="topMainNav" aria-label="التنقل داخل لوحة المؤشرات">
           <button type="button" id="navSecOverview" data-nav-sec="sec-overview" class="naama-nav-btn is-active" onclick="navigateSection('sec-overview', this)" data-i18n="navSecOverview">الملخص</button>
           <button type="button" id="navSecBeneficiaries" data-nav-sec="sec-beneficiaries" class="naama-nav-btn" onclick="navigateSection('sec-beneficiaries', this)" data-i18n="navSecBeneficiaries">المستفيدون</button>
@@ -3029,6 +3064,7 @@ footer{color:#384250}
       if (currentPage === 'admin' && typeof renderAdminPage === 'function') renderAdminPage();
       refreshFilterBadges();
       refreshFilterApplicabilityPanel();
+      if (typeof syncFilterToggleBtnLabel === 'function') syncFilterToggleBtnLabel();
     }
 
     function setActiveNavBtn(btn) {
@@ -3036,7 +3072,22 @@ footer{color:#384250}
       if (btn) btn.classList.add('is-active');
     }
 
+    function toggleMobileNav(forceClose) {
+      const nav = document.getElementById('topMainNav');
+      const btn = document.getElementById('mobileNavToggle');
+      if (!nav) return;
+      const shouldOpen = forceClose === true ? false : !nav.classList.contains('is-open');
+      nav.classList.toggle('is-open', shouldOpen);
+      if (btn) {
+        btn.setAttribute('aria-expanded', String(shouldOpen));
+        btn.innerHTML = shouldOpen
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+      }
+    }
+
     function navigateSection(secId, btn) {
+      toggleMobileNav(true);
       if (currentPage !== 'main') {
         switchPage('main', true);
       }
@@ -3048,6 +3099,7 @@ footer{color:#384250}
     }
 
     function switchPage(page, skipScroll) {
+      toggleMobileNav(true);
       hideFilterApplicabilityPanel(true);
       currentPage = page;
       const isMain = page === 'main';
@@ -3070,16 +3122,34 @@ footer{color:#384250}
       if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function syncFilterToggleBtnLabel() {
+      const btn = document.getElementById('btnToggleFiltersMobile');
+      if (!btn) return;
+      const isAr = currentLang === 'ar';
+      btn.textContent = filtersCollapsedMobile
+        ? (isAr ? 'إظهار الفلاتر ▼' : 'Show Filters ▼')
+        : (isAr ? 'إخفاء الفلاتر ▲' : 'Hide Filters ▲');
+    }
+
     function toggleFiltersCollapse() {
       filtersCollapsedMobile = !filtersCollapsedMobile;
       document.getElementById('filtersGrid').classList.toggle('hidden', filtersCollapsedMobile);
+      syncFilterToggleBtnLabel();
+    }
+
+    // Collapse the 11-filter grid by default on narrow mobile screens so KPIs are immediately visible
+    if (typeof window !== 'undefined' && window.innerWidth < 640) {
+      filtersCollapsedMobile = true;
+      const fg = document.getElementById('filtersGrid');
+      if (fg) fg.classList.add('hidden');
+      syncFilterToggleBtnLabel();
     }
 
     function showTip(evt, html) {
       const tip = document.getElementById('chartTooltip');
       tip.innerHTML = html;
       tip.style.display = 'block';
-      tip.style.left = Math.min(window.innerWidth - 220, evt.clientX + 12) + 'px';
+      tip.style.left = Math.max(8, Math.min(window.innerWidth - 220, evt.clientX + 12)) + 'px';
       tip.style.top = Math.max(12, evt.clientY - 38) + 'px';
     }
     function hideTip() {
