@@ -459,6 +459,12 @@ footer{color:#384250}
 .admin-toast.show{display:inline-flex}
 .naama-nav-btn-admin{color:#14573a;gap:5px}
 .naama-nav-btn-admin.is-active{background:#0f5238;color:#fff}
+.ds-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid #cbd5d1;background:#fff;color:#384250;cursor:pointer;transition:all .14s;user-select:none}
+.ds-chip:hover{border-color:#1b8354;background:#f0f8f4;color:#14573a}
+.ds-chip.is-selected{background:#1b8354;border-color:#1b8354;color:#fff}
+.ds-chip input{accent-color:#14573a;width:13px;height:13px;margin:0;cursor:pointer}
+.ds-chip-del{margin-inline-start:2px;font-size:13px;line-height:1;opacity:.75;padding:0 2px}
+.ds-chip-del:hover{opacity:1;color:#fde68a}
 .last\:border-b-0:last-child{border-bottom-width:0}
 .gap-x-2{column-gap:8px}
 .gap-x-6{column-gap:24px}
@@ -466,6 +472,20 @@ footer{color:#384250}
 .gap-y-3{row-gap:12px}
 .ms-1{margin-inline-start:4px}
 .pe-1{padding-inline-end:4px}
+.max-h-\[540px\]{max-height:540px}
+.overflow-y-auto{overflow-y:auto}
+.pb-2{padding-bottom:8px}
+.px-1{padding-left:4px;padding-right:4px}
+.px-1\.5{padding-left:6px;padding-right:6px}
+.bg-white\/20{background-color:rgba(255,255,255,.2)}
+.text-start{text-align:start}
+.space-y-5>:not([hidden])~:not([hidden]){margin-top:20px}
+@media(min-width:640px){
+  .sm\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .sm\:col-span-5{grid-column:span 5 / span 5}
+  .sm\:col-span-4{grid-column:span 4 / span 4}
+  .sm\:col-span-3{grid-column:span 3 / span 3}
+}
 @media(min-width:768px){
   .md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
   .md\:col-span-2{grid-column:span 2 / span 2}
@@ -3297,6 +3317,24 @@ footer{color:#384250}
       'kpi_imports','kpi_exports','kpi_clearances','kpi_delegations','kpi_seniors','kpi_pwd'
     ];
 
+    const DEFAULT_DATA_SOURCES = [
+      { id: 'naama', ar: 'منصة نما', en: 'Naama Platform', builtin: true },
+      { id: 'hotjar', ar: 'نظام هوت جار', en: 'Hotjar', builtin: true },
+      { id: 'lucidya', ar: 'منصة لوسيديا', en: 'Lucidya', builtin: true },
+      { id: 'complaints', ar: 'نظام الشكاوى (CSM)', en: 'Complaints System (CSM)', builtin: true },
+      { id: 'ratings', ar: 'نظام التقييمات', en: 'Ratings Engine', builtin: true },
+      { id: 'surveys', ar: 'نظام الاستبيانات', en: 'Surveys Engine', builtin: true },
+      { id: 'dxp_cdc', ar: 'مستودع DXP (CDC)', en: 'DXP Data Warehouse (CDC)', builtin: true },
+      { id: 'nafath', ar: 'النفاذ الوطني (نفاذ)', en: 'Nafath SSO', builtin: true },
+      { id: 'absher', ar: 'أبشر', en: 'Absher (NIC)', builtin: true },
+      { id: 'tawakkalna', ar: 'توكلنا', en: 'Tawakkalna', builtin: true },
+      { id: 'waqar', ar: 'بطاقة وقار', en: 'Waqar Card (HRSD)', builtin: true },
+      { id: 'fasah', ar: 'فسح (الجمارك)', en: 'Fasah (ZATCA)', builtin: true },
+      { id: 'mc', ar: 'وزارة التجارة (CR)', en: 'Ministry of Commerce (CR)', builtin: true },
+      { id: 'sadad', ar: 'نظام سداد', en: 'SADAD', builtin: true },
+      { id: 'spl', ar: 'العنوان الوطني (سبل)', en: 'Saudi Post (SPL)', builtin: true }
+    ];
+
     const BASE_FILTER_APPLICABILITY_SNAPSHOT = JSON.parse(JSON.stringify(FILTER_APPLICABILITY));
     const BASE_SERVICES_SNAPSHOT = JSON.parse(JSON.stringify(SERVICES));
     const BASE_SURVEYS_SNAPSHOT = JSON.parse(JSON.stringify(SURVEYS));
@@ -3310,6 +3348,15 @@ footer{color:#384250}
         kpiOverrides: {},
         customFields: [],
         filterOverrides: {},
+        dataSourcesCatalog: JSON.parse(JSON.stringify(DEFAULT_DATA_SOURCES)),
+        sectionSources: {
+          'sec-overview': ['naama', 'hotjar'],
+          'sec-beneficiaries': ['naama'],
+          'sec-delegations': ['naama'],
+          'sec-requests': ['naama'],
+          'sec-hotjar': ['hotjar', 'naama'],
+          'sec-voc': ['lucidya', 'complaints', 'ratings', 'surveys']
+        },
         serviceOverrides: {},
         addedServices: [],
         surveys: null,
@@ -3324,9 +3371,33 @@ footer{color:#384250}
       };
     }
 
+    function getSourcesCatalog() {
+      return Array.isArray(ADMIN_CONFIG.dataSourcesCatalog) && ADMIN_CONFIG.dataSourcesCatalog.length
+        ? ADMIN_CONFIG.dataSourcesCatalog
+        : DEFAULT_DATA_SOURCES;
+    }
+
+    function formatSourcesLabel(ids, lang) {
+      const cat = getSourcesCatalog();
+      const names = (ids || []).map(id => {
+        const found = cat.find(s => s.id === id);
+        return found ? (lang === 'ar' ? found.ar : (found.en || found.ar)) : id;
+      }).filter(Boolean);
+      if (!names.length) return '';
+      return (lang === 'ar' ? 'المصدر: ' : 'Source: ') + names.join(' + ');
+    }
+
+    function formatSourcesRaw(ids, lang) {
+      const cat = getSourcesCatalog();
+      return (ids || []).map(id => {
+        const found = cat.find(s => s.id === id);
+        return found ? (lang === 'ar' ? found.ar : (found.en || found.ar)) : id;
+      }).filter(Boolean).join(' + ');
+    }
+
     let ADMIN_CONFIG = makeDefaultAdminConfig();
     let currentAdminTab = 'sections';
-    let selectedFaFieldId = 'kpi_total_services';
+    let selectedFaFieldId = 'sec-overview';
     let adminToastTimer = null;
 
     function showAdminToast(msg) {
@@ -3360,6 +3431,8 @@ footer{color:#384250}
         ADMIN_CONFIG = {
           ...def,
           ...loaded,
+          dataSourcesCatalog: Array.isArray(loaded.dataSourcesCatalog) && loaded.dataSourcesCatalog.length ? loaded.dataSourcesCatalog : def.dataSourcesCatalog,
+          sectionSources: { ...def.sectionSources, ...(loaded.sectionSources || {}) },
           branding: { ...def.branding, ...(loaded.branding || {}) }
         };
         if (!Array.isArray(ADMIN_CONFIG.sections) || !ADMIN_CONFIG.sections.length) {
@@ -3393,7 +3466,16 @@ footer{color:#384250}
         (srcInt[k] || []).forEach(it => INTEGRATIONS_DATA[k].push(JSON.parse(JSON.stringify(it))));
       });
 
-      // 4. Filter Applicability overrides + register custom fields in FILTER_APPLICABILITY
+      // 4. Sync Section source badges from sectionSources multi-select
+      (ADMIN_CONFIG.sections || []).forEach(sec => {
+        const ids = ADMIN_CONFIG.sectionSources?.[sec.id];
+        if (Array.isArray(ids) && ids.length) {
+          sec.sourceAr = formatSourcesLabel(ids, 'ar');
+          sec.sourceEn = formatSourcesLabel(ids, 'en');
+        }
+      });
+
+      // 5. Filter Applicability overrides + register custom fields in FILTER_APPLICABILITY
       Object.keys(FILTER_APPLICABILITY).forEach(k => {
         if (!BASE_FILTER_APPLICABILITY_SNAPSHOT[k]) delete FILTER_APPLICABILITY[k];
       });
@@ -3405,10 +3487,15 @@ footer{color:#384250}
           if (Array.isArray(ov.conditional)) base.conditional = [...ov.conditional];
           if (ov.noteAr !== undefined) base.noteAr = ov.noteAr;
           if (ov.noteEn !== undefined) base.noteEn = ov.noteEn;
-          if (ov.sourceLabel) {
-            const pfxAr = `مصدر المعلومة: ${ov.sourceLabel}. `;
-            const pfxEn = `Data Source: ${ov.sourceLabel}. `;
+          const srcArr = Array.isArray(ov.sources) && ov.sources.length ? ov.sources : null;
+          const srcAr = srcArr ? formatSourcesRaw(srcArr, 'ar') : (ov.sourceLabel || '');
+          const srcEn = srcArr ? formatSourcesRaw(srcArr, 'en') : (ov.sourceLabel || '');
+          if (srcAr) {
+            const pfxAr = `مصدر المعلومة: ${srcAr}. `;
             if (!base.noteAr.startsWith(pfxAr)) base.noteAr = pfxAr + base.noteAr;
+          }
+          if (srcEn) {
+            const pfxEn = `Data Source: ${srcEn}. `;
             if (!base.noteEn.startsWith(pfxEn)) base.noteEn = pfxEn + base.noteEn;
           }
         }
@@ -3416,13 +3503,16 @@ footer{color:#384250}
       });
       (ADMIN_CONFIG.customFields || []).forEach(cf => {
         const ov = ADMIN_CONFIG.filterOverrides?.[cf.id];
+        const srcArr = Array.isArray(ov?.sources) && ov.sources.length ? ov.sources : null;
+        const srcAr = srcArr ? formatSourcesRaw(srcArr, 'ar') : (cf.source || '');
+        const srcEn = srcArr ? formatSourcesRaw(srcArr, 'en') : (cf.source || '');
         FILTER_APPLICABILITY[cf.id] = {
           ar: cf.ar,
           en: cf.en || cf.ar,
           applies: ov?.applies || cf.applies || ['date'],
           conditional: ov?.conditional || cf.conditional || [],
-          noteAr: (cf.source ? `مصدر المعلومة: ${cf.source}. ` : '') + (ov?.noteAr || cf.descAr || ''),
-          noteEn: (cf.source ? `Data Source: ${cf.source}. ` : '') + (ov?.noteEn || cf.descEn || cf.descAr || '')
+          noteAr: (srcAr ? `مصدر المعلومة: ${srcAr}. ` : '') + (ov?.noteAr || cf.descAr || ''),
+          noteEn: (srcEn ? `Data Source: ${srcEn}. ` : '') + (ov?.noteEn || cf.descEn || cf.descAr || '')
         };
       });
     }
@@ -3536,8 +3626,8 @@ footer{color:#384250}
         <div class="naama-card p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#e5e7eb]">
             <div>
-              <h3 class="text-sm font-bold text-[#14573a]">${isAr ? 'إدارة أقسام الداش بورد وترتيب ظهورها ومصادر بياناتها' : 'Manage Dashboard Sections, Display Order & Data Sources'}</h3>
-              <p class="text-xs text-[#4d5761]">${isAr ? 'استخدم الأسهم لإعادة ترتيب الأقسام في الصفحة وشريط التنقل العلوي، أو عدّل العنوان والوصف ومصدر المعلومة أو أخفِ القسم مؤقتاً' : 'Reorder sections in both the main page and top navbar, edit titles/descriptions/sources, or toggle visibility'}</p>
+              <h3 class="text-sm font-bold text-[#14573a]">${isAr ? 'إدارة أقسام الداش بورد وترتيب ظهورها' : 'Manage Dashboard Sections & Display Order'}</h3>
+              <p class="text-xs text-[#4d5761]">${isAr ? 'استخدم الأسهم لإعادة ترتيب الأقسام في الصفحة وشريط التنقل العلوي، أو عدّل العنوان والوصف أو أخفِ القسم مؤقتاً (إدارة مصادر المعلومات انتقلت إلى تاب «3. ربط الفلاتر ومصادر المعلومات»)' : 'Reorder sections in both the main page and top navbar, edit titles/descriptions, or toggle visibility (data sources moved to Tab 3)'}</p>
             </div>
           </div>
           <div class="space-y-3">
@@ -3556,7 +3646,7 @@ footer{color:#384250}
                     <button type="button" class="admin-btn admin-btn-primary admin-btn-sm" onclick="adminJumpAddCustomField('${s.id}')">+ ${isAr ? 'إضافة حقل لهذا القسم' : 'Add Field Here'}</button>
                   </div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div>
                     <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'عنوان القسم (عربي)' : 'Section Title (AR)'}</label>
                     <input class="admin-input" value="${escAttr(s.ar)}" onchange="adminUpdateSection(${idx}, 'ar', this.value)" />
@@ -3565,11 +3655,7 @@ footer{color:#384250}
                     <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'عنوان القسم (إنجليزي)' : 'Section Title (EN)'}</label>
                     <input class="admin-input" value="${escAttr(s.en)}" onchange="adminUpdateSection(${idx}, 'en', this.value)" />
                   </div>
-                  <div>
-                    <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'مصدر المعلومة (شارة القسم)' : 'Data Source Badge'}</label>
-                    <input class="admin-input" value="${escAttr(isAr ? s.sourceAr : s.sourceEn)}" onchange="adminUpdateSection(${idx}, '${isAr ? 'sourceAr' : 'sourceEn'}', this.value)" />
-                  </div>
-                  <div class="md:col-span-2 lg:col-span-3">
+                  <div class="md:col-span-2">
                     <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'وصف القسم' : 'Section Description'}</label>
                     <input class="admin-input" value="${escAttr(isAr ? s.descAr : s.descEn)}" onchange="adminUpdateSection(${idx}, '${isAr ? 'descAr' : 'descEn'}', this.value)" />
                   </div>
@@ -3793,62 +3879,199 @@ footer{color:#384250}
     // ---- TAB 3: FILTER LINKAGE & DATA SOURCES MATRIX ----
     function buildAdminFiltersTab() {
       const isAr = currentLang === 'ar';
+      const sectionIds = (ADMIN_CONFIG.sections || DEFAULT_SECTIONS).map(s => s.id);
       const allFieldIds = Object.keys(FILTER_APPLICABILITY);
-      if (!FILTER_APPLICABILITY[selectedFaFieldId]) selectedFaFieldId = allFieldIds[0];
-      const meta = FILTER_APPLICABILITY[selectedFaFieldId];
-      const ov = ADMIN_CONFIG.filterOverrides?.[selectedFaFieldId] || {};
+      const isSectionSelected = sectionIds.includes(selectedFaFieldId);
+      if (!isSectionSelected && !FILTER_APPLICABILITY[selectedFaFieldId]) {
+        selectedFaFieldId = sectionIds[0] || allFieldIds[0];
+      }
+
+      const catalog = getSourcesCatalog();
+      const selectedSources = isSectionSelected
+        ? (ADMIN_CONFIG.sectionSources?.[selectedFaFieldId] || [])
+        : (ADMIN_CONFIG.filterOverrides?.[selectedFaFieldId]?.sources || []);
+
+      const currentSection = isSectionSelected ? ADMIN_CONFIG.sections.find(s => s.id === selectedFaFieldId) : null;
+      const meta = isSectionSelected ? null : FILTER_APPLICABILITY[selectedFaFieldId];
+      const ov = isSectionSelected ? {} : (ADMIN_CONFIG.filterOverrides?.[selectedFaFieldId] || {});
+      const headerTitle = isSectionSelected ? (currentSection ? (isAr ? currentSection.ar : (currentSection.en || currentSection.ar)) : selectedFaFieldId) : meta[currentLang];
+      const currentBadgePreview = selectedSources.length ? formatSourcesLabel(selectedSources, currentLang) : (isAr ? 'لم يتم اختيار أي مصدر بعد' : 'No source selected yet');
 
       return `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Field Selector List -->
-          <div class="naama-card p-4 lg:col-span-4 space-y-2">
-            <h3 class="text-sm font-bold text-[#14573a] pb-2 border-b border-[#e5e7eb]">${isAr ? 'اختر البطاقة أو المؤشر' : 'Select Card or Metric'}</h3>
-            <div class="max-h-[480px] overflow-y-auto space-y-1 pe-1">
-              ${allFieldIds.map(fid => {
-                const m = FILTER_APPLICABILITY[fid];
-                const active = fid === selectedFaFieldId;
-                return `<button type="button" onclick="selectedFaFieldId='${fid}';renderAdminPage()" class="w-full text-start px-3 py-2 rounded-lg text-xs font-semibold transition cursor-pointer ${active ? 'bg-[#1b8354] text-white' : 'bg-[#f9fafb] text-[#161616] hover:bg-[#e8f5ee]'}">${m[currentLang] || fid}</button>`;
-              }).join('')}
+          <!-- Left Selector: Grouped Sections + Cards/KPIs -->
+          <div class="naama-card p-4 lg:col-span-4 space-y-3">
+            <div>
+              <h3 class="text-sm font-bold text-[#14573a] pb-2 border-b border-[#e5e7eb]">${isAr ? 'اختر القسم أو المؤشر' : 'Select Section or Metric'}</h3>
+            </div>
+            <div class="max-h-[540px] overflow-y-auto space-y-3 pe-1">
+              <div>
+                <div class="text-[11px] font-extrabold text-[#1b8354] mb-1.5 px-1">${isAr ? 'الأقسام الرئيسية (شارة مصدر القسم)' : 'Main Sections (Header Source Badge)'}</div>
+                <div class="space-y-1">
+                  ${(ADMIN_CONFIG.sections || DEFAULT_SECTIONS).map(sec => {
+                    const active = sec.id === selectedFaFieldId;
+                    const cnt = (ADMIN_CONFIG.sectionSources?.[sec.id] || []).length;
+                    return `<button type="button" onclick="selectedFaFieldId='${sec.id}';renderAdminPage()" class="w-full text-start px-3 py-2 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center justify-between gap-2 ${active ? 'bg-[#1b8354] text-white' : 'bg-[#f0f8f4] text-[#14573a] hover:bg-[#d8ece1]'}"><span class="truncate">${isAr ? sec.ar : (sec.en || sec.ar)}</span><span class="text-[10.5px] px-1.5 py-0.5 rounded ${active ? 'bg-white/25 text-white' : 'bg-white text-[#14573a]'} shrink-0">${cnt}</span></button>`;
+                  }).join('')}
+                </div>
+              </div>
+              <div>
+                <div class="text-[11px] font-extrabold text-[#4d5761] mb-1.5 px-1 pt-2 border-t border-[#e5e7eb]">${isAr ? 'البطاقات والمؤشرات والحقول المخصصة' : 'Cards, KPIs & Custom Fields'}</div>
+                <div class="space-y-1">
+                  ${allFieldIds.map(fid => {
+                    const m = FILTER_APPLICABILITY[fid];
+                    const active = fid === selectedFaFieldId;
+                    return `<button type="button" onclick="selectedFaFieldId='${fid}';renderAdminPage()" class="w-full text-start px-3 py-2 rounded-lg text-xs font-semibold transition cursor-pointer ${active ? 'bg-[#1b8354] text-white' : 'bg-[#f9fafb] text-[#161616] hover:bg-[#e8f5ee]'}">${m[currentLang] || fid}</button>`;
+                  }).join('')}
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Filter Matrix & Source Editor -->
-          <div class="naama-card p-5 lg:col-span-8 space-y-4">
-            <div class="pb-3 border-b border-[#e5e7eb]">
-              <div class="text-[11px] font-bold text-[#1b8354]">${isAr ? 'تحرير ربط الفلاتر ومصدر المعلومة' : 'Edit Filter Linkage & Data Source'}</div>
-              <h3 class="text-base font-extrabold text-[#14573a]">${meta[currentLang]}</h3>
+          <!-- Right Editor: Multi-Select Data Sources + Add New Source + Filter Matrix -->
+          <div class="naama-card p-5 lg:col-span-8 space-y-5">
+            <div class="pb-3 border-b border-[#e5e7eb] flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-bold text-[#1b8354]">${isSectionSelected ? (isAr ? 'إدارة مصادر معلومات القسم (تظهر في الشارة العلوية)' : 'Manage Section Data Sources (Header Badge)') : (isAr ? 'تحرير ربط الفلاتر ومصادر المعلومة للمؤشر' : 'Edit Filter Linkage & Data Sources')}</div>
+                <h3 class="text-base font-extrabold text-[#14573a]">${headerTitle}</h3>
+              </div>
+              <span class="badge-source">${currentBadgePreview}</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-              <div>
-                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'مصدر المعلومة المعتمد لهذا المؤشر' : 'Approved Data Source'}</label>
-                <input class="admin-input" placeholder="${isAr ? 'مثال: منصة نما (CDC) / هوت جار / لوسيديا' : 'e.g. Naama CDC / Hotjar / Lucidya'}" value="${escAttr(ov.sourceLabel || '')}" onchange="adminUpdateFaMeta('${selectedFaFieldId}', 'sourceLabel', this.value)" />
+            <!-- MULTI-SELECT DATA SOURCES PICKER -->
+            <div class="p-4 rounded-xl bg-[#f9fafb] border border-[#d8ece1] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-extrabold text-[#14573a]">${isAr ? 'مصادر المعلومات (اختيار متعدد):' : 'Data Sources (Multi-Select):'}</div>
+                <span class="text-[11px] font-semibold text-[#4d5761]">${isAr ? `المختار: ${selectedSources.length}` : `Selected: ${selectedSources.length}`}</span>
               </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'ملاحظة الحوكمة والتوافق' : 'Governance / Applicability Note'}</label>
-                <input class="admin-input" value="${escAttr(isAr ? (ov.noteAr ?? meta.noteAr) : (ov.noteEn ?? meta.noteEn))}" onchange="adminUpdateFaMeta('${selectedFaFieldId}', '${isAr ? 'noteAr' : 'noteEn'}', this.value)" />
-              </div>
-            </div>
 
-            <div>
-              <div class="text-xs font-bold text-[#14573a] mb-2.5">${isAr ? 'تحديد علاقة الفلاتر الـ 11 مع هذا المؤشر:' : 'Configure all 11 global filters for this metric:'}</div>
-              <div class="space-y-2">
-                ${FILTER_DEFS.map(fd => {
-                  const mode = faApplicability(selectedFaFieldId, fd.key);
+              <div class="flex flex-wrap gap-2">
+                ${catalog.map(src => {
+                  const checked = selectedSources.includes(src.id);
                   return `
-                    <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-[#f9fafb] border border-[#e5e7eb] text-xs">
-                      <span class="font-bold text-[#161616]">${fd[currentLang]}</span>
-                      <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="adminSetFilterLink('${selectedFaFieldId}','${fd.key}','applies')" class="fa-mode-btn ${mode === 'applies' ? 'm-applies' : ''}">${isAr ? 'ينطبق ويؤثر' : 'Direct'}</button>
-                        <button type="button" onclick="adminSetFilterLink('${selectedFaFieldId}','${fd.key}','conditional')" class="fa-mode-btn ${mode === 'conditional' ? 'm-conditional' : ''}">${isAr ? 'مشروط بمصدر' : 'Conditional'}</button>
-                        <button type="button" onclick="adminSetFilterLink('${selectedFaFieldId}','${fd.key}','not')" class="fa-mode-btn ${mode === 'not' ? 'm-not' : ''}">${isAr ? 'لا ينطبق' : 'Not Applicable'}</button>
-                      </div>
-                    </div>`;
+                    <label class="ds-chip ${checked ? 'is-selected' : ''}">
+                      <input type="checkbox" ${checked ? 'checked' : ''} onchange="adminToggleDataSource('${selectedFaFieldId}', '${src.id}', ${isSectionSelected})" />
+                      <span>${isAr ? src.ar : (src.en || src.ar)}</span>
+                      ${!src.builtin ? `<button type="button" class="ds-chip-del" title="${isAr ? 'حذف المصدر المخصص' : 'Remove custom source'}" onclick="event.preventDefault();event.stopPropagation();adminDeleteCustomSource('${src.id}')">×</button>` : ''}
+                    </label>`;
                 }).join('')}
               </div>
+
+              <!-- ADD NEW DATA SOURCE INLINE -->
+              <div class="pt-3 border-t border-[#e5e7eb]">
+                <div class="text-[11px] font-bold text-[#4d5761] mb-1.5">${isAr ? '+ إضافة مصدر معلومات جديد غير موجود في القائمة:' : '+ Add a new data source not listed above:'}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <input id="newSourceAr" class="admin-input sm:col-span-5" placeholder="${isAr ? 'اسم المصدر الجديد (عربي) *' : 'New source name (Arabic) *'}" onkeydown="if(event.key==='Enter'){event.preventDefault();adminAddNewDataSource('${selectedFaFieldId}', ${isSectionSelected});}" />
+                  <input id="newSourceEn" class="admin-input sm:col-span-4" placeholder="${isAr ? 'الاسم بالإنجليزية (اختياري)' : 'Name (English, optional)'}" onkeydown="if(event.key==='Enter'){event.preventDefault();adminAddNewDataSource('${selectedFaFieldId}', ${isSectionSelected});}" />
+                  <button type="button" class="admin-btn admin-btn-primary sm:col-span-3" onclick="adminAddNewDataSource('${selectedFaFieldId}', ${isSectionSelected})">+ ${isAr ? 'إضافة واختيار' : 'Add & Select'}</button>
+                </div>
+              </div>
             </div>
+
+            ${isSectionSelected ? `
+              <div class="p-3 rounded-lg bg-[#fff8e1] border border-[#ecd9a0] text-xs text-[#6c4c00]">
+                ${isAr ? 'ملاحظة: المصادر المختارة هنا تظهر مباشرةً في شارة مصدر القسم داخل الداش بورد. لضبط ربط الفلاتر الـ 11 تفصيلياً، اختر إحدى البطاقات أو المؤشرات من القائمة الجانبية.' : 'Note: Selected sources appear directly on this section header badge. To configure the 11 global filters matrix, pick a specific card or KPI from the list.'}
+              </div>
+            ` : `
+              <div class="text-xs">
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'ملاحظة الحوكمة والتوافق (تظهر داخل نافذة ⓘ توافق الفلاتر)' : 'Governance / Applicability Note'}</label>
+                <input class="admin-input" value="${escAttr(isAr ? (ov.noteAr ?? meta.noteAr) : (ov.noteEn ?? meta.noteEn))}" onchange="adminUpdateFaMeta('${selectedFaFieldId}', '${isAr ? 'noteAr' : 'noteEn'}', this.value)" />
+              </div>
+
+              <div>
+                <div class="text-xs font-bold text-[#14573a] mb-2.5">${isAr ? 'تحديد علاقة الفلاتر الـ 11 مع هذا المؤشر:' : 'Configure all 11 global filters for this metric:'}</div>
+                <div class="space-y-2">
+                  ${FILTER_DEFS.map(fd => {
+                    const mode = faApplicability(selectedFaFieldId, fd.key);
+                    return `
+                      <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-[#f9fafb] border border-[#e5e7eb] text-xs">
+                        <span class="font-bold text-[#161616]">${fd[currentLang]}</span>
+                        <div class="flex items-center gap-1.5">
+                          <button type="button" onclick="adminSetFilterLink('${selectedFaFieldId}','${fd.key}','applies')" class="fa-mode-btn ${mode === 'applies' ? 'm-applies' : ''}">${isAr ? 'ينطبق ويؤثر' : 'Direct'}</button>
+                          <button type="button" onclick="adminSetFilterLink('${selectedFaFieldId}','${fd.key}','conditional')" class="fa-mode-btn ${mode === 'conditional' ? 'm-conditional' : ''}">${isAr ? 'مشروط بمصدر' : 'Conditional'}</button>
+                          <button type="button" onclick="adminSetFilterLink('${selectedFaFieldId}','${fd.key}','not')" class="fa-mode-btn ${mode === 'not' ? 'm-not' : ''}">${isAr ? 'لا ينطبق' : 'Not Applicable'}</button>
+                        </div>
+                      </div>`;
+                  }).join('')}
+                </div>
+              </div>
+            `}
           </div>
         </div>`;
+    }
+
+    function adminToggleDataSource(targetId, srcId, isSection) {
+      if (isSection) {
+        if (!ADMIN_CONFIG.sectionSources) ADMIN_CONFIG.sectionSources = {};
+        const cur = Array.isArray(ADMIN_CONFIG.sectionSources[targetId]) ? [...ADMIN_CONFIG.sectionSources[targetId]] : [];
+        const idx = cur.indexOf(srcId);
+        if (idx >= 0) cur.splice(idx, 1);
+        else cur.push(srcId);
+        ADMIN_CONFIG.sectionSources[targetId] = cur;
+      } else {
+        if (!ADMIN_CONFIG.filterOverrides[targetId]) ADMIN_CONFIG.filterOverrides[targetId] = {};
+        const cur = Array.isArray(ADMIN_CONFIG.filterOverrides[targetId].sources) ? [...ADMIN_CONFIG.filterOverrides[targetId].sources] : [];
+        const idx = cur.indexOf(srcId);
+        if (idx >= 0) cur.splice(idx, 1);
+        else cur.push(srcId);
+        ADMIN_CONFIG.filterOverrides[targetId].sources = cur;
+        // Sync KPI tile badge source if it's a built-in KPI
+        if (targetId.startsWith('kpi_')) {
+          if (!ADMIN_CONFIG.kpiOverrides[targetId]) ADMIN_CONFIG.kpiOverrides[targetId] = {};
+          ADMIN_CONFIG.kpiOverrides[targetId].source = formatSourcesRaw(cur, currentLang);
+        }
+      }
+      saveAdminConfig(currentLang === 'ar' ? 'تم تحديث مصادر المعلومات' : 'Data sources updated');
+      renderAdminPage();
+    }
+
+    function adminAddNewDataSource(targetId, isSection) {
+      const arEl = document.getElementById('newSourceAr');
+      const enEl = document.getElementById('newSourceEn');
+      const ar = (arEl?.value || '').trim();
+      const en = (enEl?.value || '').trim() || ar;
+      if (!ar) {
+        showAdminToast(currentLang === 'ar' ? 'يرجى كتابة اسم المصدر الجديد أولاً' : 'Please enter the new source name');
+        return;
+      }
+      if (!Array.isArray(ADMIN_CONFIG.dataSourcesCatalog)) {
+        ADMIN_CONFIG.dataSourcesCatalog = JSON.parse(JSON.stringify(DEFAULT_DATA_SOURCES));
+      }
+      const id = 'src_custom_' + Date.now();
+      ADMIN_CONFIG.dataSourcesCatalog.push({ id, ar, en, builtin: false });
+      // Auto-select the newly added source for the current section/metric
+      if (isSection) {
+        if (!ADMIN_CONFIG.sectionSources) ADMIN_CONFIG.sectionSources = {};
+        const cur = Array.isArray(ADMIN_CONFIG.sectionSources[targetId]) ? ADMIN_CONFIG.sectionSources[targetId] : [];
+        if (!cur.includes(id)) cur.push(id);
+        ADMIN_CONFIG.sectionSources[targetId] = cur;
+      } else {
+        if (!ADMIN_CONFIG.filterOverrides[targetId]) ADMIN_CONFIG.filterOverrides[targetId] = {};
+        const cur = Array.isArray(ADMIN_CONFIG.filterOverrides[targetId].sources) ? ADMIN_CONFIG.filterOverrides[targetId].sources : [];
+        if (!cur.includes(id)) cur.push(id);
+        ADMIN_CONFIG.filterOverrides[targetId].sources = cur;
+        if (targetId.startsWith('kpi_')) {
+          if (!ADMIN_CONFIG.kpiOverrides[targetId]) ADMIN_CONFIG.kpiOverrides[targetId] = {};
+          ADMIN_CONFIG.kpiOverrides[targetId].source = formatSourcesRaw(cur, currentLang);
+        }
+      }
+      saveAdminConfig(currentLang === 'ar' ? `تمت إضافة «${ar}» واختياره` : `Added & selected "${en}"`);
+      renderAdminPage();
+    }
+
+    function adminDeleteCustomSource(srcId) {
+      if (!Array.isArray(ADMIN_CONFIG.dataSourcesCatalog)) return;
+      ADMIN_CONFIG.dataSourcesCatalog = ADMIN_CONFIG.dataSourcesCatalog.filter(s => s.id !== srcId);
+      Object.keys(ADMIN_CONFIG.sectionSources || {}).forEach(k => {
+        ADMIN_CONFIG.sectionSources[k] = (ADMIN_CONFIG.sectionSources[k] || []).filter(id => id !== srcId);
+      });
+      Object.keys(ADMIN_CONFIG.filterOverrides || {}).forEach(k => {
+        if (Array.isArray(ADMIN_CONFIG.filterOverrides[k]?.sources)) {
+          ADMIN_CONFIG.filterOverrides[k].sources = ADMIN_CONFIG.filterOverrides[k].sources.filter(id => id !== srcId);
+        }
+      });
+      saveAdminConfig(currentLang === 'ar' ? 'تم حذف المصدر المخصص' : 'Custom source removed');
+      renderAdminPage();
     }
 
     function adminSetFilterLink(fieldId, filterKey, mode) {
@@ -3867,7 +4090,7 @@ footer{color:#384250}
     function adminUpdateFaMeta(fieldId, prop, val) {
       if (!ADMIN_CONFIG.filterOverrides[fieldId]) ADMIN_CONFIG.filterOverrides[fieldId] = {};
       ADMIN_CONFIG.filterOverrides[fieldId][prop] = val;
-      saveAdminConfig(currentLang === 'ar' ? 'تم تحديث مصدر المعلومة والملاحظة' : 'Data source & note updated');
+      saveAdminConfig(currentLang === 'ar' ? 'تم تحديث الملاحظة' : 'Note updated');
     }
 
     // ---- TAB 4: SERVICES, SURVEYS & INTEGRATIONS DATA EDITOR ----
