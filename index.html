@@ -1066,7 +1066,6 @@ footer{color:#384250}
           <button type="button" id="adminLockSubmitBtn" class="admin-btn admin-btn-primary" onclick="unlockAdminPanel()">دخول</button>
           <button type="button" id="adminLockCancelBtn" class="admin-btn admin-btn-outline" onclick="switchPage('main')">العودة للوحة</button>
         </div>
-        <p id="adminLockHint" class="text-[11px] text-[#6c737f] mt-4">كلمة المرور الافتراضية: <strong class="text-[#14573a]">1234</strong> — يمكنك تغييرها من تبويب «5. الهوية والإعدادات العامة»</p>
       </div>
     </div>
 
@@ -3678,12 +3677,6 @@ footer{color:#384250}
       setTxt('adminLockSubmitBtn', 'دخول', 'Unlock');
       setTxt('adminLockCancelBtn', 'العودة للوحة', 'Back to Dashboard');
       setTxt('btnLockAdmin', '🔒 قفل', '🔒 Lock');
-      const hint = document.getElementById('adminLockHint');
-      if (hint) {
-        hint.innerHTML = isAr
-          ? 'كلمة المرور الافتراضية: <strong class="text-[#14573a]">1234</strong> — يمكنك تغييرها من تبويب «5. الهوية والإعدادات العامة»'
-          : 'Default password: <strong class="text-[#14573a]">1234</strong> — you can change it in Tab 5 (Global Settings)';
-      }
 
       lockEl.classList.toggle('hidden', adminUnlocked);
       protEl.classList.toggle('hidden', !adminUnlocked);
