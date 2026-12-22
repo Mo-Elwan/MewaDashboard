@@ -514,8 +514,15 @@ footer{color:#384250}
 .ms-1{margin-inline-start:4px}
 .pe-1{padding-inline-end:4px}
 .max-h-\[540px\]{max-height:540px}
+.max-h-\[340px\]{max-height:340px}
 .overflow-y-auto{overflow-y:auto}
 .pb-2{padding-bottom:8px}
+.pb-2\.5{padding-bottom:10px}
+.p-1\.5{padding:6px}
+.mt-1\.5{margin-top:6px}
+.text-\[10px\]{font-size:10px}
+.line-through{text-decoration:line-through}
+.\!h-\[32px\]{height:32px !important}
 .px-1{padding-left:4px;padding-right:4px}
 .px-1\.5{padding-left:6px;padding-right:6px}
 .bg-white\/20{background-color:rgba(255,255,255,.2)}
@@ -3445,6 +3452,14 @@ footer{color:#384250}
     const BASE_SERVICES_SNAPSHOT = JSON.parse(JSON.stringify(SERVICES));
     const BASE_SURVEYS_SNAPSHOT = JSON.parse(JSON.stringify(SURVEYS));
     const BASE_INTEGRATIONS_SNAPSHOT = JSON.parse(JSON.stringify(INTEGRATIONS_DATA));
+    const BASE_NATIONALITIES_SNAPSHOT = JSON.parse(JSON.stringify(NATIONALITIES));
+    const BASE_DELEGATION_STATUSES_SNAPSHOT = JSON.parse(JSON.stringify(DELEGATION_STATUSES));
+    const BASE_DELEGATION_TYPES_SNAPSHOT = JSON.parse(JSON.stringify(DELEGATION_TYPES));
+    const BASE_LICENSE_TYPES_SNAPSHOT = JSON.parse(JSON.stringify(LICENSE_TYPES));
+    const BASE_GEO_LOCATIONS_SNAPSHOT = JSON.parse(JSON.stringify(GEO_LOCATIONS));
+    const BASE_LUCIDYA_INTERESTS_SNAPSHOT = JSON.parse(JSON.stringify(LUCIDYA_INTERESTS));
+    const BASE_UNDER_ANALYSIS_SNAPSHOT = JSON.parse(JSON.stringify(UNDER_ANALYSIS));
+    const BASE_MONTHS_SNAPSHOT = JSON.parse(JSON.stringify(MONTHS));
 
     function makeDefaultAdminConfig() {
       return {
@@ -3453,6 +3468,8 @@ footer{color:#384250}
         sections: JSON.parse(JSON.stringify(DEFAULT_SECTIONS)),
         kpiOrder: [...DEFAULT_KPI_IDS],
         kpiOverrides: {},
+        cardOverrides: {},
+        datasets: {},
         customFields: [],
         filterOverrides: {},
         dataSourcesCatalog: JSON.parse(JSON.stringify(DEFAULT_DATA_SOURCES)),
@@ -3538,6 +3555,8 @@ footer{color:#384250}
         ADMIN_CONFIG = {
           ...def,
           ...loaded,
+          cardOverrides: { ...(loaded.cardOverrides || {}) },
+          datasets: { ...(loaded.datasets || {}) },
           dataSourcesCatalog: Array.isArray(loaded.dataSourcesCatalog) && loaded.dataSourcesCatalog.length ? loaded.dataSourcesCatalog : def.dataSourcesCatalog,
           sectionSources: { ...def.sectionSources, ...(loaded.sectionSources || {}) },
           branding: { ...def.branding, ...(loaded.branding || {}) }
@@ -3561,10 +3580,26 @@ footer{color:#384250}
         SERVICES.push(JSON.parse(JSON.stringify(s)));
       });
 
-      // 2. Surveys
+      // 2. Surveys & Editable Section Datasets
       SURVEYS.length = 0;
       const srcSurveys = Array.isArray(ADMIN_CONFIG.surveys) ? ADMIN_CONFIG.surveys : BASE_SURVEYS_SNAPSHOT;
       srcSurveys.forEach(s => SURVEYS.push(JSON.parse(JSON.stringify(s))));
+
+      const dsMap = [
+        ['nationalities', NATIONALITIES, BASE_NATIONALITIES_SNAPSHOT],
+        ['delegationStatuses', DELEGATION_STATUSES, BASE_DELEGATION_STATUSES_SNAPSHOT],
+        ['delegationTypes', DELEGATION_TYPES, BASE_DELEGATION_TYPES_SNAPSHOT],
+        ['licenseTypes', LICENSE_TYPES, BASE_LICENSE_TYPES_SNAPSHOT],
+        ['geoLocations', GEO_LOCATIONS, BASE_GEO_LOCATIONS_SNAPSHOT],
+        ['lucidyaInterests', LUCIDYA_INTERESTS, BASE_LUCIDYA_INTERESTS_SNAPSHOT],
+        ['underAnalysis', UNDER_ANALYSIS, BASE_UNDER_ANALYSIS_SNAPSHOT],
+        ['months', MONTHS, BASE_MONTHS_SNAPSHOT]
+      ];
+      dsMap.forEach(([key, arr, snap]) => {
+        arr.length = 0;
+        const src = Array.isArray(ADMIN_CONFIG.datasets?.[key]) ? ADMIN_CONFIG.datasets[key] : snap;
+        src.forEach(item => arr.push(JSON.parse(JSON.stringify(item))));
+      });
 
       // 3. Integrations
       const srcInt = ADMIN_CONFIG.integrations || BASE_INTEGRATIONS_SNAPSHOT;
@@ -3668,6 +3703,21 @@ footer{color:#384250}
           navEl.insertBefore(navBtn, intNavBtn);
         }
       });
+
+      // Apply per-card visibility & custom titles inside #pageMain
+      if (mainEl) {
+        mainEl.querySelectorAll('[data-filter-field]').forEach(cardEl => {
+          const fid = cardEl.getAttribute('data-filter-field');
+          if (!fid || fid.startsWith('kpi_') || fid.startsWith('custom_')) return;
+          const cov = ADMIN_CONFIG.cardOverrides?.[fid];
+          cardEl.classList.toggle('hidden', Boolean(cov?.hidden));
+          const h3 = cardEl.querySelector('h3');
+          if (h3 && cov) {
+            const customTitle = currentLang === 'ar' ? cov.ar : (cov.en || cov.ar);
+            if (customTitle) h3.textContent = customTitle;
+          }
+        });
+      }
     }
 
     function renderCustomFieldsInSections() {
@@ -3802,54 +3852,573 @@ footer{color:#384250}
       else if (currentAdminTab === 'settings') box.innerHTML = buildAdminSettingsTab();
     }
 
-    // ---- TAB 1: SECTIONS & ORDER ----
-    function buildAdminSectionsTab() {
-      const isAr = currentLang === 'ar';
+    // ---- TAB 1: 3-LEVEL HIERARCHICAL CMS (SECTIONS -> PARTS/CARDS -> SUB-CONTENT & LIVE DATA) ----
+    let selectedCmsSecId = 'sec-overview';
+    let selectedCmsPartId = 'kpi_total_services';
+
+    const CMS_DATASET_META = {
+      nationality: { key: 'nationalities', snap: () => BASE_NATIONALITIES_SNAPSHOT, mode: 'pct', titleAr: 'بيانات توزيع الجنسيات', titleEn: 'Nationalities Distribution Data' },
+      delegation_status: { key: 'delegationStatuses', snap: () => BASE_DELEGATION_STATUSES_SNAPSHOT, mode: 'pct_color', titleAr: 'بيانات حالات التفويض', titleEn: 'Delegation Statuses Data' },
+      delegation_type: { key: 'delegationTypes', snap: () => BASE_DELEGATION_TYPES_SNAPSHOT, mode: 'pct', titleAr: 'بيانات أنواع التفويض', titleEn: 'Delegation Types Data' },
+      license_type: { key: 'licenseTypes', snap: () => BASE_LICENSE_TYPES_SNAPSHOT, mode: 'pct_color', titleAr: 'بيانات أنواع التراخيص', titleEn: 'License Types Data' },
+      geo: { key: 'geoLocations', snap: () => BASE_GEO_LOCATIONS_SNAPSHOT, mode: 'geo', titleAr: 'بيانات الدول والمدن (هوت جار)', titleEn: 'Countries & Cities Data (Hotjar)' },
+      lucidya: { key: 'lucidyaInterests', snap: () => BASE_LUCIDYA_INTERESTS_SNAPSHOT, mode: 'pct_int', titleAr: 'بيانات اهتمامات وتفاعلات لوسيديا', titleEn: 'Lucidya Interests & Engagement Data' },
+      surveys: { key: 'surveys', snap: () => BASE_SURVEYS_SNAPSHOT, mode: 'surveys', titleAr: 'بيانات الاستبيانات والتفاعلات', titleEn: 'Surveys & Interactions Data' },
+      under_analysis: { key: 'underAnalysis', snap: () => BASE_UNDER_ANALYSIS_SNAPSHOT, mode: 'analysis', titleAr: 'بيانات الخدمات تحت التحليل', titleEn: 'Services Under Analysis Data' },
+      trend: { key: 'months', snap: () => BASE_MONTHS_SNAPSHOT, mode: 'months', titleAr: 'معاملات الأداء الشهري (يناير - ديسمبر)', titleEn: 'Monthly Trend Factors (Jan - Dec)' }
+    };
+
+    const CMS_SERVICE_CARD_COLS = {
+      ben_categories_waqar: ['requests', 'visits'],
+      residency_gender_age: ['requests', 'visits'],
+      channels: ['requests'],
+      request_status: ['requests', 'complaints'],
+      top_requested: ['requests'],
+      least_requested: ['requests'],
+      most_favorited: ['favorites'],
+      most_searched: ['searches'],
+      requests_by_beneficiary_type: ['requests'],
+      return_rejection_reasons: ['requests', 'complaints'],
+      problem_fields: ['requests', 'complaints'],
+      detailed_table: ['requests', 'avgMinutes', 'rating'],
+      visits_bounce: ['visits', 'bounce'],
+      tech_stack: ['visits', 'bounce'],
+      fast_services: ['avgMinutes'],
+      slow_services: ['avgMinutes'],
+      complaints: ['complaints'],
+      ratings: ['rating']
+    };
+
+    function getCmsPartsForSection(secId) {
+      const parts = [];
+      if (secId === 'sec-overview') {
+        const order = ADMIN_CONFIG.kpiOrder || DEFAULT_KPI_IDS;
+        order.forEach((kid, idx) => {
+          const ov = ADMIN_CONFIG.kpiOverrides?.[kid] || {};
+          const meta = FILTER_APPLICABILITY[kid] || {};
+          parts.push({
+            id: kid,
+            kind: 'kpi',
+            kpiIndex: idx,
+            ar: ov.ar || meta.ar || kid,
+            en: ov.en || meta.en || kid,
+            hidden: Boolean(ov.hidden)
+          });
+        });
+      } else {
+        Object.keys(FIELD_SECTION_MAP).forEach(fid => {
+          if (FIELD_SECTION_MAP[fid] === secId && !fid.startsWith('kpi_')) {
+            const cov = ADMIN_CONFIG.cardOverrides?.[fid] || {};
+            const meta = FILTER_APPLICABILITY[fid] || {};
+            parts.push({
+              id: fid,
+              kind: 'card',
+              ar: cov.ar || meta.ar || fid,
+              en: cov.en || meta.en || fid,
+              hidden: Boolean(cov.hidden)
+            });
+          }
+        });
+      }
+      (ADMIN_CONFIG.customFields || []).forEach((cf, idx) => {
+        if (cf.section === secId) {
+          parts.push({
+            id: cf.id,
+            kind: 'custom',
+            cfIndex: idx,
+            ar: cf.ar,
+            en: cf.en || cf.ar,
+            hidden: Boolean(cf.hidden)
+          });
+        }
+      });
+      return parts;
+    }
+
+    function adminSelectCmsSection(secId) {
+      selectedCmsSecId = secId;
+      const parts = getCmsPartsForSection(secId);
+      selectedCmsPartId = parts.length ? parts[0].id : '';
+      renderAdminPage();
+    }
+
+    function adminSelectCmsPart(partId) {
+      selectedCmsPartId = partId;
+      renderAdminPage();
+    }
+
+    function adminUpdateCardOverride(fid, prop, val) {
+      if (!ADMIN_CONFIG.cardOverrides) ADMIN_CONFIG.cardOverrides = {};
+      if (!ADMIN_CONFIG.cardOverrides[fid]) ADMIN_CONFIG.cardOverrides[fid] = {};
+      ADMIN_CONFIG.cardOverrides[fid][prop] = val;
+      saveAdminConfig(currentLang === 'ar' ? 'تم حفظ تعديل البطاقة' : 'Card updated');
+      renderAdminPage();
+    }
+
+    function adminToggleCardHidden(fid) {
+      if (!ADMIN_CONFIG.cardOverrides) ADMIN_CONFIG.cardOverrides = {};
+      if (!ADMIN_CONFIG.cardOverrides[fid]) ADMIN_CONFIG.cardOverrides[fid] = {};
+      ADMIN_CONFIG.cardOverrides[fid].hidden = !ADMIN_CONFIG.cardOverrides[fid].hidden;
+      saveAdminConfig(currentLang === 'ar' ? 'تم تحديث ظهور البطاقة' : 'Card visibility updated');
+      renderAdminPage();
+    }
+
+    function adminUpdateCustomFieldProp(cfIdx, prop, val) {
+      const cf = ADMIN_CONFIG.customFields?.[cfIdx];
+      if (!cf) return;
+      cf[prop] = val;
+      saveAdminConfig(currentLang === 'ar' ? 'تم تحديث الحقل المخصص' : 'Custom field updated');
+      renderAdminPage();
+    }
+
+    function ensureEditableDataset(dsKey) {
+      if (dsKey === 'surveys') {
+        if (!Array.isArray(ADMIN_CONFIG.surveys)) ADMIN_CONFIG.surveys = JSON.parse(JSON.stringify(SURVEYS));
+        return ADMIN_CONFIG.surveys;
+      }
+      if (!ADMIN_CONFIG.datasets) ADMIN_CONFIG.datasets = {};
+      if (!Array.isArray(ADMIN_CONFIG.datasets[dsKey])) {
+        const meta = Object.values(CMS_DATASET_META).find(m => m.key === dsKey);
+        ADMIN_CONFIG.datasets[dsKey] = meta ? JSON.parse(JSON.stringify(meta.snap())) : [];
+      }
+      return ADMIN_CONFIG.datasets[dsKey];
+    }
+
+    function adminUpdateDatasetItem(dsKey, idx, prop, val, isNum, isPercentRatio) {
+      const list = ensureEditableDataset(dsKey);
+      if (!list[idx]) return;
+      let parsed = val;
+      if (isNum) {
+        const n = Number(val);
+        parsed = Number.isFinite(n) ? (isPercentRatio ? +(n / 100).toFixed(4) : n) : 0;
+      }
+      list[idx][prop] = parsed;
+      saveAdminConfig(currentLang === 'ar' ? 'تم تحديث البيانات مباشرة في الداش بورد' : 'Live data updated');
+    }
+
+    function adminAddDatasetItem(dsKey, mode) {
+      const list = ensureEditableDataset(dsKey);
+      if (mode === 'surveys') {
+        list.push({ ar: 'استبيان جديد', en: 'New Survey', interactions: 25, statusAr: 'مضاف من الإدارة', statusEn: 'Admin added' });
+      } else if (mode === 'geo') {
+        list.push({ countryAr: 'السعودية', countryEn: 'Saudi Arabia', cityAr: 'مدينة جديدة', cityEn: 'New City', pct: 0.05 });
+      } else if (mode === 'analysis') {
+        list.push({ svcCat: 'agriculture', ar: 'خدمة جديدة تحت التحليل', en: 'New Service Under Analysis', stageAr: 'جمع المتطلبات', stageEn: 'Requirements', progress: 50 });
+      } else if (mode === 'pct_color') {
+        list.push({ ar: 'بند جديد', en: 'New Item', pct: 0.05, color: '#1b8354' });
+      } else if (mode === 'pct_int') {
+        list.push({ ar: 'موضوع جديد', en: 'New Topic', pct: 10 });
+      } else {
+        list.push({ ar: 'بند جديد', en: 'New Item', pct: 0.05 });
+      }
+      saveAdminConfig(currentLang === 'ar' ? 'تمت إضافة صف بيانات جديد' : 'New data row added');
+      renderAdminPage();
+    }
+
+    function adminDeleteDatasetItem(dsKey, idx) {
+      const list = ensureEditableDataset(dsKey);
+      if (list.length <= 1) {
+        showAdminToast(currentLang === 'ar' ? 'يجب الإبقاء على صف واحد على الأقل' : 'Keep at least one row');
+        return;
+      }
+      list.splice(idx, 1);
+      saveAdminConfig(currentLang === 'ar' ? 'تم حذف صف البيانات' : 'Data row deleted');
+      renderAdminPage();
+    }
+
+    function adminResetDataset(dsKey) {
+      if (dsKey === 'surveys') {
+        ADMIN_CONFIG.surveys = null;
+      } else if (ADMIN_CONFIG.datasets) {
+        delete ADMIN_CONFIG.datasets[dsKey];
+      }
+      saveAdminConfig(currentLang === 'ar' ? 'تمت استعادة البيانات الافتراضية لهذا الجزء' : 'Dataset reset to default');
+      renderAdminPage();
+    }
+
+    function adminJumpToFiltersForPart(fid) {
+      showAllFaFields = false;
+      const pSec = getFieldSectionId(fid);
+      if (pSec) selectedFaSectionId = pSec;
+      selectedFaFieldId = fid;
+      switchAdminTab('filters');
+    }
+
+    function buildCmsDatasetEditorHtml(partId, isAr) {
+      const meta = CMS_DATASET_META[partId];
+      if (!meta) return '';
+      const dsKey = meta.key;
+      const rows = dsKey === 'surveys'
+        ? (Array.isArray(ADMIN_CONFIG.surveys) ? ADMIN_CONFIG.surveys : SURVEYS)
+        : (Array.isArray(ADMIN_CONFIG.datasets?.[dsKey]) ? ADMIN_CONFIG.datasets[dsKey] : meta.snap());
+      const canAddDel = meta.mode !== 'months';
+
+      let headHtml = '';
+      let bodyHtml = '';
+
+      if (meta.mode === 'pct' || meta.mode === 'pct_color') {
+        headHtml = `<tr>
+          <th class="p-2 text-start">${isAr ? 'الاسم (عربي)' : 'Label (AR)'}</th>
+          <th class="p-2 text-start">${isAr ? 'الاسم (إنجليزي)' : 'Label (EN)'}</th>
+          <th class="p-2 text-start">${isAr ? 'النسبة (%)' : 'Share (%)'}</th>
+          ${meta.mode === 'pct_color' ? `<th class="p-2 text-center">${isAr ? 'اللون' : 'Color'}</th>` : ''}
+          <th class="p-2 text-center">${isAr ? 'حذف' : 'Del'}</th>
+        </tr>`;
+        bodyHtml = rows.map((r, i) => `
+          <tr>
+            <td class="p-1.5"><input class="admin-input" value="${escAttr(r.ar)}" onchange="adminUpdateDatasetItem('${dsKey}',${i},'ar',this.value,false)" /></td>
+            <td class="p-1.5"><input class="admin-input" value="${escAttr(r.en)}" onchange="adminUpdateDatasetItem('${dsKey}',${i},'en',this.value,false)" /></td>
+            <td class="p-1.5"><input type="number" step="0.1" class="admin-input" value="${+(Number(r.pct || 0) * 100).toFixed(1)}" onchange="adminUpdateDatasetItem('${dsKey}',${i},'pct',this.value,true,true)" /></td>
+            ${meta.mode === 'pct_color' ? `<td class="p-1.5 text-center"><input type="color" value="${escAttr(r.color || '#1b8354')}" class="admin-input !h-[32px] !p-1 cursor-pointer" onchange="adminUpdateDatasetItem('${dsKey}',${i},'color',this.value,false)" /></td>` : ''}
+            <td class="p-1.5 text-center"><button type="button" class="admin-btn admin-btn-danger admin-btn-sm" onclick="adminDeleteDatasetItem('${dsKey}',${i})">×</button></td>
+          </tr>`).join('');
+      } else if (meta.mode === 'pct_int') {
+        headHtml = `<tr>
+          <th class="p-2 text-start">${isAr ? 'الموضوع (عربي)' : 'Topic (AR)'}</th>
+          <th class="p-2 text-start">${isAr ? 'الموضوع (إنجليزي)' : 'Topic (EN)'}</th>
+          <th class="p-2 text-start">${isAr ? 'النسبة (%)' : 'Share (%)'}</th>
+          <th class="p-2 text-center">${isAr ? 'حذف' : 'Del'}</th>
+        </tr>`;
+        bodyHtml = rows.map((r, i) => `
+          <tr>
+            <td class="p-1.5"><input class="admin-input" value="${escAttr(r.ar)}" onchange="adminUpdateDatasetItem('${dsKey}',${i},'ar',this.value,false)" /></td>
+            <td class="p-1.5"><input class="admin-input" value="${escAttr(r.en)}" onchange="adminUpdateDatasetItem('${dsKey}',${i},'en',this.value,false)" /></td>
+            <td class="p-1.5"><input type="number" step="1" class="admin-input" value="${Number(r.pct || 0)}" onchange="adminUpdateDatasetItem('${dsKey}',${i},'pct',this.value,true,false)" /></td>
+            <td class="p-1.5 text-center"><button type="button" class="admin-btn admin-btn-danger admin-btn-sm" onclick="adminDeleteDatasetItem('${dsKey}',${i})">×</button></td>
+          </tr>`).join('');
+      } else if (meta.mode === 'geo') {
+        headHtml = `<tr>
+          <th class="p-2 text-start">${isAr ? 'الدولة (عربي)' : 'Country (AR)'}</th>
+          <th class="p-2 text-start">${isAr ? 'المدينة (عربي)' : 'City (AR)'}</th>
+          <th class="p-2 text-start">${isAr ? 'المدينة (EN)' : 'City (EN)'}</th>
+          <th class="p-2 text-start">${isAr ? 'النسبة (%)' : 'Share (%)'}</th>
+          <th class="p-2 text-center">${isAr ? 'حذف' : 'Del'}</th>
+        </tr>`;
+        bodyHtml = rows.map((r, i) => `
+          <tr>
+            <td class="p-1.5"><input class="admin-input" value="${escAttr(r.countryAr)}" onchange="adminUpdateDatasetItem('${dsKey}',${i},'countryAr',this.value,false)" /></td>
+            <td class="p-1.5"><input class="admin-input" value="${escAttr(r.cityAr)}" onchange="adminUpdateDatasetItem('${dsKey}',${i},'cityAr',this.value,false)" /></td>
+            <td class="p-1.5"><input class="admin-input" value="${escAttr(r.cityEn)}" onchange="adminUpdateDatasetItem('${dsKey}',${i},'cityEn',this.value,false)" /></td>
+            <td class="p-1.5"><input type="number" step="0.1" class="admin-input" value="${+(Number(r.pct || 0) * 100).toFixed(1)}" onchange="adminUpdateDatasetItem('${dsKey}',${i},'pct',this.value,true,true)" /></td>
+            <td class="p-1.5 text-center"><button type="button" class="admin-btn admin-btn-danger admin-btn-sm" onclick="adminDeleteDatasetItem('${dsKey}',${i})">×</button></td>
+          </tr>`).join('');
+      } else if (meta.mode === 'surveys') {
+        headHtml = `<tr>
+          <th class="p-2 text-start">${isAr ? 'عنوان الاستبيان (عربي)' : 'Survey Title (AR)'}</th>
+          <th class="p-2 text-start">${isAr ? 'العنوان (إنجليزي)' : 'Title (EN)'}</th>
+          <th class="p-2 text-start">${isAr ? 'التفاعلات' : 'Interactions'}</th>
+          <th class="p-2 text-center">${isAr ? 'حذف' : 'Del'}</th>
+        </tr>`;
+        bodyHtml = rows.map((r, i) => `
+          <tr>
+            <td class="p-1.5"><input class="admin-input" value="${escAttr(r.ar)}" onchange="adminUpdateDatasetItem('surveys',${i},'ar',this.value,false)" /></td>
+            <td class="p-1.5"><input class="admin-input" value="${escAttr(r.en)}" onchange="adminUpdateDatasetItem('surveys',${i},'en',this.value,false)" /></td>
+            <td class="p-1.5"><input type="number" class="admin-input" value="${Number(r.interactions || 0)}" onchange="adminUpdateDatasetItem('surveys',${i},'interactions',this.value,true,false)" /></td>
+            <td class="p-1.5 text-center"><button type="button" class="admin-btn admin-btn-danger admin-btn-sm" onclick="adminDeleteDatasetItem('surveys',${i})">×</button></td>
+          </tr>`).join('');
+      } else if (meta.mode === 'analysis') {
+        headHtml = `<tr>
+          <th class="p-2 text-start">${isAr ? 'الخدمة (عربي)' : 'Service (AR)'}</th>
+          <th class="p-2 text-start">${isAr ? 'المرحلة (عربي)' : 'Stage (AR)'}</th>
+          <th class="p-2 text-start">${isAr ? 'الإنجاز (%)' : 'Progress (%)'}</th>
+          <th class="p-2 text-center">${isAr ? 'حذف' : 'Del'}</th>
+        </tr>`;
+        bodyHtml = rows.map((r, i) => `
+          <tr>
+            <td class="p-1.5"><input class="admin-input" value="${escAttr(r.ar)}" onchange="adminUpdateDatasetItem('${dsKey}',${i},'ar',this.value,false)" /></td>
+            <td class="p-1.5"><input class="admin-input" value="${escAttr(r.stageAr)}" onchange="adminUpdateDatasetItem('${dsKey}',${i},'stageAr',this.value,false)" /></td>
+            <td class="p-1.5"><input type="number" min="0" max="100" class="admin-input" value="${Number(r.progress || 0)}" onchange="adminUpdateDatasetItem('${dsKey}',${i},'progress',this.value,true,false)" /></td>
+            <td class="p-1.5 text-center"><button type="button" class="admin-btn admin-btn-danger admin-btn-sm" onclick="adminDeleteDatasetItem('${dsKey}',${i})">×</button></td>
+          </tr>`).join('');
+      } else if (meta.mode === 'months') {
+        headHtml = `<tr>
+          <th class="p-2 text-start">${isAr ? 'الشهر' : 'Month'}</th>
+          <th class="p-2 text-start">${isAr ? 'الاسم بالإنجليزية' : 'EN Label'}</th>
+          <th class="p-2 text-start">${isAr ? 'معامل الحجم الشهري' : 'Monthly Factor'}</th>
+        </tr>`;
+        bodyHtml = rows.map((r, i) => `
+          <tr>
+            <td class="p-1.5"><input class="admin-input" value="${escAttr(r.ar)}" onchange="adminUpdateDatasetItem('${dsKey}',${i},'ar',this.value,false)" /></td>
+            <td class="p-1.5"><input class="admin-input" value="${escAttr(r.en)}" onchange="adminUpdateDatasetItem('${dsKey}',${i},'en',this.value,false)" /></td>
+            <td class="p-1.5"><input type="number" step="0.02" class="admin-input" value="${Number(r.factor || 1)}" onchange="adminUpdateDatasetItem('${dsKey}',${i},'factor',this.value,true,false)" /></td>
+          </tr>`).join('');
+      }
+
       return `
-        <div class="naama-card p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#e5e7eb]">
+        <div class="space-y-3 pt-3 border-t border-[#e5e7eb]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-sm font-bold text-[#14573a]">${isAr ? 'إدارة أقسام الداش بورد وترتيب ظهورها' : 'Manage Dashboard Sections & Display Order'}</h3>
-              <p class="text-xs text-[#4d5761]">${isAr ? 'استخدم الأسهم لإعادة ترتيب الأقسام في الصفحة وشريط التنقل العلوي، أو عدّل العنوان والوصف أو أخفِ القسم مؤقتاً (إدارة مصادر المعلومات انتقلت إلى تاب «3. ربط الفلاتر ومصادر المعلومات»)' : 'Reorder sections in both the main page and top navbar, edit titles/descriptions, or toggle visibility (data sources moved to Tab 3)'}</p>
+              <div class="text-xs font-extrabold text-[#14573a]">${isAr ? meta.titleAr : meta.titleEn} (${rows.length})</div>
+              <div class="text-[11px] text-[#4d5761]">${isAr ? 'أي تعديل هنا ينعكس فوراً على الرسم البياني والبيانات داخل الداش بورد' : 'Any edit updates the live chart immediately'}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              ${canAddDel ? `<button type="button" class="admin-btn admin-btn-primary admin-btn-sm" onclick="adminAddDatasetItem('${dsKey}','${meta.mode}')">+ ${isAr ? 'إضافة صف' : 'Add Row'}</button>` : ''}
+              <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="adminResetDataset('${dsKey}')">${isAr ? 'استعادة الافتراضي' : 'Reset'}</button>
             </div>
           </div>
-          <div class="space-y-3">
-            ${ADMIN_CONFIG.sections.map((s, idx) => `
-              <div class="p-4 rounded-xl border ${s.hidden ? 'bg-[#f3f4f6] border-[#d1d5db] opacity-75' : 'bg-[#f9fafb] border-[#d8ece1]'} space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="w-7 h-7 rounded-lg bg-[#1b8354] text-white font-extrabold text-xs flex items-center justify-center">${idx + 1}</span>
-                    <span class="font-bold text-sm text-[#14573a]">${isAr ? s.ar : (s.en || s.ar)}</span>
-                    ${s.hidden ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">${isAr ? 'مخفي' : 'Hidden'}</span>` : ''}
-                  </div>
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" ${idx === 0 ? 'disabled style="opacity:.4"' : ''} onclick="adminMoveSection(${idx}, -1)">↑ ${isAr ? 'أعلى' : 'Up'}</button>
-                    <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" ${idx === ADMIN_CONFIG.sections.length - 1 ? 'disabled style="opacity:.4"' : ''} onclick="adminMoveSection(${idx}, 1)">↓ ${isAr ? 'أسفل' : 'Down'}</button>
-                    <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="adminToggleSection(${idx})">${s.hidden ? (isAr ? 'إظهار' : 'Show') : (isAr ? 'إخفاء' : 'Hide')}</button>
-                    ${s.id === 'sec-overview'
-                      ? `<button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="adminJumpToKpisEditor('kpisEditorBox')">⊞ ${isAr ? `البطاقات الرئيسية (${(ADMIN_CONFIG.kpiOrder || DEFAULT_KPI_IDS).length})` : `Main Cards (${(ADMIN_CONFIG.kpiOrder || DEFAULT_KPI_IDS).length})`}</button>`
-                      : ((ADMIN_CONFIG.customFields || []).some(cf => cf.section === s.id)
-                          ? `<button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="adminJumpToKpisEditor('cfFormBox')">⊞ ${isAr ? `الحقول المضافة (${(ADMIN_CONFIG.customFields || []).filter(cf => cf.section === s.id).length})` : `Added Fields (${(ADMIN_CONFIG.customFields || []).filter(cf => cf.section === s.id).length})`}</button>`
-                          : '')}
-                    <button type="button" class="admin-btn admin-btn-primary admin-btn-sm" onclick="adminJumpAddCustomField('${s.id}')">+ ${isAr ? 'إضافة حقل لهذا القسم' : 'Add Field Here'}</button>
-                  </div>
+          <div class="overflow-x-auto border border-[#e5e7eb] rounded-xl">
+            <table class="w-full text-xs">
+              <thead class="bg-[#f3f4f6] text-[#384250]">${headHtml}</thead>
+              <tbody class="divide-y divide-[#edf0f1]">${bodyHtml}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function buildCmsServicesInlineHtml(partId, isAr) {
+      const cols = CMS_SERVICE_CARD_COLS[partId] || ['requests'];
+      const colLabels = {
+        requests: isAr ? 'الطلبات' : 'Requests',
+        visits: isAr ? 'الزيارات' : 'Visits',
+        bounce: isAr ? 'الارتداد %' : 'Bounce %',
+        avgMinutes: isAr ? 'الزمن (د)' : 'Avg Min',
+        rating: isAr ? 'التقييم /5' : 'Rating /5',
+        complaints: isAr ? 'الشكاوى' : 'Complaints',
+        favorites: isAr ? 'المفضلة' : 'Favorites',
+        searches: isAr ? 'البحث' : 'Searches'
+      };
+      return `
+        <div class="space-y-3 pt-3 border-t border-[#e5e7eb]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-[#14573a]">${isAr ? `البيانات المغذية لهذا الجزء — خدمات منصة نما (${SERVICES.length})` : `Underlying Service Metrics (${SERVICES.length})`}</div>
+              <div class="text-[11px] text-[#4d5761]">${isAr ? 'عدّل الأرقام مباشرة هنا وسيتحدث هذا الجزء وكافة الرسوم المرتبطة فوراً' : 'Edit numbers directly here to update this card and related charts live'}</div>
+            </div>
+            <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="switchAdminTab('data')">${isAr ? 'فتح محرر الخدمات الكامل ↗' : 'Full Services Editor ↗'}</button>
+          </div>
+          <div class="overflow-x-auto border border-[#e5e7eb] rounded-xl max-h-[340px] overflow-y-auto">
+            <table class="w-full text-xs">
+              <thead class="bg-[#f3f4f6] text-[#384250] sticky top-0">
+                <tr>
+                  <th class="p-2 text-start">${isAr ? 'الخدمة' : 'Service'}</th>
+                  ${cols.map(c => `<th class="p-2 text-start">${colLabels[c] || c}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#edf0f1]">
+                ${SERVICES.map(s => `
+                  <tr>
+                    <td class="p-1.5 font-semibold text-[#14573a]">${isAr ? s.ar : (s.en || s.ar)}</td>
+                    ${cols.map(c => `<td class="p-1.5"><input type="number" step="${c === 'rating' || c === 'avgMinutes' || c === 'bounce' ? '0.1' : '1'}" class="admin-input" value="${Number(s[c] ?? 0)}" onchange="adminUpdateService('${s.id}','${c}',this.value,true)" /></td>`).join('')}
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function buildAdminSectionsTab() {
+      const isAr = currentLang === 'ar';
+      const sections = ADMIN_CONFIG.sections || DEFAULT_SECTIONS;
+      let secIdx = sections.findIndex(s => s.id === selectedCmsSecId);
+      if (secIdx < 0) { secIdx = 0; selectedCmsSecId = sections[0]?.id || 'sec-overview'; }
+      const activeSec = sections[secIdx];
+      const parts = getCmsPartsForSection(activeSec.id);
+      let activePart = parts.find(p => p.id === selectedCmsPartId) || parts[0] || null;
+      if (activePart) selectedCmsPartId = activePart.id;
+
+      // Build Level 3 content panel for the selected part
+      let partEditorHtml = '';
+      if (!activePart) {
+        partEditorHtml = `<div class="p-4 rounded-xl bg-[#f9fafb] border border-[#e5e7eb] text-xs text-[#4d5761] text-center">${isAr ? 'لا توجد بطاقات داخل هذا القسم بعد — اضغط «+ إضافة حقل لهذا القسم» لإضافة أول بطاقة.' : 'No cards in this section yet.'}</div>`;
+      } else if (activePart.kind === 'kpi') {
+        const kid = activePart.id;
+        const ov = ADMIN_CONFIG.kpiOverrides?.[kid] || {};
+        const kpiOrder = ADMIN_CONFIG.kpiOrder || DEFAULT_KPI_IDS;
+        const kIdx = activePart.kpiIndex;
+        partEditorHtml = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#e5e7eb]">
+              <div>
+                <div class="text-[11px] font-bold text-[#1b8354]">${isAr ? 'المستوى 3 — تحرير البطاقة الرئيسية وبياناتها' : 'Level 3 — Edit Executive KPI Card & Value'}</div>
+                <h4 class="text-sm font-extrabold text-[#14573a]">${isAr ? activePart.ar : activePart.en}</h4>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" ${kIdx === 0 ? 'disabled style="opacity:.4"' : ''} onclick="adminMoveKpi(${kIdx}, -1)">↑ ${isAr ? 'أعلى' : 'Up'}</button>
+                <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" ${kIdx === kpiOrder.length - 1 ? 'disabled style="opacity:.4"' : ''} onclick="adminMoveKpi(${kIdx}, 1)">↓ ${isAr ? 'أسفل' : 'Down'}</button>
+                <button type="button" class="admin-btn admin-btn-sm ${ov.hidden ? 'admin-btn-danger' : 'admin-btn-outline'}" onclick="adminToggleKpi('${kid}')">${ov.hidden ? (isAr ? 'مخفي — إظهار' : 'Hidden — Show') : (isAr ? 'ظاهر — إخفاء' : 'Visible — Hide')}</button>
+                <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="adminJumpToFiltersForPart('${kid}')">🔗 ${isAr ? 'الفلاتر والمصدر' : 'Filters & Source'}</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'عنوان البطاقة (عربي)' : 'Card Title (AR)'}</label>
+                <input class="admin-input" placeholder="${escAttr(FILTER_APPLICABILITY[kid]?.ar || kid)}" value="${escAttr(ov.ar || '')}" onchange="adminUpdateKpi('${kid}','ar',this.value);renderAdminPage()" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'عنوان البطاقة (إنجليزي)' : 'Card Title (EN)'}</label>
+                <input class="admin-input" placeholder="${escAttr(FILTER_APPLICABILITY[kid]?.en || kid)}" value="${escAttr(ov.en || '')}" onchange="adminUpdateKpi('${kid}','en',this.value);renderAdminPage()" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'القيمة المخصصة (اتركها فارغة للحساب التلقائي)' : 'Custom Value Override (blank = Auto)'}</label>
+                <input class="admin-input" placeholder="${isAr ? 'تلقائي من البيانات' : 'Auto calculated'}" value="${escAttr(ov.customValue ?? '')}" onchange="adminUpdateKpi('${kid}','customValue',this.value)" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'الوصف الفرعي أسفل الرقم' : 'Subtitle Below Number'}</label>
+                <input class="admin-input" placeholder="${isAr ? 'وصف اختياري...' : 'Optional subtitle...'}" value="${escAttr(isAr ? (ov.subAr || '') : (ov.subEn || ''))}" onchange="adminUpdateKpi('${kid}','${isAr ? 'subAr' : 'subEn'}',this.value)" />
+              </div>
+            </div>
+          </div>`;
+      } else if (activePart.kind === 'custom') {
+        const cfIdx = activePart.cfIndex;
+        const cf = ADMIN_CONFIG.customFields[cfIdx];
+        partEditorHtml = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#e5e7eb]">
+              <div>
+                <div class="text-[11px] font-bold text-[#1b8354]">${isAr ? 'المستوى 3 — تحرير الحقل المخصص وبياناته' : 'Level 3 — Edit Custom Field & Data'}</div>
+                <h4 class="text-sm font-extrabold text-[#14573a]">${isAr ? cf.ar : (cf.en || cf.ar)}</h4>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" class="admin-btn admin-btn-sm ${cf.hidden ? 'admin-btn-danger' : 'admin-btn-outline'}" onclick="adminUpdateCustomFieldProp(${cfIdx},'hidden',${!cf.hidden})">${cf.hidden ? (isAr ? 'مخفي — إظهار' : 'Hidden — Show') : (isAr ? 'ظاهر — إخفاء' : 'Visible — Hide')}</button>
+                <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="adminJumpToFiltersForPart('${cf.id}')">🔗 ${isAr ? 'الفلاتر والمصدر' : 'Filters & Source'}</button>
+                <button type="button" class="admin-btn admin-btn-danger admin-btn-sm" onclick="adminDeleteCustomField(${cfIdx})">${isAr ? 'حذف الحقل' : 'Delete'}</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'اسم الحقل (عربي)' : 'Field Name (AR)'}</label>
+                <input class="admin-input" value="${escAttr(cf.ar)}" onchange="adminUpdateCustomFieldProp(${cfIdx},'ar',this.value)" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'اسم الحقل (إنجليزي)' : 'Field Name (EN)'}</label>
+                <input class="admin-input" value="${escAttr(cf.en || '')}" onchange="adminUpdateCustomFieldProp(${cfIdx},'en',this.value)" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'القيمة' : 'Value'}</label>
+                <input class="admin-input" value="${escAttr(cf.value)}" onchange="adminUpdateCustomFieldProp(${cfIdx},'value',this.value)" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'لون الشريط' : 'Accent Color'}</label>
+                <input type="color" class="admin-input !h-[34px] !p-1 cursor-pointer" value="${escAttr(cf.accent || '#1b8354')}" onchange="adminUpdateCustomFieldProp(${cfIdx},'accent',this.value)" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'الوصف (عربي)' : 'Description (AR)'}</label>
+                <input class="admin-input" value="${escAttr(cf.descAr || '')}" onchange="adminUpdateCustomFieldProp(${cfIdx},'descAr',this.value)" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'الوصف (إنجليزي)' : 'Description (EN)'}</label>
+                <input class="admin-input" value="${escAttr(cf.descEn || '')}" onchange="adminUpdateCustomFieldProp(${cfIdx},'descEn',this.value)" />
+              </div>
+            </div>
+          </div>`;
+      } else {
+        const fid = activePart.id;
+        const cov = ADMIN_CONFIG.cardOverrides?.[fid] || {};
+        const dataEditor = CMS_DATASET_META[fid]
+          ? buildCmsDatasetEditorHtml(fid, isAr)
+          : buildCmsServicesInlineHtml(fid, isAr);
+        partEditorHtml = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#e5e7eb]">
+              <div>
+                <div class="text-[11px] font-bold text-[#1b8354]">${isAr ? 'المستوى 3 — تحرير الجزء والمحتوى الفرعي والبيانات' : 'Level 3 — Edit Sub-Part & Live Data'}</div>
+                <h4 class="text-sm font-extrabold text-[#14573a]">${isAr ? activePart.ar : activePart.en}</h4>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" class="admin-btn admin-btn-sm ${cov.hidden ? 'admin-btn-danger' : 'admin-btn-outline'}" onclick="adminToggleCardHidden('${fid}')">${cov.hidden ? (isAr ? 'مخفي — إظهار' : 'Hidden — Show') : (isAr ? 'ظاهر — إخفاء' : 'Visible — Hide')}</button>
+                <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="adminJumpToFiltersForPart('${fid}')">🔗 ${isAr ? 'الفلاتر والمصدر' : 'Filters & Source'}</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'عنوان الجزء (عربي)' : 'Part Title (AR)'}</label>
+                <input class="admin-input" placeholder="${escAttr(FILTER_APPLICABILITY[fid]?.ar || fid)}" value="${escAttr(cov.ar || '')}" onchange="adminUpdateCardOverride('${fid}','ar',this.value)" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'عنوان الجزء (إنجليزي)' : 'Part Title (EN)'}</label>
+                <input class="admin-input" placeholder="${escAttr(FILTER_APPLICABILITY[fid]?.en || fid)}" value="${escAttr(cov.en || '')}" onchange="adminUpdateCardOverride('${fid}','en',this.value)" />
+              </div>
+            </div>
+            ${dataEditor}
+          </div>`;
+      }
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- LEFT COLUMN: LEVEL 1 (MAIN SECTIONS) + LEVEL 2 (SUB-PARTS INSIDE SELECTED SECTION) -->
+          <div class="naama-card p-4 lg:col-span-4 space-y-4">
+            <!-- LEVEL 1: MAIN SECTIONS -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#e5e7eb]">
+                <h3 class="text-xs font-extrabold text-[#14573a]">${isAr ? '1. الأقسام الرئيسية' : '1. Main Sections'}</h3>
+                <span class="text-[10.5px] font-semibold text-[#4d5761]">${sections.length}</span>
+              </div>
+              <div class="space-y-1.5">
+                ${sections.map((s, idx) => {
+                  const isSel = s.id === activeSec.id;
+                  const pCnt = getCmsPartsForSection(s.id).length;
+                  return `
+                    <div class="rounded-lg border p-2 transition ${isSel ? 'bg-[#1b8354] text-white border-[#1b8354]' : (s.hidden ? 'bg-[#f3f4f6] text-[#4d5761] border-[#d1d5db] opacity-75' : 'bg-[#f0f8f4] text-[#14573a] border-[#d8ece1]')}">
+                      <div class="flex items-center justify-between gap-1.5">
+                        <button type="button" onclick="adminSelectCmsSection('${s.id}')" class="flex-1 text-start text-xs font-bold truncate cursor-pointer">
+                          ${idx + 1}. ${isAr ? s.ar : (s.en || s.ar)}
+                        </button>
+                        <span class="text-[10.5px] px-1.5 py-0.5 rounded shrink-0 ${isSel ? 'bg-white/25 text-white' : 'bg-white text-[#14573a]'}">${pCnt}</span>
+                      </div>
+                      <div class="flex items-center gap-1 mt-1.5">
+                        <button type="button" class="text-[10.5px] px-1.5 py-0.5 rounded cursor-pointer ${isSel ? 'bg-white/20 text-white' : 'bg-white text-[#14573a] border border-[#d8ece1]'}" ${idx === 0 ? 'disabled style="opacity:.4"' : ''} onclick="adminMoveSection(${idx}, -1)">↑</button>
+                        <button type="button" class="text-[10.5px] px-1.5 py-0.5 rounded cursor-pointer ${isSel ? 'bg-white/20 text-white' : 'bg-white text-[#14573a] border border-[#d8ece1]'}" ${idx === sections.length - 1 ? 'disabled style="opacity:.4"' : ''} onclick="adminMoveSection(${idx}, 1)">↓</button>
+                        <button type="button" class="text-[10.5px] px-2 py-0.5 rounded cursor-pointer ${isSel ? 'bg-white/20 text-white' : 'bg-white text-[#14573a] border border-[#d8ece1]'}" onclick="adminToggleSection(${idx})">${s.hidden ? (isAr ? 'إظهار' : 'Show') : (isAr ? 'إخفاء' : 'Hide')}</button>
+                      </div>
+                    </div>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- LEVEL 2: SUB-PARTS / CARDS INSIDE SELECTED SECTION -->
+            <div class="space-y-2 pt-3 border-t border-[#e5e7eb]">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xs font-extrabold text-[#14573a]">${isAr ? `2. الأجزاء داخل القسم (${parts.length})` : `2. Parts in Section (${parts.length})`}</h3>
+                <button type="button" class="admin-btn admin-btn-primary admin-btn-sm" onclick="adminJumpAddCustomField('${activeSec.id}')">+ ${isAr ? 'حقل جديد' : 'Add'}</button>
+              </div>
+              <div class="max-h-[340px] overflow-y-auto space-y-1 pe-1">
+                ${parts.map(p => {
+                  const isSel = activePart && p.id === activePart.id;
+                  const tag = p.kind === 'kpi' ? 'KPI' : (p.kind === 'custom' ? (isAr ? 'مخصص' : 'Custom') : (CMS_DATASET_META[p.id] ? (isAr ? 'جدول' : 'Data') : (isAr ? 'رسم' : 'Chart')));
+                  return `
+                    <button type="button" onclick="adminSelectCmsPart('${p.id}')" class="w-full text-start px-3 py-2 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center justify-between gap-2 ${isSel ? 'bg-[#1b8354] text-white' : (p.hidden ? 'bg-[#f3f4f6] text-[#6c737f] line-through' : 'bg-[#f9fafb] text-[#161616] hover:bg-[#e8f5ee]')}">
+                      <span class="truncate">${isAr ? p.ar : p.en}</span>
+                      <span class="text-[10px] px-1.5 py-0.5 rounded shrink-0 ${isSel ? 'bg-white/25 text-white' : 'bg-white text-[#4d5761] border border-[#e5e7eb]'}">${p.hidden ? (isAr ? 'مخفي' : 'Off') : tag}</span>
+                    </button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: SECTION SETTINGS + LEVEL 3 (SUB-CONTENT & LIVE DATA EDITOR) -->
+          <div class="lg:col-span-8 space-y-5">
+            <!-- SELECTED SECTION PROPERTIES -->
+            <div class="naama-card p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#e5e7eb]">
+                <div>
+                  <div class="text-[11px] font-bold text-[#1b8354]">${isAr ? 'إعدادات القسم الرئيسي المحدد' : 'Selected Main Section Settings'}</div>
+                  <h3 class="text-sm font-extrabold text-[#14573a]">${isAr ? activeSec.ar : (activeSec.en || activeSec.ar)}</h3>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-                  <div>
-                    <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'عنوان القسم (عربي)' : 'Section Title (AR)'}</label>
-                    <input class="admin-input" value="${escAttr(s.ar)}" onchange="adminUpdateSection(${idx}, 'ar', this.value)" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'عنوان القسم (إنجليزي)' : 'Section Title (EN)'}</label>
-                    <input class="admin-input" value="${escAttr(s.en)}" onchange="adminUpdateSection(${idx}, 'en', this.value)" />
-                  </div>
-                  <div class="md:col-span-2">
-                    <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'وصف القسم' : 'Section Description'}</label>
-                    <input class="admin-input" value="${escAttr(isAr ? s.descAr : s.descEn)}" onchange="adminUpdateSection(${idx}, '${isAr ? 'descAr' : 'descEn'}', this.value)" />
-                  </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="adminJumpToFiltersForPart('${activeSec.id}')">🔗 ${isAr ? 'مصادر القسم' : 'Section Sources'}</button>
+                  <button type="button" class="admin-btn admin-btn-primary admin-btn-sm" onclick="adminJumpAddCustomField('${activeSec.id}')">+ ${isAr ? 'إضافة حقل لهذا القسم' : 'Add Field Here'}</button>
                 </div>
               </div>
-            `).join('')}
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'عنوان القسم (عربي)' : 'Section Title (AR)'}</label>
+                  <input class="admin-input" value="${escAttr(activeSec.ar)}" onchange="adminUpdateSection(${secIdx}, 'ar', this.value)" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'عنوان القسم (إنجليزي)' : 'Section Title (EN)'}</label>
+                  <input class="admin-input" value="${escAttr(activeSec.en)}" onchange="adminUpdateSection(${secIdx}, 'en', this.value)" />
+                </div>
+                <div class="md:col-span-2">
+                  <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'وصف القسم' : 'Section Description'}</label>
+                  <input class="admin-input" value="${escAttr(isAr ? activeSec.descAr : activeSec.descEn)}" onchange="adminUpdateSection(${secIdx}, '${isAr ? 'descAr' : 'descEn'}', this.value)" />
+                </div>
+              </div>
+            </div>
+
+            <!-- LEVEL 3: SUB-CONTENT & LIVE DATA EDITOR -->
+            <div class="naama-card p-5">
+              ${partEditorHtml}
+            </div>
           </div>
         </div>`;
     }
@@ -3870,6 +4439,7 @@ footer{color:#384250}
     function adminUpdateSection(idx, field, val) {
       ADMIN_CONFIG.sections[idx][field] = val;
       saveAdminConfig(currentLang === 'ar' ? 'تم حفظ تعديلات القسم' : 'Section updated');
+      renderAdminPage();
     }
     function adminJumpAddCustomField(secId) {
       switchAdminTab('kpis');
