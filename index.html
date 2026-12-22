@@ -3826,6 +3826,11 @@ footer{color:#384250}
                     <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" ${idx === 0 ? 'disabled style="opacity:.4"' : ''} onclick="adminMoveSection(${idx}, -1)">↑ ${isAr ? 'أعلى' : 'Up'}</button>
                     <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" ${idx === ADMIN_CONFIG.sections.length - 1 ? 'disabled style="opacity:.4"' : ''} onclick="adminMoveSection(${idx}, 1)">↓ ${isAr ? 'أسفل' : 'Down'}</button>
                     <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="adminToggleSection(${idx})">${s.hidden ? (isAr ? 'إظهار' : 'Show') : (isAr ? 'إخفاء' : 'Hide')}</button>
+                    ${s.id === 'sec-overview'
+                      ? `<button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="adminJumpToKpisEditor('kpisEditorBox')">⊞ ${isAr ? `البطاقات الرئيسية (${(ADMIN_CONFIG.kpiOrder || DEFAULT_KPI_IDS).length})` : `Main Cards (${(ADMIN_CONFIG.kpiOrder || DEFAULT_KPI_IDS).length})`}</button>`
+                      : ((ADMIN_CONFIG.customFields || []).some(cf => cf.section === s.id)
+                          ? `<button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="adminJumpToKpisEditor('cfFormBox')">⊞ ${isAr ? `الحقول المضافة (${(ADMIN_CONFIG.customFields || []).filter(cf => cf.section === s.id).length})` : `Added Fields (${(ADMIN_CONFIG.customFields || []).filter(cf => cf.section === s.id).length})`}</button>`
+                          : '')}
                     <button type="button" class="admin-btn admin-btn-primary admin-btn-sm" onclick="adminJumpAddCustomField('${s.id}')">+ ${isAr ? 'إضافة حقل لهذا القسم' : 'Add Field Here'}</button>
                   </div>
                 </div>
@@ -3872,6 +3877,12 @@ footer{color:#384250}
       if (sel) sel.value = secId;
       document.getElementById('cfFormBox')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
+    function adminJumpToKpisEditor(targetId) {
+      switchAdminTab('kpis');
+      setTimeout(() => {
+        document.getElementById(targetId || 'kpisEditorBox')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 40);
+    }
 
     // ---- TAB 2: KPIs, NUMBERS & CUSTOM FIELDS ----
     function buildAdminKpisTab() {
@@ -3899,7 +3910,7 @@ footer{color:#384250}
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#e5e7eb]">
             <div>
               <h3 class="text-sm font-bold text-[#14573a]">+ ${isAr ? 'إضافة حقل / مؤشر جديد داخل أي قسم' : 'Add New Custom Field / KPI to Any Section'}</h3>
-              <p class="text-xs text-[#4d5761]">${isAr ? 'أضف مؤشراً جديداً بالقيمة والوصف ومصدر المعلومة واختر القسم الذي سيظهر فيه، ثم تحكم في ربطه بالفلاتر' : 'Create a new KPI card with value, description, data source, target section, and filter linkage'}</p>
+              <p class="text-xs text-[#4d5761]">${isAr ? 'أضف مؤشراً جديداً بالقيمة والوصف واختر القسم الذي سيظهر فيه، ثم تحكم في ربطه بالفلاتر ومصدر المعلومة من تبويب «3. ربط الفلاتر ومصادر المعلومات»' : 'Create a new KPI card with value, description, and target section — manage its data source and filters in Tab 3'}</p>
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
@@ -3927,11 +3938,7 @@ footer{color:#384250}
               <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'الوصف (إنجليزي)' : 'Description (EN)'}</label>
               <input id="cfDescEn" class="admin-input" placeholder="Short description under metric" />
             </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'مصدر المعلومة' : 'Data Source'}</label>
-              <input id="cfSource" class="admin-input" placeholder="${isAr ? 'منصة نما / هوت جار / لوسيديا...' : 'Naama / Hotjar / Lucidya...'}" />
-            </div>
-            <div class="flex items-end gap-2">
+            <div class="sm:col-span-2 flex items-end gap-2">
               <div class="flex-1">
                 <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'لون الشريط' : 'Accent Color'}</label>
                 <input id="cfAccent" type="color" value="#1b8354" class="admin-input !h-[34px] !p-1 cursor-pointer" />
@@ -3948,10 +3955,10 @@ footer{color:#384250}
                   <div class="p-3 rounded-lg bg-[#f9fafb] border border-[#d8ece1] flex items-center justify-between gap-3 text-xs">
                     <div class="min-w-0">
                       <div class="font-bold text-[#14573a] truncate">${isAr ? cf.ar : (cf.en || cf.ar)} <span class="text-[#1b8354] ms-1">(${cf.value})</span></div>
-                      <div class="text-[11px] text-[#4d5761] truncate">${cf.section} · ${cf.source || (isAr ? 'بدون مصدر' : 'No source')}</div>
+                      <div class="text-[11px] text-[#4d5761] truncate">${cf.section}</div>
                     </div>
                     <div class="flex items-center gap-1 shrink-0">
-                      <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="adminEditCustomFieldFilter('${cf.id}')">${isAr ? 'ربط الفلاتر' : 'Filters'}</button>
+                      <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="adminEditCustomFieldFilter('${cf.id}')">${isAr ? 'الفلاتر والمصدر' : 'Filters & Source'}</button>
                       <button type="button" class="admin-btn admin-btn-danger admin-btn-sm" onclick="adminDeleteCustomField(${i})">${isAr ? 'حذف' : 'Delete'}</button>
                     </div>
                   </div>
@@ -3962,10 +3969,10 @@ footer{color:#384250}
         </div>
 
         <!-- BUILT-IN EXECUTIVE KPIs EDITOR -->
-        <div class="naama-card p-5 space-y-3">
+        <div id="kpisEditorBox" class="naama-card p-5 space-y-3">
           <div>
-            <h3 class="text-sm font-bold text-[#14573a]">${isAr ? 'تعديل وترتيب البطاقات الرئيسية الـ 12 (تخصيص الرقم / الاسم / المصدر)' : 'Edit & Reorder 12 Executive KPIs (Override Value / Title / Source)'}</h3>
-            <p class="text-xs text-[#4d5761]">${isAr ? 'اترك خانة "قيمة مخصصة" فارغة للحساب التلقائي من الفلاتر، أو اكتب رقماً/نسبة ثابتة لتجاوز القيمة المعروضة فوراً' : 'Leave "Custom Value" blank for live dynamic calculation, or enter a fixed value to override immediately'}</p>
+            <h3 class="text-sm font-bold text-[#14573a]">${isAr ? 'تعديل وترتيب البطاقات الرئيسية الـ 12 (تخصيص الرقم / الاسم)' : 'Edit & Reorder 12 Executive KPIs (Override Value / Title)'}</h3>
+            <p class="text-xs text-[#4d5761]">${isAr ? 'اترك خانة "قيمة مخصصة" فارغة للحساب التلقائي من الفلاتر، أو اكتب رقماً/نسبة ثابتة لتجاوز القيمة المعروضة فوراً (مصدر المعلومة يُدار من تبويب «3. ربط الفلاتر ومصادر المعلومات»)' : 'Leave "Custom Value" blank for live dynamic calculation, or enter a fixed value to override immediately (data sources are managed in Tab 3)'}</p>
           </div>
           <div class="overflow-x-auto border border-[#e5e7eb] rounded-xl">
             <table class="w-full text-xs">
@@ -3975,7 +3982,6 @@ footer{color:#384250}
                   <th class="p-2.5 text-start">${isAr ? 'العنوان (عربي)' : 'Title (AR)'}</th>
                   <th class="p-2.5 text-start">${isAr ? 'العنوان (إنجليزي)' : 'Title (EN)'}</th>
                   <th class="p-2.5 text-start">${isAr ? 'قيمة مخصصة (اختياري)' : 'Override Value'}</th>
-                  <th class="p-2.5 text-start">${isAr ? 'مصدر المعلومة' : 'Data Source'}</th>
                   <th class="p-2.5 text-center">${isAr ? 'الحالة' : 'Status'}</th>
                 </tr>
               </thead>
@@ -3991,7 +3997,6 @@ footer{color:#384250}
                       <td class="p-2"><input class="admin-input" placeholder="${escAttr(kpiLabels[id] || id)}" value="${escAttr(ov.ar || '')}" onchange="adminUpdateKpi('${id}', 'ar', this.value)" /></td>
                       <td class="p-2"><input class="admin-input" value="${escAttr(ov.en || '')}" placeholder="EN title..." onchange="adminUpdateKpi('${id}', 'en', this.value)" /></td>
                       <td class="p-2"><input class="admin-input" placeholder="${isAr ? 'تلقائي' : 'Auto'}" value="${escAttr(ov.customValue ?? '')}" onchange="adminUpdateKpi('${id}', 'customValue', this.value)" /></td>
-                      <td class="p-2"><input class="admin-input" placeholder="${isAr ? 'منصة نما...' : 'Naama...'}" value="${escAttr(ov.source || '')}" onchange="adminUpdateKpi('${id}', 'source', this.value)" /></td>
                       <td class="p-2 text-center">
                         <button type="button" class="admin-btn admin-btn-sm ${ov.hidden ? 'admin-btn-danger' : 'admin-btn-outline'}" onclick="adminToggleKpi('${id}')">${ov.hidden ? (isAr ? 'مخفي' : 'Hidden') : (isAr ? 'ظاهر' : 'Visible')}</button>
                       </td>
@@ -4018,7 +4023,6 @@ footer{color:#384250}
         value,
         descAr: (document.getElementById('cfDescAr').value || '').trim(),
         descEn: (document.getElementById('cfDescEn').value || '').trim(),
-        source: (document.getElementById('cfSource').value || '').trim(),
         accent: document.getElementById('cfAccent').value || '#1b8354',
         applies: ['date'],
         conditional: [],
