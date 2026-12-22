@@ -655,7 +655,7 @@ footer{color:#384250}
     <section id="sec-beneficiaries" class="section-anchor space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-base sm:text-lg font-bold text-[#14573a]" data-i18n="sec2Title">2. تحليل المستفيدين والديموغرافيا</h2>
+          <h2 class="text-base sm:text-lg font-bold text-[#14573a]" data-i18n="sec2Title">2. تحليل المستفيدين</h2>
           <p class="text-xs text-[#4d5761]" data-i18n="sec2Desc">توزيع الأفراد والشركات والجهات الحكومية والجمعيات، الجنسية، الجنس، الفئات العمرية وحاملو بطاقة وقار</p>
         </div>
         <span class="badge-source" data-i18n="srcNaama">المصدر: منصة نما</span>
@@ -1097,7 +1097,7 @@ footer{color:#384250}
         fChannel: 'القناة',
         all: 'الكل',
         jumpOverview: 'الملخص والأعداد الإجمالية',
-        jumpBeneficiaries: 'المستفيدون والديموغرافيا',
+        jumpBeneficiaries: 'المستفيدون',
         jumpDelegations: 'التفويضات والتراخيص',
         jumpRequests: 'الطلبات وتحليل الخدمات',
         jumpHotjar: 'هوت جار وسلوك الاستخدام',
@@ -1109,7 +1109,7 @@ footer{color:#384250}
         srcHotjarNaama: 'مصدر مقترح: هوت جار + منصة نما — غير مرتبط بعد',
         srcVoc: 'مصادر مقترحة: لوسيديا + الشكاوى + التقييمات + الاستبيانات — غير مرتبطة بعد',
         srcComplaints: 'مصدر مقترح: نظام الشكاوى',
-        sec2Title: '2. تحليل المستفيدين والديموغرافيا',
+        sec2Title: '2. تحليل المستفيدين',
         sec2Desc: 'توزيع الأفراد والشركات والجهات الحكومية والجمعيات، الجنسية، الجنس، الفئات العمرية وحاملو بطاقة وقار',
         benCatCard: 'فئات المستفيدين',
         residencyGenderCard: 'نوع الإقامة والجنس والفئات العمرية',
@@ -1250,7 +1250,7 @@ footer{color:#384250}
         fChannel: 'Channel',
         all: 'All',
         jumpOverview: 'Executive Summary',
-        jumpBeneficiaries: 'Beneficiaries & Demographics',
+        jumpBeneficiaries: 'Beneficiaries',
         jumpDelegations: 'Delegations & Licenses',
         jumpRequests: 'Requests & Services',
         jumpHotjar: 'Hotjar & UX Behavior',
@@ -1262,7 +1262,7 @@ footer{color:#384250}
         srcHotjarNaama: 'Proposed source: Hotjar + Naama — not connected yet',
         srcVoc: 'Proposed sources: Lucidya + Complaints + Ratings + Surveys — not connected yet',
         srcComplaints: 'Proposed source: Complaints System',
-        sec2Title: '2. Beneficiaries & Demographics Analysis',
+        sec2Title: '2. Beneficiaries Analysis',
         sec2Desc: 'Individuals, businesses, gov entities & voluntary associations, nationalities, gender, age groups & Waqar card holders',
         benCatCard: 'Beneficiary Categories',
         residencyGenderCard: 'Residency Type, Gender & Age Groups',
@@ -3271,7 +3271,7 @@ footer{color:#384250}
 
     const DEFAULT_SECTIONS = [
       { id: 'sec-overview', navId: 'navSecOverview', ar: '1. الملخص التنفيذي والأعداد الإجمالية لمنصة نما', en: '1. Executive Summary & Platform Totals', descAr: 'نظرة شاملة على الخدمات، المستفيدين، الزوار، التراخيص، الاستيراد والتصدير والفسوحات وبطاقة وقار', descEn: 'Unified overview of Naama services, registered beneficiaries, visitors, licenses, imports, exports, clearances & Waqar card', sourceAr: 'المصدر: منصة نما + هوت جار', sourceEn: 'Source: Naama + Hotjar', hidden: false },
-      { id: 'sec-beneficiaries', navId: 'navSecBeneficiaries', ar: '2. تحليل المستفيدين والديموغرافيا', en: '2. Beneficiaries & Demographics Analysis', descAr: 'توزيع الأفراد والشركات والجهات الحكومية والجمعيات، الجنسية، الجنس، الفئات العمرية وحاملو بطاقة وقار', descEn: 'Individuals, businesses, gov entities & voluntary associations, nationalities, gender, age groups & Waqar card holders', sourceAr: 'المصدر: منصة نما', sourceEn: 'Source: Naama Platform', hidden: false },
+      { id: 'sec-beneficiaries', navId: 'navSecBeneficiaries', ar: '2. تحليل المستفيدين', en: '2. Beneficiaries Analysis', descAr: 'توزيع الأفراد والشركات والجهات الحكومية والجمعيات، الجنسية، الجنس، الفئات العمرية وحاملو بطاقة وقار', descEn: 'Individuals, businesses, gov entities & voluntary associations, nationalities, gender, age groups & Waqar card holders', sourceAr: 'المصدر: منصة نما', sourceEn: 'Source: Naama Platform', hidden: false },
       { id: 'sec-delegations', navId: 'navSecDelegations', ar: '3. التفويضات والتراخيص', en: '3. Delegations & Licenses', descAr: 'عدد المستخدمين حسب حالة التفويض، نوع التفويض، ونوع الترخيص (مبدئي، إنشائي، تشغيلي، الآبار...)', descEn: 'Users by delegation status, delegation type, and license type (Preliminary, Construction, Operational, Wells...)', sourceAr: 'المصدر: منصة نما', sourceEn: 'Source: Naama Platform', hidden: false },
       { id: 'sec-requests', navId: 'navSecRequests', ar: '4. الطلبات، قنوات التقديم، التحليل الزمني والإرجاع والرفض', en: '4. Service Requests, Channels, Trends & Returns/Rejections', descAr: 'قنوات التقديم (منصة نما، تطبيق نما، توكلنا)، حالات الطلب، الأداء الشهري، أسباب الإرجاع والرفض والحقول المسببة والتحليل التفصيلي لكل خدمة', descEn: 'Delivery channels (Naama Portal, Naama App, Tawakkalna), statuses, monthly trends, return/rejection causes & per-service breakdown', sourceAr: 'المصدر: منصة نما', sourceEn: 'Source: Naama Platform', hidden: false },
       { id: 'sec-hotjar', navId: 'navSecHotjar', ar: '5. تحليلات سلوك المستفيد وزمن الإنجاز (هوت جار والتقنيات)', en: '5. User Behavior, Completion Speed & Drop-off (Hotjar & Tech)', descAr: 'الزيارات، الارتداد، الدول والمدن، الأجهزة والمتصفحات، الخدمات الأسرع والأبطأ، وتحليل خطوات الإكمال ونقاط التوقف', descEn: 'Page visits, bounce rate, countries & cities, devices/OS/browsers, fast vs slow services & step-by-step drop-off journeys', sourceAr: 'المصدر: نظام هوت جار + منصة نما', sourceEn: 'Source: Hotjar + Naama', hidden: false },
