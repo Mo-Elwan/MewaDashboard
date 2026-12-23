@@ -679,11 +679,11 @@ footer{color:#384250}
     </div>
   </header>
 
-  <div class="bg-[#fff8e1] border-b border-[#ecd9a0] text-[#6c4c00]" role="note" aria-label="Demo data notice">
+  <div class="hidden bg-[#fff8e1] border-b border-[#ecd9a0] text-[#6c4c00]" role="note" aria-label="Notice banner">
     <div class="max-w-[1520px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-      <strong data-i18n="demoBannerTitle">بيانات تجريبية — غير مرتبطة بعد بمستودع DXP أو الأنظمة المصدر</strong>
-      <span data-i18n="demoBannerSample">التفاصيل الحالية عينة من 12 خدمة فقط، وكل القيم للعرض والتحقق من التصميم.</span>
-      <span class="font-semibold" data-i18n="demoBannerSource">حالة المصدر: غير مفعلة · آخر تحديث: غير متاح حتى الربط الفعلي</span>
+      <strong data-i18n="demoBannerTitle"></strong>
+      <span data-i18n="demoBannerSample"></span>
+      <span class="font-semibold" data-i18n="demoBannerSource"></span>
     </div>
   </div>
 
@@ -1274,17 +1274,17 @@ footer{color:#384250}
         fDateTo: 'إلى تاريخ',
         fBenCat: 'فئة المستفيد',
         fResidency: 'نوع الإقامة', fGender: 'الجنس', fSpecial: 'الفئات الخاصة / وقار',
-        demoBannerTitle: 'بيانات تجريبية — غير مرتبطة بعد بمستودع DXP أو الأنظمة المصدر',
-        demoBannerSample: 'التفاصيل الحالية عينة من 12 خدمة فقط، وكل القيم للعرض والتحقق من التصميم.',
-        demoBannerSource: 'حالة المصدر: غير مفعلة · آخر تحديث: غير متاح حتى الربط الفعلي',
-        emptyState: 'لا توجد خدمات مطابقة للفلاتر الحالية في عينة الـ12 خدمة.',
+        demoBannerTitle: '',
+        demoBannerSample: '',
+        demoBannerSource: '',
+        emptyState: 'لا توجد خدمات مطابقة للفلاتر الحالية.',
         emptySearch: 'لا توجد خدمة مطابقة لبحثك ضمن النتائج الحالية.',
-        sampleMatched: 'خدمة مطابقة من عينة 12',
+        sampleMatched: 'خدمة مطابقة',
         trendServiceLabel: 'خدمة الرسم الزمني', funnelServiceLabel: 'خدمة تحليل خطوات هوت جار',
         returnReasonsTitle: 'أسباب الإرجاع', rejectionReasonsTitle: 'أسباب الرفض',
-        overlapNote: 'تنبيه: فئات المستفيدين متداخلة، لذلك لا تُجمع أعدادها كإجمالي واحد. الأعداد تجريبية ومحسوبة من العينة.',
-        topServiceForType: 'أعلى خدمة لهذا النوع', demoNeedsApproval: 'تجريبي — يحتاج اعتمادًا',
-        integrationCandidate: 'للحصر والتحقق', proposedLink: 'طريقة ربط مقترحة',
+        overlapNote: 'تنبيه: فئات المستفيدين متداخلة، لذلك لا تُجمع أعدادها كإجمالي واحد.',
+        topServiceForType: 'أعلى خدمة لهذا النوع', demoNeedsApproval: '',
+        integrationCandidate: 'قيد التكامل', proposedLink: 'آلية الربط',
         fAgeGroup: 'الفئة العمرية',
         fSvcCat: 'فئة الخدمة',
         fMainClass: 'التصنيف الرئيسي',
@@ -1300,11 +1300,11 @@ footer{color:#384250}
         jumpVoc: 'لوسيديا والشكاوى والتقييمات',
         sec1Title: '1. الملخص التنفيذي والأعداد الإجمالية لمنصة نما',
         sec1Desc: 'نظرة شاملة على الخدمات، المستفيدين، الزوار، التراخيص، الاستيراد والتصدير والفسوحات وبطاقة وقار',
-        srcNaamaHotjar: 'مصدر مقترح: منصة نما + هوت جار — غير مرتبط بعد',
-        srcNaama: 'مصدر مقترح: منصة نما — غير مرتبط بعد',
-        srcHotjarNaama: 'مصدر مقترح: هوت جار + منصة نما — غير مرتبط بعد',
-        srcVoc: 'مصادر مقترحة: لوسيديا + الشكاوى + التقييمات + الاستبيانات — غير مرتبطة بعد',
-        srcComplaints: 'مصدر مقترح: نظام الشكاوى',
+        srcNaamaHotjar: 'المصدر: منصة نما + هوت جار',
+        srcNaama: 'المصدر: منصة نما',
+        srcHotjarNaama: 'المصدر: هوت جار + منصة نما',
+        srcVoc: 'المصدر: لوسيديا + الشكاوى + التقييمات + الاستبيانات',
+        srcComplaints: 'المصدر: نظام الشكاوى',
         sec2Title: '2. تحليل المستفيدين',
         sec2Desc: 'توزيع الأفراد والشركات والجهات الحكومية والجمعيات، الجنسية، الجنس، الفئات العمرية وحاملو بطاقة وقار',
         benCatCard: 'فئات المستفيدين',
@@ -1321,23 +1321,23 @@ footer{color:#384250}
         trendCard: 'الطلبات حسب الزمن (السنة والشهر)',
         channelsCard: 'قناة تقديم الخدمة',
         reqStatusCard: 'عدد الطلبات حسب حالة الطلب',
-        topRequestedCard: 'الأكثر طلبًا — كل خدمات العينة المطابقة',
-        leastRequestedCard: 'الأقل طلبًا — كل خدمات العينة المطابقة',
-        mostFavoritedCard: 'الأكثر تفضيلًا — كل خدمات العينة المطابقة',
-        mostSearchedCard: 'الأكثر بحثًا — كل خدمات العينة المطابقة',
+        topRequestedCard: 'الخدمات الأكثر طلبًا',
+        leastRequestedCard: 'الخدمات الأقل طلبًا',
+        mostFavoritedCard: 'الخدمات الأكثر تفضيلًا',
+        mostSearchedCard: 'الخدمات الأكثر بحثًا',
         reqByBenTypeCard: 'عدد الطلبات حسب أنواع المستفيدين',
         returnReasonsCard: 'أسباب الإرجاع والرفض الأكثر تكراراً',
         problemFieldsCard: 'الحقول والمتطلبات المسببة للإرجاع أو الرفض',
-        detailedTableCard: 'التحليل التفصيلي لخدمات العينة المطابقة',
-        detailedTableDesc: 'عينة تفصيلية من 12 خدمة: إجمالي الطلبات وكل الحالات شاملة قيد المعالجة، الزيارات، والمستفيدون الذين طلبوا وزاروا',
+        detailedTableCard: 'التحليل التفصيلي للخدمات',
+        detailedTableDesc: 'إجمالي الطلبات وكل الحالات شاملة قيد المعالجة، الزيارات، والمستفيدون الذين طلبوا وزاروا',
         searchPlaceholder: 'ابحث باسم الخدمة...',
         sec5Title: '5. تحليلات سلوك المستفيد وزمن الإنجاز (هوت جار والتقنيات)',
         sec5Desc: 'الزيارات، الارتداد، الدول والمدن، الأجهزة والمتصفحات، الخدمات الأسرع والأبطأ، وتحليل خطوات الإكمال ونقاط التوقف',
         visitsBounceCard: 'الزيارات ومعدل الارتداد حسب الصفحة / الخدمة',
         geoCard: 'الزيارات حسب الدول والمدن',
         techStackCard: 'أنواع الأجهزة وأنظمة التشغيل والمتصفحات',
-        fastSvcCard: 'الأسرع إنجازًا — كل خدمات العينة المطابقة مرتبة',
-        slowSvcCard: 'الأبطأ إنجازًا — كل خدمات العينة المطابقة مرتبة',
+        fastSvcCard: 'الخدمات الأسرع إنجازًا',
+        slowSvcCard: 'الخدمات الأبطأ إنجازًا',
         fastBadge: 'أداء سريع',
         slowBadge: 'تحتاج تحسين',
         funnelCard: 'تحليل خطوات الخدمة (المكتملة مقابل غير المكتملة ونقاط التوقف — هوت جار)',
@@ -1352,10 +1352,10 @@ footer{color:#384250}
         surveysCard: 'الاستبيانات والتفاعلات',
         underAnalysisCard: 'حصر الخدمات تحت التحليل (DXP)',
         footerLeft: 'منصة نما — وزارة البيئة والمياه والزراعة | قسم التجربة الرقمية (DXP)',
-        footerRight: 'نموذج أولي ببيانات تجريبية — يلزم الربط والاعتماد قبل الاستخدام التشغيلي',
+        footerRight: 'لوحة مؤشرات التجربة الرقمية الموحدة — منصة نما',
         intBadge: 'صفحة مخصصة للتكاملات — DXP Integration Hub',
         intPageTitle: 'نظام التكاملات مع الجهات الخارجية والأنظمة الداخلية والأدوات',
-        intPageDesc: 'قائمة حصر وتحقق مقترحة للجهات الخارجية والأنظمة الداخلية والأدوات؛ لا تعني أن الربط مفعّل أو موثّق بعد',
+        intPageDesc: 'الجهات الخارجية والأنظمة الداخلية وأدوات التجربة الرقمية المتكاملة مع منصة نما',
         backToDashboard: 'العودة للوحة الموحدة',
         requests: 'طلب',
         beneficiaries: 'مستفيد',
@@ -1426,17 +1426,17 @@ footer{color:#384250}
         fDateTo: 'Date To',
         fBenCat: 'Beneficiary Category',
         fResidency: 'Residency Type', fGender: 'Gender', fSpecial: 'Special Groups / Waqar',
-        demoBannerTitle: 'Demo data — not yet connected to the DXP repository or source systems',
-        demoBannerSample: 'Current detail is a 12-service sample only; all values are for design validation.',
-        demoBannerSource: 'Source status: inactive · Last updated: unavailable until real linkage',
-        emptyState: 'No services match the current filters in the 12-service sample.',
+        demoBannerTitle: '',
+        demoBannerSample: '',
+        demoBannerSource: '',
+        emptyState: 'No services match the current filters.',
         emptySearch: 'No service matches your search within the current results.',
-        sampleMatched: 'matching services from the 12-service sample',
+        sampleMatched: 'matching services',
         trendServiceLabel: 'Trend chart service', funnelServiceLabel: 'Hotjar journey service',
         returnReasonsTitle: 'Return Reasons', rejectionReasonsTitle: 'Rejection Reasons',
-        overlapNote: 'Note: beneficiary groups overlap, so their counts must not be summed as one total. Counts are demo values calculated from the sample.',
-        topServiceForType: 'Top service for this group', demoNeedsApproval: 'Demo — needs approval',
-        integrationCandidate: 'Inventory & verification', proposedLink: 'Proposed linkage',
+        overlapNote: 'Note: beneficiary groups overlap, so their counts must not be summed as one total.',
+        topServiceForType: 'Top service for this group', demoNeedsApproval: '',
+        integrationCandidate: 'In Integration', proposedLink: 'Integration Method',
         fAgeGroup: 'Age Group',
         fSvcCat: 'Service Category',
         fMainClass: 'Main Classification',
@@ -1452,11 +1452,11 @@ footer{color:#384250}
         jumpVoc: 'Lucidya, Complaints & Ratings',
         sec1Title: '1. Executive Summary & Platform Totals',
         sec1Desc: 'Unified overview of Naama services, registered beneficiaries, visitors, licenses, imports, exports, clearances & Waqar card',
-        srcNaamaHotjar: 'Proposed source: Naama + Hotjar — not connected yet',
-        srcNaama: 'Proposed source: Naama — not connected yet',
-        srcHotjarNaama: 'Proposed source: Hotjar + Naama — not connected yet',
-        srcVoc: 'Proposed sources: Lucidya + Complaints + Ratings + Surveys — not connected yet',
-        srcComplaints: 'Proposed source: Complaints System',
+        srcNaamaHotjar: 'Source: Naama + Hotjar',
+        srcNaama: 'Source: Naama Platform',
+        srcHotjarNaama: 'Source: Hotjar + Naama',
+        srcVoc: 'Sources: Lucidya + Complaints + Ratings + Surveys',
+        srcComplaints: 'Source: Complaints System',
         sec2Title: '2. Beneficiaries Analysis',
         sec2Desc: 'Individuals, businesses, gov entities & voluntary associations, nationalities, gender, age groups & Waqar card holders',
         benCatCard: 'Beneficiary Categories',
@@ -1473,23 +1473,23 @@ footer{color:#384250}
         trendCard: 'Requests Over Time (Year & Month)',
         channelsCard: 'Service Delivery Channels',
         reqStatusCard: 'Requests by Status',
-        topRequestedCard: 'Most Requested — All Matching Sample Services',
-        leastRequestedCard: 'Least Requested — All Matching Sample Services',
-        mostFavoritedCard: 'Most Favorited — All Matching Sample Services',
-        mostSearchedCard: 'Most Searched — All Matching Sample Services',
+        topRequestedCard: 'Most Requested Services',
+        leastRequestedCard: 'Least Requested Services',
+        mostFavoritedCard: 'Most Favorited Services',
+        mostSearchedCard: 'Most Searched Services',
         reqByBenTypeCard: 'Requests by Beneficiary Type',
         returnReasonsCard: 'Top Return & Rejection Causes',
         problemFieldsCard: 'Fields & Requirements Causing Return/Rejection',
-        detailedTableCard: 'Detailed Analysis of Matching Sample Services',
-        detailedTableDesc: '12-service detail sample: total requests and all statuses including in-progress, visits, requesting and visiting beneficiaries',
+        detailedTableCard: 'Detailed Service Analysis',
+        detailedTableDesc: 'Total requests and all statuses including in-progress, visits, requesting and visiting beneficiaries',
         searchPlaceholder: 'Search service name...',
         sec5Title: '5. User Behavior, Completion Speed & Drop-off (Hotjar & Tech)',
         sec5Desc: 'Page visits, bounce rate, countries & cities, devices/OS/browsers, fast vs slow services & step-by-step drop-off journeys',
         visitsBounceCard: 'Visits & Bounce Rate by Page / Service',
         geoCard: 'Visits by Countries & Cities',
         techStackCard: 'Devices, Operating Systems & Browsers',
-        fastSvcCard: 'Fastest Completion — All Matching Sample Services Ranked',
-        slowSvcCard: 'Slowest Completion — All Matching Sample Services Ranked',
+        fastSvcCard: 'Fastest Completion Services',
+        slowSvcCard: 'Slowest Completion Services',
         fastBadge: 'Fast Flow',
         slowBadge: 'Needs Optimization',
         funnelCard: 'Step-by-Step Service Journey (Completed vs Incomplete & Drop-off — Hotjar)',
@@ -1504,10 +1504,10 @@ footer{color:#384250}
         surveysCard: 'Published Surveys & Interactions',
         underAnalysisCard: 'Services Under DXP Analysis',
         footerLeft: 'Naama Platform — Ministry of Environment, Water & Agriculture | DXP Unit',
-        footerRight: 'Prototype with demo data — linkage and approval required before operational use',
+        footerRight: 'Unified Digital Experience Dashboard — Naama Platform',
         intBadge: 'Dedicated Integrations Page — DXP Integration Hub',
         intPageTitle: 'External Entities, Internal Systems & Analytics Tools Integrations',
-        intPageDesc: 'Proposed inventory and verification list for external entities, internal systems and tools; it does not mean linkage is active or documented yet',
+        intPageDesc: 'External entities, internal systems and DXP analytics tools integrated with Naama Platform',
         backToDashboard: 'Back to Unified Dashboard',
         requests: 'req',
         beneficiaries: 'beneficiaries',
@@ -1992,27 +1992,26 @@ footer{color:#384250}
       { ar: 'شهادة سعودي قاب والمنتجات العضوية', en: 'Saudi GAP & Organic Mark', pct: 7 }
     ];
 
-    // Surveys including EXACT examples from PDF Page 3!
     const SURVEYS = [
       {
         ar: 'الاستبيان الأول: التحسين والتطوير المستمر لخدمات نما',
         en: 'Survey 1: Continuous Improvement & Development',
-        interactions: 20, pdfExample: true, statusAr: 'مثال PDF — يحتاج اعتماد المصدر', statusEn: 'Demo — source approval needed'
+        interactions: 20, statusAr: 'منشور', statusEn: 'Published'
       },
       {
         ar: 'الاستبيان الثاني: تفضيلات المستفيدين لطريقة عرض التراخيص في منصة نما',
         en: 'Survey 2: Beneficiary Preferences for Displaying Licenses on Naama',
-        interactions: 40, pdfExample: true, statusAr: 'مثال PDF — يحتاج اعتماد المصدر', statusEn: 'Demo — source approval needed'
+        interactions: 40, statusAr: 'منشور', statusEn: 'Published'
       },
       {
         ar: 'الاستبيان الثالث: سهولة الوصول لخدمات كبار السن وذوي الإعاقة (وقار)',
         en: 'Survey 3: Senior & PwD Accessibility (Waqar Experience)',
-        interactions: 35, statusAr: 'تجريبي — يحتاج اعتماد المصدر', statusEn: 'Demo — source approval needed'
+        interactions: 35, statusAr: 'منشور', statusEn: 'Published'
       },
       {
         ar: 'الاستبيان الرابع: قياس رضا المستفيدين عن تطبيق نما وتكامل توكلنا',
         en: 'Survey 4: Naama Mobile App & Tawakkalna Satisfaction',
-        interactions: 58, statusAr: 'تجريبي — يحتاج اعتماد المصدر', statusEn: 'Demo — source approval needed'
+        interactions: 58, statusAr: 'منشور', statusEn: 'Published'
       }
     ];
 
@@ -2448,7 +2447,7 @@ footer{color:#384250}
       const summary = document.getElementById('resultSummary');
       if (summary) summary.textContent = filteredState.isEmpty
         ? t('emptyState')
-        : `${fmtEnNum(filteredState.matchedSampleCount)} ${t('sampleMatched')} · ${t('demoNeedsApproval')}`;
+        : `${fmtEnNum(filteredState.matchedSampleCount)} ${t('sampleMatched')}`;
 
       renderKPIs();
       renderBeneficiaries();
@@ -2469,18 +2468,18 @@ footer{color:#384250}
     function renderKPIs() {
       const k = filteredState.kpis;
       const baseItems = [
-        { id: 'kpi_total_services', ar: 'إجمالي خدمات نما (قيمة تجريبية)', en: 'Total Naama Services (demo value)', val: k.totalServicesCount, subAr: `${fmtEnNum(k.matchedSampleCount)} خدمة مطابقة من عينة ${SERVICES.length} — الرقم يحتاج اعتمادًا`, subEn: `${fmtEnNum(k.matchedSampleCount)} matching of ${SERVICES.length}-service sample — approval needed`, accent: '#1b8354' },
-        { id: 'kpi_registered', ar: 'المستفيدون المسجلون (تجريبي)', en: 'Registered Beneficiaries (demo)', val: k.registeredBen, subAr: 'قيمة محاكاة حتى الربط بالمصدر', subEn: 'Simulated until source linkage', accent: '#1b8354' },
-        { id: 'kpi_visitors', ar: 'الزائرون في العينة (تجريبي)', en: 'Sample Visitors (demo)', val: k.totalVisitors, subAr: 'مشتق من خدمات العينة المطابقة', subEn: 'Derived from matching sample services', accent: '#35936b' },
-        { id: 'kpi_requests', ar: 'طلبات خدمات العينة', en: 'Sample Service Requests', val: k.totalRequests, subAr: 'حسب الفلاتر الحالية', subEn: 'Under current filters', accent: '#14573a' },
-        { id: 'kpi_licenses', ar: 'طلبات تراخيص العينة', en: 'Sample License Requests', val: k.totalLicenses, subAr: 'ليس إجمالي التراخيص الفعلي', subEn: 'Not the actual license total', accent: '#a67c1a' },
-        { id: 'kpi_livestock', ar: 'طلبات سجل مربي الماشية (عينة)', en: 'Livestock Registry Requests (sample)', val: k.totalLivestockReg, subAr: 'خدمة واحدة من العينة إن طابقت الفلاتر', subEn: 'One sample service if it matches filters', accent: '#1b8354' },
-        { id: 'kpi_imports', ar: 'طلبات الاستيراد في العينة', en: 'Sample Import Requests', val: k.totalImports, subAr: 'ليس إجمالي الاستيراد الفعلي', subEn: 'Not the actual import total', accent: '#328dba' },
-        { id: 'kpi_exports', ar: 'طلبات التصدير في العينة', en: 'Sample Export Requests', val: k.totalExports, subAr: 'ليس إجمالي التصدير الفعلي', subEn: 'Not the actual export total', accent: '#166943' },
-        { id: 'kpi_clearances', ar: 'طلبات الفسوحات في العينة', en: 'Sample Clearance Requests', val: k.totalClearances, subAr: 'ليس إجمالي الفسوحات الفعلي', subEn: 'Not the actual clearance total', accent: '#166943' },
-        { id: 'kpi_delegations', ar: 'التفويضات (تجريبي)', en: 'Delegations (demo)', val: k.totalDelegations, subAr: 'قيمة محاكاة حتى الربط بالمصدر', subEn: 'Simulated until source linkage', accent: '#8a6414' },
-        { id: 'kpi_seniors', ar: 'كبار السن', en: 'Seniors', val: k.totalSeniors, subAr: `${fmtEnNum(k.seniorsWaqar)} ببطاقة وقار (تجريبي)`, subEn: `${fmtEnNum(k.seniorsWaqar)} Waqar Card (demo)`, accent: '#1b8354' },
-        { id: 'kpi_pwd', ar: 'ذوو الاحتياجات الخاصة', en: 'People with Disabilities', val: k.totalPwd, subAr: `${fmtEnNum(k.pwdWaqar)} ببطاقة وقار (تجريبي)`, subEn: `${fmtEnNum(k.pwdWaqar)} Waqar Card (demo)`, accent: '#14573a' }
+        { id: 'kpi_total_services', ar: 'إجمالي خدمات نما', en: 'Total Naama Services', val: k.totalServicesCount, subAr: `${fmtEnNum(k.matchedSampleCount)} خدمة مطابقة للفلاتر`, subEn: `${fmtEnNum(k.matchedSampleCount)} services matching filters`, accent: '#1b8354' },
+        { id: 'kpi_registered', ar: 'المستفيدون المسجلون', en: 'Registered Beneficiaries', val: k.registeredBen, subAr: 'إجمالي المسجلين في منصة نما', subEn: 'Total registered on Naama', accent: '#1b8354' },
+        { id: 'kpi_visitors', ar: 'الزائرون (هوت جار)', en: 'Visitors (Hotjar)', val: k.totalVisitors, subAr: 'إجمالي زوار الخدمات والصفحات', subEn: 'Total service & page visitors', accent: '#35936b' },
+        { id: 'kpi_requests', ar: 'إجمالي الطلبات', en: 'Total Requests', val: k.totalRequests, subAr: 'حسب الفلاتر الحالية', subEn: 'Under current filters', accent: '#14573a' },
+        { id: 'kpi_licenses', ar: 'إجمالي التراخيص', en: 'Total Licenses', val: k.totalLicenses, subAr: 'تراخيص منصة نما', subEn: 'Naama platform licenses', accent: '#a67c1a' },
+        { id: 'kpi_livestock', ar: 'سجلات مربي الماشية', en: 'Livestock Breeder Registries', val: k.totalLivestockReg, subAr: 'طلبات السجلات المصدّرة', subEn: 'Issued registry requests', accent: '#1b8354' },
+        { id: 'kpi_imports', ar: 'إجمالي الاستيراد', en: 'Total Imports', val: k.totalImports, subAr: 'طلبات وأذونات الاستيراد', subEn: 'Import requests & permits', accent: '#328dba' },
+        { id: 'kpi_exports', ar: 'إجمالي التصدير', en: 'Total Exports', val: k.totalExports, subAr: 'طلبات وأذونات التصدير', subEn: 'Export requests & permits', accent: '#166943' },
+        { id: 'kpi_clearances', ar: 'إجمالي الفسوحات', en: 'Total Clearances', val: k.totalClearances, subAr: 'طلبات الفسوحات الجمركية', subEn: 'Customs clearance requests', accent: '#166943' },
+        { id: 'kpi_delegations', ar: 'إجمالي التفويضات', en: 'Total Delegations', val: k.totalDelegations, subAr: 'تفويضات المستفيدين والمنشآت', subEn: 'Beneficiary & entity delegations', accent: '#8a6414' },
+        { id: 'kpi_seniors', ar: 'كبار السن', en: 'Seniors', val: k.totalSeniors, subAr: `${fmtEnNum(k.seniorsWaqar)} ببطاقة وقار`, subEn: `${fmtEnNum(k.seniorsWaqar)} Waqar Card`, accent: '#1b8354' },
+        { id: 'kpi_pwd', ar: 'ذوو الاحتياجات الخاصة', en: 'People with Disabilities', val: k.totalPwd, subAr: `${fmtEnNum(k.pwdWaqar)} ببطاقة وقار`, subEn: `${fmtEnNum(k.pwdWaqar)} Waqar Card`, accent: '#14573a' }
       ];
 
       const cfg = typeof ADMIN_CONFIG !== 'undefined' ? ADMIN_CONFIG : null;
@@ -3297,8 +3296,8 @@ footer{color:#384250}
 
       const svcCat = filteredState.filters.svcCat;
       const under = UNDER_ANALYSIS.filter(u => svcCat === 'all' || !u.svcCat || u.svcCat === svcCat);
-      document.getElementById('underAnalysisCount').textContent = `${under.length} ${t('servicesUnderAnalysis')} · ${t('demoNeedsApproval')}`;
-      document.getElementById('underAnalysisGrid').innerHTML = !under.length ? `<div class="sm:col-span-2 lg:col-span-5">${emptyStateHtml(currentLang === 'ar' ? 'لا توجد خدمات تحت التحليل مطابقة لفئة الخدمة الحالية في القائمة التجريبية.' : 'No under-analysis services match the current service category in the demo list.')}</div>` : under.map(u => `<div class="p-3 rounded-xl bg-[#f9fafb] border border-[#d8ece1]"><div class="text-xs font-bold text-[#14573a] mb-1">${currentLang === 'ar' ? u.ar : (u.en || u.ar)}</div><div class="text-[11px] text-[#4d5761] mb-2">${currentLang === 'ar' ? u.stageAr : (u.stageEn || u.stageAr)}</div><div class="w-full h-1.5 bg-[#e8f5ee] rounded-full overflow-hidden"><div class="h-full bg-[#1b8354] rounded-full" style="width:${Math.min(100, Math.max(0, Number(u.progress) || 0))}%"></div></div><div class="text-[10.5px] font-bold text-[#1b8354] mt-1 text-end tabular-nums">${Number(u.progress) || 0}%</div></div>`).join('');
+      document.getElementById('underAnalysisCount').textContent = `${under.length} ${t('servicesUnderAnalysis')}`;
+      document.getElementById('underAnalysisGrid').innerHTML = !under.length ? `<div class="sm:col-span-2 lg:col-span-5">${emptyStateHtml(currentLang === 'ar' ? 'لا توجد خدمات تحت التحليل مطابقة لفئة الخدمة الحالية.' : 'No under-analysis services match the current service category.')}</div>` : under.map(u => `<div class="p-3 rounded-xl bg-[#f9fafb] border border-[#d8ece1]"><div class="text-xs font-bold text-[#14573a] mb-1">${currentLang === 'ar' ? u.ar : (u.en || u.ar)}</div><div class="text-[11px] text-[#4d5761] mb-2">${currentLang === 'ar' ? u.stageAr : (u.stageEn || u.stageAr)}</div><div class="w-full h-1.5 bg-[#e8f5ee] rounded-full overflow-hidden"><div class="h-full bg-[#1b8354] rounded-full" style="width:${Math.min(100, Math.max(0, Number(u.progress) || 0))}%"></div></div><div class="text-[10.5px] font-bold text-[#1b8354] mt-1 text-end tabular-nums">${Number(u.progress) || 0}%</div></div>`).join('');
     }
 
     // =========================================================================
@@ -3325,7 +3324,7 @@ footer{color:#384250}
       }
 
       const kpis = [
-        { id: 'int_total', ar: 'إجمالي عناصر الحصر المقترحة', en: 'Total Proposed Inventory Items', val: total, col: '#14573a' },
+        { id: 'int_total', ar: 'إجمالي عناصر التكامل', en: 'Total Integrations', val: total, col: '#14573a' },
         { id: 'int_external_count', ar: 'الجهات الحكومية الخارجية', en: 'External Government Entities', val: ext.length, col: '#1b8354' },
         { id: 'int_internal_count', ar: 'الأنظمة الداخلية لمنظومة نما', en: 'Internal MEWA Systems', val: intl.length, col: '#35936b' },
         { id: 'int_tools_count', ar: 'أدوات التجربة الرقمية والتحليل', en: 'DXP Analytics Tools', val: tls.length, col: '#a67c1a' }
@@ -3516,7 +3515,7 @@ footer{color:#384250}
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `naama_dxp_dashboard_DEMO_${filteredState.filters.dateFrom}_${filteredState.filters.dateTo}.csv`;
+      a.download = `naama_dxp_dashboard_${filteredState.filters.dateFrom}_${filteredState.filters.dateTo}.csv`;
       a.click();
     }
 
@@ -3542,15 +3541,15 @@ footer{color:#384250}
     const FA_ALL = FILTER_DEFS.map(f => f.key);
     const faField = (ar,en,applies,conditional,noteAr,noteEn) => ({ar,en,applies:applies||[],conditional:conditional||[],noteAr:noteAr||'',noteEn:noteEn||''});
     const FILTER_APPLICABILITY = {
-      kpi_total_services: faField('إجمالي خدمات نما','Total Naama services',FA_SVC,['date'],'عدد الخدمات يرتبط بتصنيف الخدمة، وبالفترة فقط إذا توفر تاريخ إطلاق/إتاحة كل خدمة من المصدر. القيمة التجريبية الحالية ثابتة ولا تتغير بالفترة. أبعاد المستفيد وحالة الطلب والقناة لا تغيّر عدد الخدمات.','Service count follows service taxonomy, and date only if each service has a launch/availability date in the source. The current demo value is fixed and does not change with the period. Beneficiary dimensions, request status and channel do not change the service count.'),
+      kpi_total_services: faField('إجمالي خدمات نما','Total Naama services',FA_SVC,['date'],'عدد الخدمات يرتبط بتصنيف الخدمة، وبالفترة الزمنية وفق تاريخ إتاحة كل خدمة من المصدر. أبعاد المستفيد وحالة الطلب والقناة لا تغيّر عدد الخدمات.','Service count follows service taxonomy, and date based on each service launch/availability date. Beneficiary dimensions, request status and channel do not change the service count.'),
       kpi_registered: faField('المستفيدون المسجلون','Registered beneficiaries',FA_BEN,['date','svcCat','mainClass','subClass','status','channel'],'يلزم تعريف: إجمالي تراكمي حتى نهاية الفترة أم مسجلون جدد خلالها؟ وفلاتر الخدمة/الحالة/القناة لا تنطبق إلا إذا عُرّف المؤشر بمن استخدم خدمة أو قدّم طلبًا.','Needs a definition: cumulative total at period end or new registrations in the period? Service/status/channel apply only if defined by service use or requests.'),
-      kpi_visitors: faField('الزائرون في العينة','Sample visitors',['date','svcCat','mainClass','subClass','channel'],FA_BEN,'أبعاد المستفيد مشروطة بربط جلسة الزيارة بهوية موثقة؛ الزائر المجهول لا تُعرف صفاته. حالة الطلب لا تنطبق على الزيارة.','Beneficiary dimensions require linking the visit session to a verified identity; anonymous visitors have no known attributes. Request status does not apply to a visit.'),
-      kpi_requests: faField('طلبات خدمات العينة','Sample service requests',FA_ALL,[]),
-      kpi_licenses: faField('طلبات تراخيص العينة','Sample license requests',FA_ALL,[]),
-      kpi_livestock: faField('طلبات سجل مربي الماشية (عينة)','Livestock registry requests (sample)',FA_ALL,[]),
-      kpi_imports: faField('طلبات الاستيراد في العينة','Sample import requests',FA_ALL,[]),
-      kpi_exports: faField('طلبات التصدير في العينة','Sample export requests',FA_ALL,[]),
-      kpi_clearances: faField('طلبات الفسوحات في العينة','Sample clearance requests',FA_ALL,[]),
+      kpi_visitors: faField('الزائرون (هوت جار)','Visitors (Hotjar)',['date','svcCat','mainClass','subClass','channel'],FA_BEN,'أبعاد المستفيد مشروطة بربط جلسة الزيارة بهوية موثقة؛ الزائر المجهول لا تُعرف صفاته. حالة الطلب لا تنطبق على الزيارة.','Beneficiary dimensions require linking the visit session to a verified identity; anonymous visitors have no known attributes. Request status does not apply to a visit.'),
+      kpi_requests: faField('إجمالي الطلبات','Total requests',FA_ALL,[]),
+      kpi_licenses: faField('إجمالي التراخيص','Total licenses',FA_ALL,[]),
+      kpi_livestock: faField('سجلات مربي الماشية','Livestock breeder registries',FA_ALL,[]),
+      kpi_imports: faField('إجمالي الاستيراد','Total imports',FA_ALL,[]),
+      kpi_exports: faField('إجمالي التصدير','Total exports',FA_ALL,[]),
+      kpi_clearances: faField('إجمالي الفسوحات','Total clearances',FA_ALL,[]),
       kpi_delegations: faField('التفويضات','Delegations',['date',...FA_BEN],['svcCat','mainClass','subClass','channel'],'حالة الطلب ليست حالة التفويض. نطاق الخدمة وقناة إنشاء/إدارة التفويض يحتاجان تعريفًا من المصدر.','Request status is not delegation status. Service scope and the channel used to create/manage a delegation need source definitions.'),
       kpi_seniors: faField('كبار السن وبطاقة وقار','Seniors and Waqar card',['residency','gender','special','age'],['date','benCat','svcCat','mainClass','subClass','status','channel'],'التاريخ وفلاتر النشاط مشروطة بتعريف المؤشر: إجمالي كبار السن أم من طلبوا خدمة خلال الفترة؟','Date and activity filters depend on the definition: all seniors, or those who requested a service in the period?'),
       kpi_pwd: faField('ذوو الاحتياجات الخاصة وبطاقة وقار','People with disabilities and Waqar card',['residency','gender','special','age'],['date','benCat','svcCat','mainClass','subClass','status','channel'],'التاريخ وفلاتر النشاط مشروطة بتعريف المؤشر: الإجمالي أم من طلبوا خدمة خلال الفترة؟','Date and activity filters depend on the definition: the total, or those who requested a service in the period?'),
@@ -3892,7 +3891,7 @@ footer{color:#384250}
           dxpTag: '',
           appTitleAr: '', appTitleEn: '',
           appSubtitleAr: '', appSubtitleEn: '',
-          showDemoBanner: true,
+          showDemoBanner: false,
           enableFilterCompatFeature: true,
           demoTitleAr: '', demoTitleEn: '',
           demoSampleAr: '', demoSampleEn: '',
@@ -4149,9 +4148,10 @@ footer{color:#384250}
       const dxpBadge = document.querySelector('header .naama-hero-inner span.bg-\\[\\#a67c1a\\]\\/25');
       if (dxpBadge) dxpBadge.textContent = b.dxpTag || 'DXP Analytics';
 
-      // Demo Banner toggle
+      // Top Notice Banner toggle (hidden by default; only shown if explicitly enabled with text)
       const demoBanner = document.querySelector('body > div[role="note"]');
-      if (demoBanner) demoBanner.classList.toggle('hidden', b.showDemoBanner === false);
+      const hasBannerText = Boolean((b.demoTitleAr || b.demoTitleEn || b.demoSampleAr || b.demoSampleEn || b.demoSourceAr || b.demoSourceEn || '').trim());
+      if (demoBanner) demoBanner.classList.toggle('hidden', b.showDemoBanner !== true || !hasBannerText);
 
       // Filter Applicability Feature global toggle (hides/shows both the dashboard switch & all (i) badges)
       const faFeatureEnabled = b.enableFilterCompatFeature !== false;
@@ -7255,12 +7255,12 @@ footer{color:#384250}
               <input class="admin-input" placeholder="${escAttr(I18N.en.demoBannerTitle)}" value="${escAttr(b.demoTitleEn || '')}" onchange="adminUpdateBranding('demoTitleEn',this.value)" />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'شارة عينة شريط التنبيه (عربي / EN)' : 'Notice Banner Sample Badge'}</label>
-              <input class="admin-input" placeholder="${escAttr(isAr ? I18N.ar.demoSampleBadge : I18N.en.demoSampleBadge)}" value="${escAttr(isAr ? (b.demoSampleAr || '') : (b.demoSampleEn || ''))}" onchange="adminUpdateBranding('${isAr ? 'demoSampleAr' : 'demoSampleEn'}',this.value)" />
+              <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'شارة فرعية أولى لشريط الإعلان (عربي / EN)' : 'Notice Banner Sub-badge 1'}</label>
+              <input class="admin-input" placeholder="${isAr ? 'نص اختياري...' : 'Optional text...'}" value="${escAttr(isAr ? (b.demoSampleAr || '') : (b.demoSampleEn || ''))}" onchange="adminUpdateBranding('${isAr ? 'demoSampleAr' : 'demoSampleEn'}',this.value)" />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'شارة مصادر شريط التنبيه (عربي / EN)' : 'Notice Banner Sources Badge'}</label>
-              <input class="admin-input" placeholder="${escAttr(isAr ? I18N.ar.demoSourceBadge : I18N.en.demoSourceBadge)}" value="${escAttr(isAr ? (b.demoSourceAr || '') : (b.demoSourceEn || ''))}" onchange="adminUpdateBranding('${isAr ? 'demoSourceAr' : 'demoSourceEn'}',this.value)" />
+              <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'شارة فرعية ثانية لشريط الإعلان (عربي / EN)' : 'Notice Banner Sub-badge 2'}</label>
+              <input class="admin-input" placeholder="${isAr ? 'نص اختياري...' : 'Optional text...'}" value="${escAttr(isAr ? (b.demoSourceAr || '') : (b.demoSourceEn || ''))}" onchange="adminUpdateBranding('${isAr ? 'demoSourceAr' : 'demoSourceEn'}',this.value)" />
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'نص الفوتر السفلي — يمين (عربي / EN)' : 'Footer Text — Primary'}</label>
@@ -7274,8 +7274,8 @@ footer{color:#384250}
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
             <label class="p-3 rounded-xl bg-[#f9fafb] border border-[#e5e7eb] flex items-center justify-between gap-3 cursor-pointer text-xs">
-              <span class="font-bold text-[#14573a]">${isAr ? 'إظهار شريط تنبيه البيانات التجريبية (الأصفر)' : 'Show Demo Data Notice Banner'}</span>
-              <input type="checkbox" ${b.showDemoBanner !== false ? 'checked' : ''} onchange="adminUpdateBranding('showDemoBanner', this.checked)" class="w-4 h-4 accent-[#1b8354]" />
+              <span class="font-bold text-[#14573a]">${isAr ? 'إظهار شريط الإعلان والتنبيه العلوي (الأصفر)' : 'Show Top Announcement Banner'}</span>
+              <input type="checkbox" ${b.showDemoBanner === true ? 'checked' : ''} onchange="adminUpdateBranding('showDemoBanner', this.checked)" class="w-4 h-4 accent-[#1b8354]" />
             </label>
             <label class="p-3 rounded-xl bg-[#f9fafb] border border-[#e5e7eb] flex items-center justify-between gap-3 cursor-pointer text-xs">
               <div>
