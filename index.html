@@ -699,7 +699,7 @@ footer{color:#384250}
         </div>
         <div class="flex items-center gap-2">
           <button id="btnToggleFiltersMobile" onclick="toggleFiltersCollapse()" class="sm:hidden text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#e8f5ee] text-[#14573a]" data-i18n="toggleFilters">إظهار / إخفاء الفلاتر</button>
-          <label class="fa-toggle" for="faVisibilityToggle">
+          <label id="faVisibilityToggleWrap" class="fa-toggle" for="faVisibilityToggle">
             <input type="checkbox" id="faVisibilityToggle" checked onchange="setFilterApplicabilityVisible(this.checked)">
             <span class="fa-switch" aria-hidden="true"></span>
             <span data-i18n="faVisibility">إظهار مدى انطباق الفلاتر</span>
@@ -3696,7 +3696,15 @@ footer{color:#384250}
       showFilterApplicability(faCurrentField,el,faPinned);
     }
 
+    function isFilterCompatFeatureEnabled(){
+      try { return ADMIN_CONFIG?.branding?.enableFilterCompatFeature !== false; } catch (e) { return true; }
+    }
     function setFilterApplicabilityVisible(visible){
+      if (!isFilterCompatFeatureEnabled()) {
+        document.body.classList.add('hide-filter-compat');
+        hideFilterApplicabilityPanel(true);
+        return;
+      }
       document.body.classList.toggle('hide-filter-compat', !visible);
       const t=document.getElementById('faVisibilityToggle');
       if (t) t.checked=!!visible;
@@ -3885,6 +3893,7 @@ footer{color:#384250}
           appTitleAr: '', appTitleEn: '',
           appSubtitleAr: '', appSubtitleEn: '',
           showDemoBanner: true,
+          enableFilterCompatFeature: true,
           demoTitleAr: '', demoTitleEn: '',
           demoSampleAr: '', demoSampleEn: '',
           demoSourceAr: '', demoSourceEn: '',
@@ -4144,6 +4153,19 @@ footer{color:#384250}
       const demoBanner = document.querySelector('body > div[role="note"]');
       if (demoBanner) demoBanner.classList.toggle('hidden', b.showDemoBanner === false);
 
+      // Filter Applicability Feature global toggle (hides/shows both the dashboard switch & all (i) badges)
+      const faFeatureEnabled = b.enableFilterCompatFeature !== false;
+      const faToggleWrap = document.getElementById('faVisibilityToggleWrap');
+      if (faToggleWrap) faToggleWrap.classList.toggle('hidden', !faFeatureEnabled);
+      if (!faFeatureEnabled) {
+        document.body.classList.add('hide-filter-compat');
+        hideFilterApplicabilityPanel(true);
+      } else {
+        let userPref = true;
+        try { userPref = localStorage.getItem('naamaDxpShowFilterApplicability') !== '0'; } catch (e) {}
+        setFilterApplicabilityVisible(userPref);
+      }
+
       // Reorder & configure sections inside #pageMain + reorder top nav buttons
       const mainEl = document.getElementById('pageMain');
       const footerEl = mainEl?.querySelector('footer');
@@ -4335,13 +4357,12 @@ footer{color:#384250}
         return false;
       }
 
-      // Show logged-in user pill + role
+      // Show logged-in user pill (role badge shown ONLY for Super Admin)
       const pill = document.getElementById('adminActiveUserPill');
       if (pill) {
-        const roleLabel = user.role === 'super_admin'
-          ? (isAr ? 'سوبر أدمن' : 'Super Admin')
-          : (isAr ? 'صلاحيات محددة' : 'Limited Role');
-        pill.textContent = `👤 ${user.name} (@${user.username}) · ${roleLabel}`;
+        pill.textContent = user.role === 'super_admin'
+          ? `👤 ${user.name} (@${user.username}) · ${isAr ? 'سوبر أدمن' : 'Super Admin'}`
+          : `👤 ${user.name} (@${user.username})`;
       }
 
       // Restrict destructive/global actions to Super Admin
@@ -7064,7 +7085,7 @@ footer{color:#384250}
     function buildAdminSettingsTab() {
       const isAr = currentLang === 'ar';
       const b = ADMIN_CONFIG.branding || {};
-      const faChecked = !document.body.classList.contains('hide-filter-compat');
+      const faFeatureEnabled = b.enableFilterCompatFeature !== false;
       const curUser = getCurrentAdminUser();
       const isSuper = Boolean(curUser && curUser.role === 'super_admin');
       const users = ensureAdminUsersList(ADMIN_CONFIG);
@@ -7257,8 +7278,11 @@ footer{color:#384250}
               <input type="checkbox" ${b.showDemoBanner !== false ? 'checked' : ''} onchange="adminUpdateBranding('showDemoBanner', this.checked)" class="w-4 h-4 accent-[#1b8354]" />
             </label>
             <label class="p-3 rounded-xl bg-[#f9fafb] border border-[#e5e7eb] flex items-center justify-between gap-3 cursor-pointer text-xs">
-              <span class="font-bold text-[#14573a]">${isAr ? 'إظهار شارات (ⓘ توافق الفلاتر) على البطاقات' : 'Show (ⓘ Filter Fit) Badges on Cards'}</span>
-              <input type="checkbox" ${faChecked ? 'checked' : ''} onchange="setFilterApplicabilityVisible(this.checked)" class="w-4 h-4 accent-[#1b8354]" />
+              <div>
+                <div class="font-bold text-[#14573a]">${isAr ? 'إظهار خاصية «توافق الفلاتر» في الداش بورد للمستفيد' : 'Show "Filter Applicability" Feature on Public Dashboard'}</div>
+                <div class="text-[10.5px] text-[#4d5761] mt-0.5">${isAr ? 'عند إلغاء التفعيل يختفي زر «إظهار مدى انطباق الفلاتر» وشارات (ⓘ) نهائياً من شاشة المستفيد الخارجي' : 'When unchecked, both the dashboard toggle and all (ⓘ) badges are completely hidden from external viewers'}</div>
+              </div>
+              <input type="checkbox" ${faFeatureEnabled ? 'checked' : ''} onchange="adminUpdateBranding('enableFilterCompatFeature', this.checked)" class="w-4 h-4 accent-[#1b8354] shrink-0" />
             </label>
           </div>
         </div>
