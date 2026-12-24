@@ -1,0 +1,2092 @@
+{
+  "spec_version": "1.0.0",
+  "title_ar": "مواصفة مصنف بيانات لوحة نما DXP",
+  "title_en": "Naama DXP dashboard workbook specification",
+  "workbook_file": "naama-dxp-data-template.xlsx",
+  "source_file": "index.html",
+  "conventions": {
+    "sheet_names_are_fixed": true,
+    "row_1": "Fixed English snake_case column keys. Never edit, reorder or translate; automated linking reads row 1.",
+    "row_2": "Arabic human-readable labels; a trailing ' *' marks a required column.",
+    "data_starts_at_row": 3,
+    "example_rows": "Current dashboard values copied as examples: light-amber fill and is_example=TRUE. Replace/delete them and set is_example=FALSE for real data; never link rows still TRUE.",
+    "fraction_vs_percent_points": "fraction/pct_fraction/weight values are 0..1 (0.34=34%). percent_points and *_pct (tech, under-analysis, bounce_rate_pct) are 0..100 (34=34%). In توزيعات, value_type says how to read value.",
+    "booleans": "TRUE/FALSE.",
+    "dates": "Real Excel dates (yyyy-mm-dd display), never text.",
+    "colors": "#RRGGBB hex strings.",
+    "ids": "Stable snake_case identifiers; changing an adopted ID breaks linking.",
+    "protection": "Sheets protected with no password: rows 1-2 and the تعليمات/قاموس_البيانات sheets locked; data cells unlocked, filters/sorting/row insertion allowed.",
+    "known_source_gaps": [
+      "SERVICES rejectionReason is not stored explicitly in index.html (runtime fallback generates it), so rejection_reason_* example cells are blank.",
+      "Only 5 of 12 example services carry Hotjar journeys in the source.",
+      "FILTER_APPLICABILITY has no source mapping, so توافق_الفلاتر.source_ids examples are blank.",
+      "Filter id naming: توافق_الفلاتر uses 'age' (FILTER_DEFS) while خيارات_الفلاتر uses 'ageGroup' (FILTER_OPTS); they are the same filter."
+    ]
+  },
+  "sheets": [
+    {
+      "name": "تعليمات",
+      "key": "instructions",
+      "purpose_ar": "شرح كيفية تعبئة القالب وقواعد الربط. ورقة مرجعية محمية بالكامل.",
+      "purpose_en": "How to fill the template and the linking rules. Fully protected reference sheet.",
+      "source_constants": [],
+      "primary_key": [
+        "section_key"
+      ],
+      "columns": [
+        {
+          "key": "section_key",
+          "label_ar": "مفتاح القسم",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "معرّف ثابت لقسم التعليمات."
+        },
+        {
+          "key": "title_ar",
+          "label_ar": "العنوان",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عنوان قسم التعليمات."
+        },
+        {
+          "key": "body_ar",
+          "label_ar": "الشرح بالعربية",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "نص التعليمات بالعربية."
+        },
+        {
+          "key": "body_en",
+          "label_ar": "الشرح بالإنجليزية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "نفس التعليمات بالإنجليزية."
+        }
+      ]
+    },
+    {
+      "name": "قاموس_البيانات",
+      "key": "data_dictionary",
+      "purpose_ar": "قاموس مولّد آليًا من workbook-spec.json: كل ورقة وعمود ونوعه وعلاقاته.",
+      "purpose_en": "Auto-generated dictionary from workbook-spec.json: every sheet/column, type and relation.",
+      "source_constants": [],
+      "primary_key": [
+        "sheet_name",
+        "column_key"
+      ],
+      "columns": [
+        {
+          "key": "sheet_name",
+          "label_ar": "اسم الورقة",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "اسم الورقة كما يظهر في المصنف."
+        },
+        {
+          "key": "column_key",
+          "label_ar": "مفتاح العمود",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "المفتاح الثابت في الصف الأول."
+        },
+        {
+          "key": "label_ar",
+          "label_ar": "العنوان العربي",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "العنوان العربي في الصف الثاني."
+        },
+        {
+          "key": "data_type",
+          "label_ar": "نوع البيانات",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "نوع القيمة المتوقع."
+        },
+        {
+          "key": "required",
+          "label_ar": "إلزامي؟",
+          "type": "boolean",
+          "required": true,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "هل العمود إلزامي لكل صف بيانات؟"
+        },
+        {
+          "key": "allowed_values",
+          "label_ar": "القيم المسموحة",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "قائمة القيم المسموحة إن وجدت."
+        },
+        {
+          "key": "relation",
+          "label_ar": "العلاقة",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "علاقة العمود بأوراق/مفاتيح أخرى."
+        },
+        {
+          "key": "description_ar",
+          "label_ar": "الوصف",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "وصف العمود وقاعدة تعبئته."
+        },
+        {
+          "key": "is_example",
+          "label_ar": "مثال حالي قابل للاستبدال؟",
+          "type": "boolean",
+          "required": true,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE = صف مثال منقول من اللوحة الحالية ويجب استبداله بالبيانات الفعلية قبل الربط؛ FALSE = بيانات فعلية."
+        }
+      ]
+    },
+    {
+      "name": "مؤشرات_المنصة",
+      "key": "platform_params",
+      "purpose_ar": "معاملات المنصة العامة (PLATFORM_PARAMS): صف لكل معامل.",
+      "purpose_en": "Platform-wide parameters (PLATFORM_PARAMS): one row per parameter.",
+      "source_constants": [
+        "PLATFORM_PARAMS"
+      ],
+      "primary_key": [
+        "param_key"
+      ],
+      "columns": [
+        {
+          "key": "param_key",
+          "label_ar": "مفتاح المؤشر/المعامل",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "المفتاح الثابت كما في PLATFORM_PARAMS؛ لا تغيّره."
+        },
+        {
+          "key": "value",
+          "label_ar": "القيمة",
+          "type": "mixed",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "القيمة: رقم أو تاريخ أو نص حسب value_type."
+        },
+        {
+          "key": "value_type",
+          "label_ar": "نوع القيمة",
+          "type": "enum",
+          "required": true,
+          "allowed": [
+            "integer",
+            "decimal",
+            "date",
+            "text"
+          ],
+          "relation": null,
+          "description_ar": "نوع قيمة هذا الصف."
+        },
+        {
+          "key": "unit",
+          "label_ar": "الوحدة",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "وحدة القياس (عدد، %، ثانية، يوم...)."
+        },
+        {
+          "key": "description_ar",
+          "label_ar": "الوصف بالعربية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "معنى المعامل وأثره."
+        },
+        {
+          "key": "description_en",
+          "label_ar": "الوصف بالإنجليزية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "معنى المعامل بالإنجليزية."
+        },
+        {
+          "key": "is_example",
+          "label_ar": "مثال حالي قابل للاستبدال؟",
+          "type": "boolean",
+          "required": true,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE = صف مثال منقول من اللوحة الحالية ويجب استبداله بالبيانات الفعلية قبل الربط؛ FALSE = بيانات فعلية."
+        }
+      ]
+    },
+    {
+      "name": "الخدمات",
+      "key": "services",
+      "purpose_ar": "صف لكل خدمة بكل قيمها العددية والنصية وأسباب الإرجاع/الرفض والحقل المسبب والشكوى وملخص رحلتي هوت جار (الخطوات التفصيلية في خطوات_هوت_جار).",
+      "purpose_en": "One row per service with all numeric/text values, return/rejection reasons, problem field, complaint cause and both Hotjar journey summaries (step detail in خطوات_هوت_جار).",
+      "source_constants": [
+        "SERVICES"
+      ],
+      "primary_key": [
+        "service_id"
+      ],
+      "columns": [
+        {
+          "key": "service_id",
+          "label_ar": "معرّف الخدمة",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": "يُربط بـ service_id في خطوات_هوت_جار",
+          "description_ar": "معرّف ثابت فريد للخدمة (snake_case)."
+        },
+        {
+          "key": "name_ar",
+          "label_ar": "الاسم بالعربية",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الاسم المعروض بالعربية."
+        },
+        {
+          "key": "name_en",
+          "label_ar": "الاسم بالإنجليزية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الاسم المعروض بالإنجليزية."
+        },
+        {
+          "key": "service_category",
+          "label_ar": "فئة الخدمة",
+          "type": "enum",
+          "required": true,
+          "allowed": [
+            "agriculture",
+            "water",
+            "livestock",
+            "environment",
+            "fisheries"
+          ],
+          "relation": "قيمة من خيارات_الفلاتر حيث filter_id=svcCat",
+          "description_ar": "فئة الخدمة القطاعية."
+        },
+        {
+          "key": "main_class",
+          "label_ar": "التصنيف الرئيسي",
+          "type": "enum",
+          "required": true,
+          "allowed": [
+            "licenses",
+            "permits",
+            "registries",
+            "support"
+          ],
+          "relation": "قيمة من خيارات_الفلاتر حيث filter_id=mainClass",
+          "description_ar": "التصنيف الرئيسي للخدمة."
+        },
+        {
+          "key": "sub_class",
+          "label_ar": "التصنيف الفرعي",
+          "type": "enum",
+          "required": true,
+          "allowed": [
+            "preliminary",
+            "construction",
+            "operational",
+            "wells",
+            "import",
+            "export",
+            "clearances",
+            "breeders",
+            "apiaries",
+            "labor"
+          ],
+          "relation": "قيمة من خيارات_الفلاتر حيث filter_id=subClass وparent_option_id=main_class",
+          "description_ar": "التصنيف الفرعي للخدمة."
+        },
+        {
+          "key": "requests",
+          "label_ar": "إجمالي الطلبات",
+          "type": "integer",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "completed",
+          "label_ar": "طلبات مكتملة",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "in_progress",
+          "label_ar": "طلبات قيد المعالجة",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "returned",
+          "label_ar": "طلبات مرجعة",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "rejected",
+          "label_ar": "طلبات مرفوضة",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "draft",
+          "label_ar": "طلبات مسودة",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "visits",
+          "label_ar": "الزيارات",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "requesting_beneficiaries",
+          "label_ar": "المستفيدون الذين طلبوا",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "visiting_beneficiaries",
+          "label_ar": "المستفيدون الذين زاروا",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "bounce_rate_pct",
+          "label_ar": "نسبة الارتداد (%)",
+          "type": "percent_points",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "نسبة مئوية بنقاط مئوية من 0 إلى 100 (مثال: 18.4 تعني 18.4%)."
+        },
+        {
+          "key": "favorites",
+          "label_ar": "التفضيلات",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "searches",
+          "label_ar": "عمليات البحث",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "avg_completion_sec",
+          "label_ar": "متوسط زمن الإنجاز (ثانية)",
+          "type": "decimal",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "متوسط زمن إنجاز الطلب بالثواني."
+        },
+        {
+          "key": "total_hours",
+          "label_ar": "إجمالي الساعات",
+          "type": "decimal",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "إجمالي ساعات الإنجاز."
+        },
+        {
+          "key": "speed_group",
+          "label_ar": "مجموعة السرعة",
+          "type": "enum",
+          "required": false,
+          "allowed": [
+            "fast",
+            "slow"
+          ],
+          "relation": null,
+          "description_ar": "تصنيف سرعة الخدمة."
+        },
+        {
+          "key": "rating",
+          "label_ar": "التقييم (من 5)",
+          "type": "rating",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "متوسط تقييم الخدمة من 0 إلى 5."
+        },
+        {
+          "key": "complaints",
+          "label_ar": "عدد الشكاوى",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "lucidya_positive",
+          "label_ar": "لوسيديا: منشورات إيجابية",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "lucidya_negative",
+          "label_ar": "لوسيديا: منشورات سلبية",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "lucidya_interactions",
+          "label_ar": "لوسيديا: التفاعلات",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "return_reason_ar",
+          "label_ar": "أهم سبب إرجاع (عربي)",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "أهم سبب لإرجاع الطلبات."
+        },
+        {
+          "key": "return_reason_en",
+          "label_ar": "أهم سبب إرجاع (إنجليزي)",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "أهم سبب إرجاع بالإنجليزية."
+        },
+        {
+          "key": "return_reason_count",
+          "label_ar": "تكرار سبب الإرجاع",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "rejection_reason_ar",
+          "label_ar": "أهم سبب رفض (عربي)",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "أهم سبب لرفض الطلبات. فارغ في الأمثلة: المصدر الحالي لا يخزّنه صراحة ويولّد بديلًا وقت التشغيل."
+        },
+        {
+          "key": "rejection_reason_en",
+          "label_ar": "أهم سبب رفض (إنجليزي)",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "أهم سبب رفض بالإنجليزية."
+        },
+        {
+          "key": "rejection_reason_count",
+          "label_ar": "تكرار سبب الرفض",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "problem_field_ar",
+          "label_ar": "الحقل/المتطلب المسبب (عربي)",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الحقل أو المتطلب الأكثر تسببًا في الإرجاع/الرفض."
+        },
+        {
+          "key": "problem_field_en",
+          "label_ar": "الحقل/المتطلب المسبب (إنجليزي)",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الحقل المسبب بالإنجليزية."
+        },
+        {
+          "key": "problem_field_custom_count",
+          "label_ar": "تكرار الحقل المسبب (يدوي)",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد يدوي اختياري؛ إن تُرك فارغًا يُحسب من تكراري الإرجاع والرفض."
+        },
+        {
+          "key": "complaint_cause_ar",
+          "label_ar": "أهم مسبب شكاوى (عربي)",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "أهم مسبب لشكاوى الخدمة."
+        },
+        {
+          "key": "complaint_cause_en",
+          "label_ar": "أهم مسبب شكاوى (إنجليزي)",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "مسبب الشكاوى بالإنجليزية."
+        },
+        {
+          "key": "hotjar_completed_total_text_ar",
+          "label_ar": "هوت جار مكتمل: الزمن الكلي (نص عربي)",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "نص الزمن الكلي لرحلة الإكمال كما يُعرض."
+        },
+        {
+          "key": "hotjar_completed_total_text_en",
+          "label_ar": "هوت جار مكتمل: الزمن الكلي (نص إنجليزي)",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "نص الزمن الكلي بالإنجليزية."
+        },
+        {
+          "key": "hotjar_completed_beneficiaries",
+          "label_ar": "هوت جار مكتمل: المستفيدون",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "hotjar_completed_completed_count",
+          "label_ar": "هوت جار مكتمل: عدد المكتمل",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "hotjar_completed_usage_count",
+          "label_ar": "هوت جار مكتمل: عدد الاستخدام",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "hotjar_completed_requests_count",
+          "label_ar": "هوت جار مكتمل: عدد الطلبات",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "hotjar_incomplete_total_text_ar",
+          "label_ar": "هوت جار غير مكتمل: الزمن الكلي (نص عربي)",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "نص الزمن الكلي لرحلة عدم الإكمال كما يُعرض."
+        },
+        {
+          "key": "hotjar_incomplete_total_text_en",
+          "label_ar": "هوت جار غير مكتمل: الزمن الكلي (نص إنجليزي)",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "نص الزمن الكلي بالإنجليزية."
+        },
+        {
+          "key": "hotjar_incomplete_challenge_step_ar",
+          "label_ar": "هوت جار غير مكتمل: خطوة التحدي (عربي)",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الخطوة الأصعب في رحلة عدم الإكمال."
+        },
+        {
+          "key": "hotjar_incomplete_challenge_step_en",
+          "label_ar": "هوت جار غير مكتمل: خطوة التحدي (إنجليزي)",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "خطوة التحدي بالإنجليزية."
+        },
+        {
+          "key": "hotjar_incomplete_dropoff_point_ar",
+          "label_ar": "هوت جار غير مكتمل: نقطة التوقف (عربي)",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "نقطة توقف/انسحاب المستفيدين."
+        },
+        {
+          "key": "hotjar_incomplete_dropoff_point_en",
+          "label_ar": "هوت جار غير مكتمل: نقطة التوقف (إنجليزي)",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "نقطة التوقف بالإنجليزية."
+        },
+        {
+          "key": "hotjar_incomplete_beneficiaries",
+          "label_ar": "هوت جار غير مكتمل: المستفيدون",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "hotjar_incomplete_incomplete_count",
+          "label_ar": "هوت جار غير مكتمل: عدد غير المكتمل",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "hotjar_incomplete_usage_count",
+          "label_ar": "هوت جار غير مكتمل: عدد الاستخدام",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "hotjar_incomplete_requests_count",
+          "label_ar": "هوت جار غير مكتمل: عدد الطلبات",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "is_hidden",
+          "label_ar": "مخفي؟",
+          "type": "boolean",
+          "required": false,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE لإخفاء العنصر من العرض دون حذفه."
+        },
+        {
+          "key": "is_example",
+          "label_ar": "مثال حالي قابل للاستبدال؟",
+          "type": "boolean",
+          "required": true,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE = صف مثال منقول من اللوحة الحالية ويجب استبداله بالبيانات الفعلية قبل الربط؛ FALSE = بيانات فعلية."
+        }
+      ]
+    },
+    {
+      "name": "خطوات_هوت_جار",
+      "key": "hotjar_steps",
+      "purpose_ar": "صف لكل خطوة في رحلتي هوت جار (المكتملة/غير المكتملة) لكل خدمة.",
+      "purpose_en": "One row per Hotjar journey step (completed/incomplete) per service.",
+      "source_constants": [
+        "SERVICES[].hotjarCompleted.steps",
+        "SERVICES[].hotjarIncomplete.steps"
+      ],
+      "primary_key": [
+        "service_id",
+        "path_type",
+        "step_order"
+      ],
+      "columns": [
+        {
+          "key": "service_id",
+          "label_ar": "معرّف الخدمة",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": "يرجع إلى الخدمات.service_id",
+          "description_ar": "معرّف الخدمة صاحبة الرحلة."
+        },
+        {
+          "key": "path_type",
+          "label_ar": "نوع الرحلة",
+          "type": "enum",
+          "required": true,
+          "allowed": [
+            "completed",
+            "incomplete"
+          ],
+          "relation": null,
+          "description_ar": "completed = رحلة مكتملة، incomplete = رحلة غير مكتملة."
+        },
+        {
+          "key": "step_order",
+          "label_ar": "ترتيب الخطوة",
+          "type": "integer",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "ترتيب الخطوة داخل الرحلة بدءًا من 1."
+        },
+        {
+          "key": "step_name_ar",
+          "label_ar": "اسم الخطوة بالعربية",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "اسم الخطوة كما يُعرض."
+        },
+        {
+          "key": "step_name_en",
+          "label_ar": "اسم الخطوة بالإنجليزية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "اسم الخطوة بالإنجليزية."
+        },
+        {
+          "key": "step_seconds",
+          "label_ar": "زمن الخطوة (ثانية)",
+          "type": "decimal",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "متوسط زمن الخطوة بالثواني."
+        },
+        {
+          "key": "is_challenge",
+          "label_ar": "خطوة تحدي؟",
+          "type": "boolean",
+          "required": false,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE إذا كانت الخطوة هي نقطة التحدي/التعثر."
+        },
+        {
+          "key": "is_example",
+          "label_ar": "مثال حالي قابل للاستبدال؟",
+          "type": "boolean",
+          "required": true,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE = صف مثال منقول من اللوحة الحالية ويجب استبداله بالبيانات الفعلية قبل الربط؛ FALSE = بيانات فعلية."
+        }
+      ]
+    },
+    {
+      "name": "توزيعات",
+      "key": "distributions",
+      "purpose_ar": "كل التوزيعات العامة في جدول واحد مميّز بـ dataset_key (جنسيات، تفويضات، تراخيص، فئات مستفيدين، إقامة، قنوات، حالات طلب، شرائح طلبات، اهتمامات لوسيديا، قطاعات تراخيص).",
+      "purpose_en": "All generic distributions in one table keyed by dataset_key (nationalities, delegations, licenses, beneficiary categories, residency, channels, request statuses, request segments, Lucidya interests, license sectors).",
+      "source_constants": [
+        "NATIONALITIES",
+        "DELEGATION_STATUSES",
+        "DELEGATION_TYPES",
+        "LICENSE_TYPES",
+        "LUCIDYA_INTERESTS",
+        "BEN_CATEGORIES",
+        "RESIDENCY_ITEMS",
+        "LICENSE_SECTORS",
+        "CHANNELS_LIST",
+        "REQUEST_STATUS_DEFS",
+        "REQ_BY_BEN_GROUPS"
+      ],
+      "primary_key": [
+        "dataset_key",
+        "item_id"
+      ],
+      "columns": [
+        {
+          "key": "dataset_key",
+          "label_ar": "مفتاح مجموعة البيانات",
+          "type": "enum",
+          "required": true,
+          "allowed": [
+            "nationalities",
+            "delegation_statuses",
+            "delegation_types",
+            "license_types",
+            "lucidya_interests",
+            "ben_categories",
+            "residency_items",
+            "license_sectors",
+            "channels",
+            "request_status_defs",
+            "req_by_ben_groups"
+          ],
+          "relation": null,
+          "description_ar": "المجموعة التي ينتمي لها الصف."
+        },
+        {
+          "key": "item_id",
+          "label_ar": "معرّف العنصر",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "معرّف ثابت للعنصر داخل مجموعته."
+        },
+        {
+          "key": "name_ar",
+          "label_ar": "الاسم بالعربية",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الاسم المعروض بالعربية."
+        },
+        {
+          "key": "name_en",
+          "label_ar": "الاسم بالإنجليزية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الاسم المعروض بالإنجليزية."
+        },
+        {
+          "key": "value_type",
+          "label_ar": "نوع القيمة",
+          "type": "enum",
+          "required": true,
+          "allowed": [
+            "fraction",
+            "percent_points",
+            "count",
+            "definition"
+          ],
+          "relation": null,
+          "description_ar": "fraction = كسر 0..1، percent_points = نسبة 0..100، count = عدد، definition = تعريف بلا قيمة رقمية."
+        },
+        {
+          "key": "value",
+          "label_ar": "القيمة",
+          "type": "decimal",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "القيمة وفق value_type؛ فارغة لصفوف definition."
+        },
+        {
+          "key": "color",
+          "label_ar": "اللون (HEX)",
+          "type": "color_hex",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "لون العرض بصيغة #RRGGBB."
+        },
+        {
+          "key": "sort_order",
+          "label_ar": "ترتيب العرض",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "ترتيب تصاعدي داخل المجموعة (يبدأ من 1)."
+        },
+        {
+          "key": "is_hidden",
+          "label_ar": "مخفي؟",
+          "type": "boolean",
+          "required": false,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE لإخفاء العنصر من العرض دون حذفه."
+        },
+        {
+          "key": "custom_count",
+          "label_ar": "عدد يدوي بديل",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد يدوي اختياري يحل محل القيمة المحسوبة من النسبة (لشرائح الطلبات)."
+        },
+        {
+          "key": "custom_top_service_ar",
+          "label_ar": "أعلى خدمة يدويًا (عربي)",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "اسم أعلى خدمة لهذه الشريحة إن أُدخل يدويًا."
+        },
+        {
+          "key": "custom_top_service_en",
+          "label_ar": "أعلى خدمة يدويًا (إنجليزي)",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "أعلى خدمة بالإنجليزية."
+        },
+        {
+          "key": "custom_top_count",
+          "label_ar": "عدد أعلى خدمة يدويًا",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "filter_name_ar",
+          "label_ar": "اسم الفلتر بالعربية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": "يطابق خيارات_الفلاتر.name_ar عند الربط",
+          "description_ar": "الاسم المستخدم في قائمة الفلتر إن اختلف عن اسم العرض (القنوات)."
+        },
+        {
+          "key": "filter_name_en",
+          "label_ar": "اسم الفلتر بالإنجليزية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "اسم الفلتر بالإنجليزية."
+        },
+        {
+          "key": "background_color",
+          "label_ar": "لون الخلفية (HEX)",
+          "type": "color_hex",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "لون خلفية البطاقة بصيغة #RRGGBB (بطاقات الإقامة)."
+        },
+        {
+          "key": "service_category",
+          "label_ar": "فئة الخدمة المرتبطة",
+          "type": "enum",
+          "required": false,
+          "allowed": [
+            "agriculture",
+            "water",
+            "livestock",
+            "environment",
+            "fisheries"
+          ],
+          "relation": "قيمة من خيارات_الفلاتر حيث filter_id=svcCat",
+          "description_ar": "فئة الخدمة المرتبطة بالعنصر (قطاعات التراخيص)."
+        },
+        {
+          "key": "is_example",
+          "label_ar": "مثال حالي قابل للاستبدال؟",
+          "type": "boolean",
+          "required": true,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE = صف مثال منقول من اللوحة الحالية ويجب استبداله بالبيانات الفعلية قبل الربط؛ FALSE = بيانات فعلية."
+        }
+      ]
+    },
+    {
+      "name": "جغرافيا",
+      "key": "geo",
+      "purpose_ar": "زيارات هوت جار حسب الدولة والمدينة (GEO_LOCATIONS).",
+      "purpose_en": "Hotjar visits by country and city (GEO_LOCATIONS).",
+      "source_constants": [
+        "GEO_LOCATIONS"
+      ],
+      "primary_key": [
+        "country_en",
+        "city_en"
+      ],
+      "columns": [
+        {
+          "key": "country_ar",
+          "label_ar": "الدولة بالعربية",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "اسم الدولة بالعربية."
+        },
+        {
+          "key": "country_en",
+          "label_ar": "الدولة بالإنجليزية",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "اسم الدولة بالإنجليزية."
+        },
+        {
+          "key": "city_ar",
+          "label_ar": "المدينة بالعربية",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "اسم المدينة/المنطقة بالعربية."
+        },
+        {
+          "key": "city_en",
+          "label_ar": "المدينة بالإنجليزية",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "اسم المدينة بالإنجليزية."
+        },
+        {
+          "key": "pct_fraction",
+          "label_ar": "حصة الزيارات (كسر 0..1)",
+          "type": "fraction",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "حصة الموقع من الزيارات ككسر بين 0 و1 (0.34 = 34%)."
+        },
+        {
+          "key": "custom_visits",
+          "label_ar": "زيارات يدوية بديلة",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد زيارات يدوي اختياري يحل محل المحسوب من الحصة."
+        },
+        {
+          "key": "custom_beneficiaries",
+          "label_ar": "مستفيدون يدويًا",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد مستفيدين يدوي اختياري يحل محل المحسوب من الحصة."
+        },
+        {
+          "key": "sort_order",
+          "label_ar": "ترتيب العرض",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "ترتيب تصاعدي داخل المجموعة (يبدأ من 1)."
+        },
+        {
+          "key": "is_hidden",
+          "label_ar": "مخفي؟",
+          "type": "boolean",
+          "required": false,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE لإخفاء العنصر من العرض دون حذفه."
+        },
+        {
+          "key": "is_example",
+          "label_ar": "مثال حالي قابل للاستبدال؟",
+          "type": "boolean",
+          "required": true,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE = صف مثال منقول من اللوحة الحالية ويجب استبداله بالبيانات الفعلية قبل الربط؛ FALSE = بيانات فعلية."
+        }
+      ]
+    },
+    {
+      "name": "تقنيات",
+      "key": "tech_stack",
+      "purpose_ar": "الأجهزة وأنظمة التشغيل والمتصفحات ونسبها لكل قناة (TECH_STACK_DATA).",
+      "purpose_en": "Devices, operating systems and browsers with per-channel shares (TECH_STACK_DATA).",
+      "source_constants": [
+        "TECH_STACK_DATA"
+      ],
+      "primary_key": [
+        "category",
+        "item_id"
+      ],
+      "columns": [
+        {
+          "key": "category",
+          "label_ar": "الفئة التقنية",
+          "type": "enum",
+          "required": true,
+          "allowed": [
+            "devices",
+            "os",
+            "browsers"
+          ],
+          "relation": null,
+          "description_ar": "devices = أجهزة، os = أنظمة تشغيل، browsers = متصفحات."
+        },
+        {
+          "key": "item_id",
+          "label_ar": "معرّف العنصر",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "معرّف ثابت داخل الفئة."
+        },
+        {
+          "key": "name_ar",
+          "label_ar": "الاسم بالعربية",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الاسم المعروض بالعربية."
+        },
+        {
+          "key": "name_en",
+          "label_ar": "الاسم بالإنجليزية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الاسم المعروض بالإنجليزية."
+        },
+        {
+          "key": "color",
+          "label_ar": "اللون (HEX)",
+          "type": "color_hex",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "لون العرض بصيغة #RRGGBB."
+        },
+        {
+          "key": "all_pct",
+          "label_ar": "النسبة إجمالًا (%)",
+          "type": "percent_points",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "نسبة مئوية 0..100 لكل القنوات."
+        },
+        {
+          "key": "portal_pct",
+          "label_ar": "منصة نما (%)",
+          "type": "percent_points",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "نسبة مئوية 0..100 لقناة منصة نما."
+        },
+        {
+          "key": "app_pct",
+          "label_ar": "تطبيق نما (%)",
+          "type": "percent_points",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "نسبة مئوية 0..100 لقناة تطبيق نما."
+        },
+        {
+          "key": "tawakkalna_pct",
+          "label_ar": "توكلنا (%)",
+          "type": "percent_points",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "نسبة مئوية 0..100 لقناة توكلنا."
+        },
+        {
+          "key": "sort_order",
+          "label_ar": "ترتيب العرض",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "ترتيب تصاعدي داخل المجموعة (يبدأ من 1)."
+        },
+        {
+          "key": "is_hidden",
+          "label_ar": "مخفي؟",
+          "type": "boolean",
+          "required": false,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE لإخفاء العنصر من العرض دون حذفه."
+        },
+        {
+          "key": "is_example",
+          "label_ar": "مثال حالي قابل للاستبدال؟",
+          "type": "boolean",
+          "required": true,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE = صف مثال منقول من اللوحة الحالية ويجب استبداله بالبيانات الفعلية قبل الربط؛ FALSE = بيانات فعلية."
+        }
+      ]
+    },
+    {
+      "name": "استبيانات",
+      "key": "surveys",
+      "purpose_ar": "الاستبيانات وحالتها وعدد تفاعلاتها (SURVEYS).",
+      "purpose_en": "Surveys, their status and interaction counts (SURVEYS).",
+      "source_constants": [
+        "SURVEYS"
+      ],
+      "primary_key": [
+        "survey_id"
+      ],
+      "columns": [
+        {
+          "key": "survey_id",
+          "label_ar": "معرّف الاستبيان",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "معرّف ثابت للاستبيان."
+        },
+        {
+          "key": "name_ar",
+          "label_ar": "الاسم بالعربية",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الاسم المعروض بالعربية."
+        },
+        {
+          "key": "name_en",
+          "label_ar": "الاسم بالإنجليزية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الاسم المعروض بالإنجليزية."
+        },
+        {
+          "key": "interactions",
+          "label_ar": "عدد التفاعلات",
+          "type": "integer",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "عدد صحيح غير سالب."
+        },
+        {
+          "key": "status_ar",
+          "label_ar": "الحالة بالعربية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "حالة الاستبيان كما تُعرض بالعربية."
+        },
+        {
+          "key": "status_en",
+          "label_ar": "الحالة بالإنجليزية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "حالة الاستبيان بالإنجليزية."
+        },
+        {
+          "key": "sort_order",
+          "label_ar": "ترتيب العرض",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "ترتيب تصاعدي داخل المجموعة (يبدأ من 1)."
+        },
+        {
+          "key": "is_hidden",
+          "label_ar": "مخفي؟",
+          "type": "boolean",
+          "required": false,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE لإخفاء العنصر من العرض دون حذفه."
+        },
+        {
+          "key": "is_example",
+          "label_ar": "مثال حالي قابل للاستبدال؟",
+          "type": "boolean",
+          "required": true,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE = صف مثال منقول من اللوحة الحالية ويجب استبداله بالبيانات الفعلية قبل الربط؛ FALSE = بيانات فعلية."
+        }
+      ]
+    },
+    {
+      "name": "تحت_التحليل",
+      "key": "under_analysis",
+      "purpose_ar": "الخدمات تحت التحليل ومراحلها ونسب تقدمها (UNDER_ANALYSIS).",
+      "purpose_en": "Services under analysis, stages and progress (UNDER_ANALYSIS).",
+      "source_constants": [
+        "UNDER_ANALYSIS"
+      ],
+      "primary_key": [
+        "item_id"
+      ],
+      "columns": [
+        {
+          "key": "item_id",
+          "label_ar": "معرّف العنصر",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "معرّف ثابت للخدمة تحت التحليل."
+        },
+        {
+          "key": "service_category",
+          "label_ar": "فئة الخدمة",
+          "type": "enum",
+          "required": true,
+          "allowed": [
+            "agriculture",
+            "water",
+            "livestock",
+            "environment",
+            "fisheries"
+          ],
+          "relation": "قيمة من خيارات_الفلاتر حيث filter_id=svcCat",
+          "description_ar": "فئة الخدمة القطاعية."
+        },
+        {
+          "key": "name_ar",
+          "label_ar": "الاسم بالعربية",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الاسم المعروض بالعربية."
+        },
+        {
+          "key": "name_en",
+          "label_ar": "الاسم بالإنجليزية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الاسم المعروض بالإنجليزية."
+        },
+        {
+          "key": "stage_ar",
+          "label_ar": "مرحلة التحليل بالعربية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "مرحلة التحليل الحالية."
+        },
+        {
+          "key": "stage_en",
+          "label_ar": "مرحلة التحليل بالإنجليزية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "مرحلة التحليل بالإنجليزية."
+        },
+        {
+          "key": "progress_pct",
+          "label_ar": "نسبة التقدم (%)",
+          "type": "percent_points",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "نسبة تقدم التحليل 0..100."
+        },
+        {
+          "key": "sort_order",
+          "label_ar": "ترتيب العرض",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "ترتيب تصاعدي داخل المجموعة (يبدأ من 1)."
+        },
+        {
+          "key": "is_hidden",
+          "label_ar": "مخفي؟",
+          "type": "boolean",
+          "required": false,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE لإخفاء العنصر من العرض دون حذفه."
+        },
+        {
+          "key": "is_example",
+          "label_ar": "مثال حالي قابل للاستبدال؟",
+          "type": "boolean",
+          "required": true,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE = صف مثال منقول من اللوحة الحالية ويجب استبداله بالبيانات الفعلية قبل الربط؛ FALSE = بيانات فعلية."
+        }
+      ]
+    },
+    {
+      "name": "تكاملات",
+      "key": "integrations",
+      "purpose_ar": "حصر التكاملات: جهات خارجية وأنظمة داخلية وأدوات DXP (INTEGRATIONS_DATA).",
+      "purpose_en": "Integration inventory: external entities, internal systems and DXP tools (INTEGRATIONS_DATA).",
+      "source_constants": [
+        "INTEGRATIONS_DATA"
+      ],
+      "primary_key": [
+        "group_key",
+        "item_id"
+      ],
+      "columns": [
+        {
+          "key": "group_key",
+          "label_ar": "مجموعة التكامل",
+          "type": "enum",
+          "required": true,
+          "allowed": [
+            "external",
+            "internal",
+            "tools"
+          ],
+          "relation": null,
+          "description_ar": "external = جهات خارجية، internal = أنظمة داخلية، tools = أدوات DXP."
+        },
+        {
+          "key": "item_id",
+          "label_ar": "معرّف العنصر",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "معرّف ثابت داخل المجموعة."
+        },
+        {
+          "key": "name_ar",
+          "label_ar": "الاسم بالعربية",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الاسم المعروض بالعربية."
+        },
+        {
+          "key": "name_en",
+          "label_ar": "الاسم بالإنجليزية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الاسم المعروض بالإنجليزية."
+        },
+        {
+          "key": "domain_ar",
+          "label_ar": "نطاق البيانات بالعربية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "ما يوفره التكامل من بيانات."
+        },
+        {
+          "key": "domain_en",
+          "label_ar": "نطاق البيانات بالإنجليزية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "نطاق البيانات بالإنجليزية."
+        },
+        {
+          "key": "status",
+          "label_ar": "حالة التكامل",
+          "type": "enum",
+          "required": true,
+          "allowed": [
+            "candidate",
+            "planned",
+            "active",
+            "inactive",
+            "deprecated"
+          ],
+          "relation": null,
+          "description_ar": "candidate = مرشح، planned = مخطط، active = مفعّل، inactive = غير مفعّل، deprecated = مهجور."
+        },
+        {
+          "key": "sync_method",
+          "label_ar": "طريقة المزامنة",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "طريقة/وتيرة المزامنة (Real-time API، CDC Streaming...)."
+        },
+        {
+          "key": "sort_order",
+          "label_ar": "ترتيب العرض",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "ترتيب تصاعدي داخل المجموعة (يبدأ من 1)."
+        },
+        {
+          "key": "is_hidden",
+          "label_ar": "مخفي؟",
+          "type": "boolean",
+          "required": false,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE لإخفاء العنصر من العرض دون حذفه."
+        },
+        {
+          "key": "is_example",
+          "label_ar": "مثال حالي قابل للاستبدال؟",
+          "type": "boolean",
+          "required": true,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE = صف مثال منقول من اللوحة الحالية ويجب استبداله بالبيانات الفعلية قبل الربط؛ FALSE = بيانات فعلية."
+        }
+      ]
+    },
+    {
+      "name": "خيارات_الفلاتر",
+      "key": "filter_options",
+      "purpose_ar": "خيارات كل فلتر وأوزانها وعلاقة الأب (FILTER_OPTS). فلتر الفترة الزمنية date لا خيارات له.",
+      "purpose_en": "Options of every filter with weights and parent relation (FILTER_OPTS). The date filter has no options.",
+      "source_constants": [
+        "FILTER_OPTS"
+      ],
+      "primary_key": [
+        "filter_id",
+        "option_id"
+      ],
+      "columns": [
+        {
+          "key": "filter_id",
+          "label_ar": "معرّف الفلتر",
+          "type": "enum",
+          "required": true,
+          "allowed": [
+            "benCat",
+            "residency",
+            "gender",
+            "special",
+            "ageGroup",
+            "svcCat",
+            "mainClass",
+            "subClass",
+            "status",
+            "channel"
+          ],
+          "relation": null,
+          "description_ar": "الفلتر الذي تنتمي له الخيار. ملاحظة: توافق_الفلاتر يستخدم age مقابل ageGroup هنا."
+        },
+        {
+          "key": "option_id",
+          "label_ar": "معرّف الخيار",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "معرّف ثابت للخيار داخل فلتره؛ all = الكل."
+        },
+        {
+          "key": "parent_option_id",
+          "label_ar": "معرّف الخيار الأب",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": "يرجع إلى option_id داخل filter_id=mainClass (للتصنيف الفرعي)",
+          "description_ar": "الخيار الأب للخيارات المتفرعة (التصنيف الفرعي تحت الرئيسي)."
+        },
+        {
+          "key": "name_ar",
+          "label_ar": "الاسم بالعربية",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الاسم المعروض بالعربية."
+        },
+        {
+          "key": "name_en",
+          "label_ar": "الاسم بالإنجليزية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الاسم المعروض بالإنجليزية."
+        },
+        {
+          "key": "weight",
+          "label_ar": "الوزن (كسر 0..1)",
+          "type": "fraction",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "وزن الخيار النسبي المستخدم في إعادة حساب المؤشرات عند التصفية؛ فارغ إن لا وزن."
+        },
+        {
+          "key": "sort_order",
+          "label_ar": "ترتيب العرض",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "ترتيب تصاعدي داخل المجموعة (يبدأ من 1)."
+        },
+        {
+          "key": "is_hidden",
+          "label_ar": "مخفي؟",
+          "type": "boolean",
+          "required": false,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE لإخفاء العنصر من العرض دون حذفه."
+        },
+        {
+          "key": "is_example",
+          "label_ar": "مثال حالي قابل للاستبدال؟",
+          "type": "boolean",
+          "required": true,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE = صف مثال منقول من اللوحة الحالية ويجب استبداله بالبيانات الفعلية قبل الربط؛ FALSE = بيانات فعلية."
+        }
+      ]
+    },
+    {
+      "name": "توافق_الفلاتر",
+      "key": "filter_applicability",
+      "purpose_ar": "مدى انطباق كل فلتر على كل حقل/مؤشر (FILTER_APPLICABILITY): صف لكل حقل×فلتر.",
+      "purpose_en": "Applicability of each filter to each field/KPI (FILTER_APPLICABILITY): one row per field x filter.",
+      "source_constants": [
+        "FILTER_APPLICABILITY",
+        "FILTER_DEFS"
+      ],
+      "primary_key": [
+        "field_id",
+        "filter_id"
+      ],
+      "columns": [
+        {
+          "key": "field_id",
+          "label_ar": "معرّف الحقل/المؤشر",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "معرّف ثابت للحقل أو المؤشر أو البطاقة."
+        },
+        {
+          "key": "field_name_ar",
+          "label_ar": "اسم الحقل بالعربية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "اسم الحقل كما يُعرض."
+        },
+        {
+          "key": "field_name_en",
+          "label_ar": "اسم الحقل بالإنجليزية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "اسم الحقل بالإنجليزية."
+        },
+        {
+          "key": "filter_id",
+          "label_ar": "معرّف الفلتر",
+          "type": "enum",
+          "required": true,
+          "allowed": [
+            "date",
+            "benCat",
+            "residency",
+            "gender",
+            "special",
+            "age",
+            "svcCat",
+            "mainClass",
+            "subClass",
+            "status",
+            "channel"
+          ],
+          "relation": null,
+          "description_ar": "الفلتر محل التقييم. ملاحظة: age هنا يقابل ageGroup في خيارات_الفلاتر."
+        },
+        {
+          "key": "mode",
+          "label_ar": "مدى الانطباق",
+          "type": "enum",
+          "required": true,
+          "allowed": [
+            "applies",
+            "conditional",
+            "not"
+          ],
+          "relation": null,
+          "description_ar": "applies = ينطبق، conditional = مشروط بتعريف/ربط من المصدر، not = لا ينطبق."
+        },
+        {
+          "key": "note_ar",
+          "label_ar": "ملاحظة التعريف بالعربية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "شرح قيد الانطباق أو التعريف المطلوب من المصدر."
+        },
+        {
+          "key": "note_en",
+          "label_ar": "ملاحظة التعريف بالإنجليزية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "ملاحظة التعريف بالإنجليزية."
+        },
+        {
+          "key": "source_ids",
+          "label_ar": "معرّفات المصادر",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": "قائمة مفصولة بفواصل من مصادر_البيانات.source_id",
+          "description_ar": "مصادر بيانات هذا الحقل؛ فارغة في الأمثلة لأن المصدر الحالي لا يربطها صراحة."
+        },
+        {
+          "key": "is_example",
+          "label_ar": "مثال حالي قابل للاستبدال؟",
+          "type": "boolean",
+          "required": true,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE = صف مثال منقول من اللوحة الحالية ويجب استبداله بالبيانات الفعلية قبل الربط؛ FALSE = بيانات فعلية."
+        }
+      ]
+    },
+    {
+      "name": "مصادر_البيانات",
+      "key": "data_sources",
+      "purpose_ar": "كتالوج مصادر البيانات (DEFAULT_DATA_SOURCES).",
+      "purpose_en": "Data source catalog (DEFAULT_DATA_SOURCES).",
+      "source_constants": [
+        "DEFAULT_DATA_SOURCES"
+      ],
+      "primary_key": [
+        "source_id"
+      ],
+      "columns": [
+        {
+          "key": "source_id",
+          "label_ar": "معرّف المصدر",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": "يُستخدم في توافق_الفلاتر.source_ids",
+          "description_ar": "معرّف ثابت لمصدر البيانات."
+        },
+        {
+          "key": "name_ar",
+          "label_ar": "الاسم بالعربية",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الاسم المعروض بالعربية."
+        },
+        {
+          "key": "name_en",
+          "label_ar": "الاسم بالإنجليزية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الاسم المعروض بالإنجليزية."
+        },
+        {
+          "key": "is_builtin",
+          "label_ar": "مصدر مدمج؟",
+          "type": "boolean",
+          "required": false,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE للمصادر المدمجة أصلًا في اللوحة."
+        },
+        {
+          "key": "is_hidden",
+          "label_ar": "مخفي؟",
+          "type": "boolean",
+          "required": false,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE لإخفاء العنصر من العرض دون حذفه."
+        },
+        {
+          "key": "is_example",
+          "label_ar": "مثال حالي قابل للاستبدال؟",
+          "type": "boolean",
+          "required": true,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE = صف مثال منقول من اللوحة الحالية ويجب استبداله بالبيانات الفعلية قبل الربط؛ FALSE = بيانات فعلية."
+        }
+      ]
+    },
+    {
+      "name": "أشهر_الاتجاه",
+      "key": "trend_months",
+      "purpose_ar": "أشهر الاتجاه الزمني ومعامل كل شهر (MONTHS).",
+      "purpose_en": "Trend months and each month's factor (MONTHS).",
+      "source_constants": [
+        "MONTHS"
+      ],
+      "primary_key": [
+        "month_key"
+      ],
+      "columns": [
+        {
+          "key": "month_key",
+          "label_ar": "مفتاح الشهر (YYYY-MM)",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الشهر بصيغة YYYY-MM مثل 2026-01."
+        },
+        {
+          "key": "month_start_date",
+          "label_ar": "تاريخ بداية الشهر",
+          "type": "date",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "أول يوم في الشهر كتاريخ فعلي."
+        },
+        {
+          "key": "name_ar",
+          "label_ar": "الاسم بالعربية",
+          "type": "string",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الاسم المعروض بالعربية."
+        },
+        {
+          "key": "name_en",
+          "label_ar": "الاسم بالإنجليزية",
+          "type": "string",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "الاسم المعروض بالإنجليزية."
+        },
+        {
+          "key": "factor",
+          "label_ar": "معامل الشهر",
+          "type": "factor",
+          "required": true,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "معامل ترجيح الشهر في الاتجاه الزمني (1 = متوسط)."
+        },
+        {
+          "key": "sort_order",
+          "label_ar": "ترتيب العرض",
+          "type": "integer",
+          "required": false,
+          "allowed": null,
+          "relation": null,
+          "description_ar": "ترتيب تصاعدي داخل المجموعة (يبدأ من 1)."
+        },
+        {
+          "key": "is_example",
+          "label_ar": "مثال حالي قابل للاستبدال؟",
+          "type": "boolean",
+          "required": true,
+          "allowed": [
+            true,
+            false
+          ],
+          "relation": null,
+          "description_ar": "TRUE = صف مثال منقول من اللوحة الحالية ويجب استبداله بالبيانات الفعلية قبل الربط؛ FALSE = بيانات فعلية."
+        }
+      ]
+    }
+  ]
+}
