@@ -613,4 +613,61 @@ check('Power BI totals and service definitions are fed without 186 headline', ()
   }
 });
 
+check('config v5 accepts announcement, defaultFilters, filterPresets, and custom chart cards', () => {
+  const okRes = ctx.validateAdminConfigImport({
+    version: 5,
+    announcement: { enabled: true, level: 'warning', titleAr: 'تنويه', textAr: 'تحديث', expiresAt: '2026-12-31', dismissible: true },
+    defaultFilters: { mainClass: 'agriculture', channel: 'naama_app' },
+    filterPresets: [{ id: 'preset_1', nameAr: 'قطاع الزراعة', nameEn: 'Agriculture', filters: { mainClass: 'agriculture' } }],
+    customFields: [
+      { id: 'custom_1', section: 'sec-overview', cardType: 'kpi', ar: 'التزام SLA', value: '94', target: '90', targetDir: 'higher', warnRatio: 85 },
+      { id: 'custom_2', section: 'sec-requests', cardType: 'bar', ar: 'رسم مخصص', rows: [{ labelAr: 'أ', value: 10 }] }
+    ]
+  });
+  assert.equal(okRes.ok, true, JSON.stringify(okRes.errors));
+  assert.equal(ctx.validateAdminConfigImport({ version: 5, announcement: { level: 'critical' } }).ok, false);
+  assert.equal(ctx.validateAdminConfigImport({ version: 5, announcement: { expiresAt: '31-12-2026' } }).ok, false);
+  assert.equal(ctx.validateAdminConfigImport({ version: 5, filterPresets: [{ nameAr: 'no-id' }] }).ok, false);
+  assert.equal(ctx.validateAdminConfigImport({ version: 5, customFields: [{ id: 'c1', cardType: 'radar' }] }).ok, false);
+  assert.equal(ctx.validateAdminConfigImport({ version: 5, customFields: [{ id: 'c1', targetDir: 'sideways' }] }).ok, false);
+});
+
+check('Data Health Check inspector wiring is present', () => {
+  for (const token of ['runDataHealthCheck', 'buildDataHealthCheckHtml', 'adminHealthFix', 'exportDataHealthCsv', 'adminDataHealthPanel', "selectedDataHubNode === 'health'"]) {
+    assert.ok(html.includes(token), 'missing health check token ' + token);
+  }
+});
+
+check('Custom KPI SLA evaluator scores higher/lower targets into green, amber, and red', () => {
+  const fnSrc = html.match(/function parseNumericMetric\([\s\S]*?function buildSlaHtml\(/)[0].replace(/function buildSlaHtml\($/, '');
+  const sctx = {};
+  vm.createContext(sctx);
+  vm.runInContext(fnSrc + '\nthis.parseNumericMetric = parseNumericMetric; this.evaluateKpiTargetStatus = evaluateKpiTargetStatus;', sctx);
+  assert.equal(sctx.evaluateKpiTargetStatus('94.5%', '90', 'higher', 85).status, 'green');
+  assert.equal(sctx.evaluateKpiTargetStatus('82', '90', 'higher', 85).status, 'amber');
+  assert.equal(sctx.evaluateKpiTargetStatus('60', '90', 'higher', 85).status, 'red');
+  assert.equal(sctx.evaluateKpiTargetStatus('1.8', '2', 'lower', 85).status, 'green');
+  assert.equal(sctx.evaluateKpiTargetStatus('2.2', '2', 'lower', 85).status, 'amber');
+  assert.equal(sctx.evaluateKpiTargetStatus('3.5', '2', 'lower', 85).status, 'red');
+  assert.equal(sctx.evaluateKpiTargetStatus('90', '', 'higher', 85), null);
+});
+
+check('Custom Chart Builder (KPI SLA, Bar, Donut, Table) wiring is present', () => {
+  for (const token of ['renderCustomCardHtml', 'customCardBuilderPanel', 'adminSetCustomCardType', 'adminAddCustomCardRow', 'adminUpdateCustomCardRow', 'adminMoveCustomCardRow', 'adminDeleteCustomCardRow']) {
+    assert.ok(html.includes(token), 'missing chart builder token ' + token);
+  }
+});
+
+check('Official Announcement Banner, Default Filters, Presets, and Public UI Controls wiring is present', () => {
+  for (const token of [
+    'id="officialAnnouncementBar"', 'id="filterPresetsBar"', 'id="adminViewerControlsCard"',
+    'renderOfficialAnnouncement', 'dismissOfficialAnnouncement', 'applyDefaultFiltersConfig',
+    'renderFilterPresetsBar', 'applyFilterPreset', 'adminUpdateAnnouncement',
+    'adminCaptureActiveDefaultFilters', 'adminAddFilterPreset', 'adminSeedSuggestedPresets',
+    'filterBarDefaultOpen', 'showFilterPresets'
+  ]) {
+    assert.ok(html.includes(token), 'missing viewer controls token ' + token);
+  }
+});
+
 console.log(`\n${passed + asyncPassed} checks passed`);

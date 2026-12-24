@@ -836,6 +836,53 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
 .hover\:border-\[\#b7dac7\]:hover{border-color:#b7dac7}
 .hover\:underline:hover{text-decoration:underline}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar-fill{transition:none}}
+.m-0{margin:0}.mt-3{margin-top:.75rem}.text-\[12\.5px\]{font-size:12.5px}.text-\[13px\]{font-size:13px}
+/* Official Announcement Banner */
+.ann-bar{border-bottom:1px solid transparent;transition:background .15s,color .15s}
+.ann-bar.ann-info{background:#e8f5ee;border-color:#b7dac7;color:#14573a}
+.ann-bar.ann-warning{background:#fff8e1;border-color:#ecd9a0;color:#6c4c00}
+.ann-bar.ann-urgent{background:#fef2f2;border-color:#f2cbc7;color:#9f2519}
+.ann-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.65);border:1px solid currentColor}
+.ann-dismiss{background:transparent;border:1px solid currentColor;color:inherit;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700;cursor:pointer;opacity:.85}
+.ann-dismiss:hover{opacity:1;background:rgba(255,255,255,.45)}
+/* Admin-Curated Filter Presets Strip */
+.presets-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px;padding-top:2px}
+.preset-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid #c8e2d2;background:#f4fbf7;color:#14573a;cursor:pointer;transition:all .15s}
+.preset-pill:hover{background:#e1f2e8;border-color:#1b8354}
+.preset-pill.is-active{background:#1b8354;border-color:#1b8354;color:#fff;box-shadow:0 2px 6px rgba(27,131,84,.2)}
+/* Custom KPI Target/SLA & Custom Chart/Table Cards */
+.sla-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;font-size:10.5px;font-weight:700}
+.sla-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800;border:1px solid transparent}
+.sla-green{background:#e8f5ee;color:#14573a;border-color:#b7dac7}
+.sla-amber{background:#fff8e1;color:#854d0e;border-color:#ecd9a0}
+.sla-red{background:#fef2f2;color:#9f2519;border-color:#f2cbc7}
+.sla-bar-track{height:6px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin-top:4px}
+.sla-bar-fill{height:100%;border-radius:999px;transition:width .35s ease}
+.custom-chart-card{position:relative;background:var(--card-bg,#fff);border:1px solid var(--line,#e5e7eb);border-radius:var(--radius,10px);padding:16px;box-shadow:0 1px 2px rgba(13,18,28,.04)}
+.custom-chart-span{grid-column:span 1}
+@media(min-width:640px){.custom-chart-span{grid-column:span 2}}
+.custom-donut-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.custom-donut-legend{flex:1;min-width:160px;display:flex;flex-direction:column;gap:6px}
+.custom-table{width:100%;border-collapse:collapse;font-size:12px}
+.custom-table th{text-align:start;padding:7px 8px;background:#f3f4f6;color:#384250;font-weight:700;border-bottom:1px solid #e5e7eb}
+.custom-table td{padding:7px 8px;border-bottom:1px solid #f1f5f3;color:#161616}
+.custom-table tr:last-child td{border-bottom:0}
+/* Data Health Check Inspector */
+.dh-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.dh-stat-box{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px;text-align:center}
+.dh-score-badge{display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:999px;font-size:18px;font-weight:900;border:4px solid #1b8354;color:#14573a;background:#f0f8f4}
+.dh-score-badge.dh-mid{border-color:#c07f13;color:#854d0e;background:#fff8e1}
+.dh-score-badge.dh-low{border-color:#9f2519;color:#9f2519;background:#fef2f2}
+.dh-filter-pills{display:flex;flex-wrap:wrap;gap:6px}
+.dh-pill{padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid #d1d5db;background:#fff;color:#384250;cursor:pointer}
+.dh-pill.is-active{background:#1b8354;border-color:#1b8354;color:#fff}
+.dh-issue-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:10px;border:1px solid #e5e7eb;background:#fff}
+.dh-issue-card.dh-sev-error{border-inline-start:4px solid #9f2519;background:#fffafa}
+.dh-issue-card.dh-sev-warning{border-inline-start:4px solid #c07f13;background:#fffdf5}
+.dh-issue-card.dh-sev-info{border-inline-start:4px solid #1b8354;background:#f9fdfb}
+.cb-type-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.cb-type-btn{padding:6px 12px;border-radius:8px;font-size:11.5px;font-weight:700;border:1px solid #cbd5e1;background:#fff;color:#384250;cursor:pointer;transition:all .15s}
+.cb-type-btn.is-active{background:#1b8354;border-color:#1b8354;color:#fff}
 
 </style>
 </head>
@@ -901,6 +948,8 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
     <div class="max-w-[1520px] mx-auto px-4 sm:px-6"><div id="headerBlocks" class="editable-blocks"></div></div>
   </header>
 
+  <div id="officialAnnouncementBar" class="hidden ann-bar ann-info" role="status" aria-live="polite"></div>
+
   <div id="noticeBanner" class="hidden bg-[#fff8e1] border-b border-[#ecd9a0] text-[#6c4c00]" role="note" aria-label="Notice banner" data-qe-target="__branding">
     <div class="max-w-[1520px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
       <strong data-i18n="demoBannerTitle"></strong>
@@ -933,6 +982,9 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
           </button>
         </div>
       </div>
+
+      <!-- Admin-Curated Quick Filter Presets -->
+      <div id="filterPresetsBar" class="presets-bar hidden" role="group" aria-label="Quick filter presets"></div>
 
       <!-- 8 Interconnected Filters Grid (Directly mapped from PDF Page 1) -->
       <div id="filtersGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-11 gap-2">
@@ -2676,16 +2728,164 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
       applyFilters();
     }
 
-    function resetFilters() {
-      document.getElementById('fDateFrom').value = PLATFORM_PARAMS.defaultDateFrom || '2026-01-01';
-      document.getElementById('fDateTo').value = PLATFORM_PARAMS.defaultDateTo || '2026-09-01';
-      ['fBenCat', 'fResidency', 'fGender', 'fSpecial', 'fAgeGroup', 'fSvcCat', 'fMainClass', 'fSubClass', 'fStatus', 'fChannel'].forEach(id => {
-        document.getElementById(id).value = 'all';
+    let activePresetId = null;
+
+    function applyFilterValuesToControls(vals) {
+      const v = vals || {};
+      const df = document.getElementById('fDateFrom');
+      const dt = document.getElementById('fDateTo');
+      if (df) df.value = v.dateFrom || PLATFORM_PARAMS.defaultDateFrom || '2026-01-01';
+      if (dt) dt.value = v.dateTo || PLATFORM_PARAMS.defaultDateTo || '2026-09-01';
+      const map = [
+        ['fBenCat', 'benCat'], ['fResidency', 'residency'], ['fGender', 'gender'],
+        ['fSpecial', 'special'], ['fAgeGroup', 'ageGroup'], ['fSvcCat', 'svcCat'],
+        ['fMainClass', 'mainClass'], ['fStatus', 'status'], ['fChannel', 'channel']
+      ];
+      map.forEach(([elId, key]) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        const desired = v[key] || 'all';
+        el.value = [...el.options].some(op => op.value === desired) ? desired : 'all';
       });
-      document.querySelectorAll('[data-custom-filter-select]').forEach(el => { el.value = 'all'; });
       populateSubClassSelect();
-      document.getElementById('serviceSearchInput').value = '';
+      const subEl = document.getElementById('fSubClass');
+      if (subEl) {
+        const desiredSub = v.subClass || 'all';
+        subEl.value = [...subEl.options].some(op => op.value === desiredSub) ? desiredSub : 'all';
+      }
+      document.querySelectorAll('[data-custom-filter-select]').forEach(el => { el.value = 'all'; });
+    }
+
+    function applyDefaultFiltersConfig(skipApply) {
+      const def = (typeof ADMIN_CONFIG !== 'undefined' && ADMIN_CONFIG.defaultFilters) || {};
+      applyFilterValuesToControls(def);
+      activePresetId = null;
+      const searchEl = document.getElementById('serviceSearchInput');
+      if (searchEl) searchEl.value = '';
+      if (!skipApply) applyFilters();
+    }
+
+    function resetFilters(clearToAll) {
+      if (clearToAll) {
+        applyFilterValuesToControls({});
+        activePresetId = null;
+        const searchEl = document.getElementById('serviceSearchInput');
+        if (searchEl) searchEl.value = '';
+        applyFilters();
+      } else {
+        applyDefaultFiltersConfig(false);
+      }
+    }
+
+    function applyFilterPreset(presetId) {
+      if (!presetId || presetId === '__all__') {
+        resetFilters(true);
+        return;
+      }
+      const preset = (ADMIN_CONFIG?.filterPresets || []).find(p => p.id === presetId && !p.hidden);
+      if (!preset) return;
+      applyFilterValuesToControls(preset.filters || {});
+      activePresetId = preset.id;
+      const searchEl = document.getElementById('serviceSearchInput');
+      if (searchEl) searchEl.value = '';
       applyFilters();
+    }
+
+    function renderFilterPresetsBar() {
+      const bar = document.getElementById('filterPresetsBar');
+      if (!bar) return;
+      const b = ADMIN_CONFIG?.branding || {};
+      const presets = (ADMIN_CONFIG?.filterPresets || []).filter(p => !p.hidden);
+      if (b.showFilterPresets === false || !presets.length) {
+        bar.classList.add('hidden');
+        bar.innerHTML = '';
+        return;
+      }
+      const isAr = currentLang === 'ar';
+      const f = getActiveFilters();
+      const matchesPreset = p => {
+        const pf = p.filters || {};
+        return ['benCat','residency','gender','special','ageGroup','svcCat','mainClass','subClass','status','channel'].every(k => {
+          if (!pf[k] || pf[k] === 'all') return true;
+          return f[k] === pf[k];
+        }) && (!pf.dateFrom || f.dateFrom === pf.dateFrom) && (!pf.dateTo || f.dateTo === pf.dateTo);
+      };
+      bar.classList.remove('hidden');
+      bar.innerHTML = `
+        <span class="text-[11px] font-bold text-[#4d5761] shrink-0">${isAr ? 'عروض جاهزة:' : 'Quick Views:'}</span>
+        <button type="button" class="preset-pill ${!activePresetId ? 'is-active' : ''}" onclick="applyFilterPreset('__all__')">${isAr ? 'الكل (بدون تقييد)' : 'All (Unfiltered)'}</button>
+        ${presets.map(p => {
+          const isAct = activePresetId === p.id && matchesPreset(p);
+          const lbl = isAr ? (p.nameAr || p.nameEn || p.id) : (p.nameEn || p.nameAr || p.id);
+          return `<button type="button" class="preset-pill ${isAct ? 'is-active' : ''}" onclick="applyFilterPreset('${escAttr(p.id)}')">${p.icon ? `<span>${escAttr(p.icon)}</span>` : ''}<span>${escAttr(lbl)}</span></button>`;
+        }).join('')}`;
+    }
+
+    function getAnnouncementDismissKey(ann) {
+      return 'naamaDxpAnnDismiss_' + String((ann.titleAr || '') + '|' + (ann.textAr || '') + '|' + (ann.expiresAt || '')).slice(0, 60);
+    }
+
+    function isAnnouncementActiveNow(ann) {
+      if (!ann || !ann.enabled) return false;
+      const hasBody = Boolean(String(ann.titleAr || ann.titleEn || ann.textAr || ann.textEn || '').trim());
+      if (!hasBody) return false;
+      if (ann.expiresAt) {
+        const today = new Date().toISOString().slice(0, 10);
+        if (ann.expiresAt < today) return false;
+      }
+      return true;
+    }
+
+    function dismissOfficialAnnouncement() {
+      const ann = ADMIN_CONFIG?.announcement || {};
+      try { sessionStorage.setItem(getAnnouncementDismissKey(ann), '1'); } catch (e) {}
+      const el = document.getElementById('officialAnnouncementBar');
+      if (el) el.classList.add('hidden');
+    }
+
+    function buildOfficialAnnouncementInnerHtml(ann, isPreview) {
+      const isAr = currentLang === 'ar';
+      const lvl = ['info','warning','urgent'].includes(ann.level) ? ann.level : 'info';
+      const badgeMap = {
+        info: { ar: 'تحديث رسمي', en: 'Official Update', icon: 'ℹ' },
+        warning: { ar: 'تنبيه', en: 'Notice', icon: '⚠' },
+        urgent: { ar: 'هام / صيانة', en: 'Important / Maintenance', icon: '🔔' }
+      }[lvl];
+      const title = isAr ? (ann.titleAr || '') : (ann.titleEn || ann.titleAr || '');
+      const body = isAr ? (ann.textAr || '') : (ann.textEn || ann.textAr || '');
+      const linkLbl = isAr ? (ann.linkLabelAr || '') : (ann.linkLabelEn || ann.linkLabelAr || '');
+      const linkHref = safeEditableUrl(ann.linkUrl || '');
+      return `
+        <div class="max-w-[1520px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <span class="ann-pill"><span>${badgeMap.icon}</span><span>${isAr ? badgeMap.ar : badgeMap.en}</span></span>
+            ${title ? `<strong class="font-extrabold">${escAttr(title)}</strong>` : ''}
+            ${body ? `<span>${escAttr(body)}</span>` : ''}
+            ${linkHref && linkLbl ? `<a href="${linkHref}" target="_blank" rel="noopener" class="underline font-bold">${escAttr(linkLbl)} ↗</a>` : ''}
+            ${ann.expiresAt && isPreview ? `<span class="opacity-75 text-[11px]">(${isAr ? 'ينتهي في' : 'Expires'}: ${escAttr(ann.expiresAt)})</span>` : ''}
+          </div>
+          ${ann.dismissible && !isPreview ? `<button type="button" class="ann-dismiss" onclick="dismissOfficialAnnouncement()" aria-label="${isAr ? 'إغلاق التنبيه' : 'Dismiss'}">✕ ${isAr ? 'إغلاق' : 'Dismiss'}</button>` : ''}
+        </div>`;
+    }
+
+    function renderOfficialAnnouncement() {
+      const el = document.getElementById('officialAnnouncementBar');
+      if (!el) return;
+      const ann = ADMIN_CONFIG?.announcement || {};
+      if (!isAnnouncementActiveNow(ann)) {
+        el.classList.add('hidden');
+        el.innerHTML = '';
+        return;
+      }
+      try {
+        if (ann.dismissible && sessionStorage.getItem(getAnnouncementDismissKey(ann)) === '1') {
+          el.classList.add('hidden');
+          return;
+        }
+      } catch (e) {}
+      const lvl = ['info','warning','urgent'].includes(ann.level) ? ann.level : 'info';
+      el.className = `ann-bar ann-${lvl}`;
+      el.innerHTML = buildOfficialAnnouncementInnerHtml(ann, false);
     }
 
     function getActiveFilters() {
@@ -2926,6 +3126,7 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
         ? t('emptyState')
         : `${fmtEnNum(filteredState.matchedSampleCount)} ${t('sampleMatched')}`;
 
+      if (typeof renderFilterPresetsBar === 'function') renderFilterPresetsBar();
       renderKPIs();
       renderBeneficiaries();
       renderDelegationsAndLicenses();
@@ -2984,16 +3185,20 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
         };
       });
 
-      const overviewCustom = (cfg?.customFields || []).filter(cf => cf.section === 'sec-overview' && !cf.hidden).map(cf => ({
-        id: cf.id,
-        title: currentLang === 'ar' ? cf.ar : (cf.en || cf.ar),
-        displayVal: isNaN(Number(cf.value)) ? cf.value : fmtEnNum(Number(cf.value)),
-        sub: currentLang === 'ar' ? (cf.descAr || '') : (cf.descEn || cf.descAr || ''),
-        source: cf.source || '',
-        unit: cf.unit || '',
-        accent: cf.accent || '#1b8354',
-        icon: cf.icon || '', imageDataUrl: cf.imageDataUrl || '', linkUrl: cf.linkUrl || ''
-      }));
+      const overviewCustom = (cfg?.customFields || []).filter(cf => cf.section === 'sec-overview' && !cf.hidden && (!cf.cardType || cf.cardType === 'kpi')).map(cf => {
+        const sla = typeof evaluateKpiTargetStatus === 'function' ? evaluateKpiTargetStatus(cf.value, cf.target, cf.targetDir, cf.warnRatio) : null;
+        return {
+          id: cf.id,
+          title: currentLang === 'ar' ? cf.ar : (cf.en || cf.ar),
+          displayVal: isNaN(Number(cf.value)) ? cf.value : fmtEnNum(Number(cf.value)),
+          sub: currentLang === 'ar' ? (cf.descAr || '') : (cf.descEn || cf.descAr || ''),
+          source: cf.source || '',
+          unit: cf.unit || '',
+          accent: sla ? sla.color : (cf.accent || '#1b8354'),
+          slaHtml: sla && typeof buildSlaHtml === 'function' ? buildSlaHtml(cf, sla) : '',
+          icon: cf.icon || '', imageDataUrl: cf.imageDataUrl || '', linkUrl: cf.linkUrl || ''
+        };
+      });
 
       const allTiles = [...visibleBuiltins, ...overviewCustom];
       document.getElementById('kpiGrid').innerHTML = allTiles.map(it => `
@@ -3003,6 +3208,7 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
           ${it.imageDataUrl ? `<img class="card-media" src="${it.imageDataUrl}" alt="">` : ''}
           <div class="text-[11.5px] font-semibold text-[#4d5761] truncate">${it.icon ? it.icon + ' ' : ''}${it.linkUrl ? `<a href="${it.linkUrl}" target="_blank" rel="noopener" class="underline">${it.title}</a>` : it.title}</div>
           <div class="text-xl font-extrabold text-[#14573a] mt-1 tabular-nums">${it.displayVal}${it.unit ? ` <span class="text-[11px] font-bold text-[#4d5761]">${it.unit}</span>` : ''}</div>
+          ${it.slaHtml || ''}
           <div class="text-[11px] text-[#4d5761] mt-0.5 truncate">${it.sub}</div>
           ${it.source ? `<div class="mt-1.5"><span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#f0f8f4] text-[#14573a] border border-[#c8e2d2]">${it.source}</span></div>` : ''}
         </div>
@@ -4429,6 +4635,9 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
         filterControls: JSON.parse(JSON.stringify(DEFAULT_FILTER_CONTROLS)),
         editableBlocks: [],
         integrationsPage: { ar:'', en:'', descAr:'', descEn:'', navAr:'', navEn:'', sourceAr:'', sourceEn:'', hidden:false, icon:'', accent:'' },
+        announcement: { enabled: false, level: 'info', titleAr: '', titleEn: '', textAr: '', textEn: '', linkLabelAr: '', linkLabelEn: '', linkUrl: '', expiresAt: '', dismissible: true },
+        defaultFilters: { dateFrom: '', dateTo: '', benCat: 'all', residency: 'all', gender: 'all', special: 'all', ageGroup: 'all', svcCat: 'all', mainClass: 'all', subClass: 'all', status: 'all', channel: 'all' },
+        filterPresets: [],
         adminUi: { defaultTab:'quick', tabOrder:['quick','structure','data','filters','settings'], hiddenTabs:[] },
         auditLog: [],
         backend: { enabled: false, endpoint: '', lastSyncAt: '', lastSyncStatus: '', autoFetch:true, autoPush:true, timeoutMs:15000 },
@@ -4439,6 +4648,8 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
           appSubtitleAr: '', appSubtitleEn: '',
           showDemoBanner: true,
           enableFilterCompatFeature: true,
+          filterBarDefaultOpen: true,
+          showFilterPresets: true,
           demoTitleAr: '', demoTitleEn: '',
           demoSampleAr: '', demoSampleEn: '',
           demoSourceAr: '', demoSourceEn: '',
@@ -4528,10 +4739,12 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
       out.backend = { ...def.backend, ...((cfg && cfg.backend) || {}) };
       out.adminUi = { ...def.adminUi, ...((cfg && cfg.adminUi) || {}) };
       out.integrationsPage = { ...def.integrationsPage, ...((cfg && cfg.integrationsPage) || {}) };
+      out.announcement = { ...def.announcement, ...((cfg && cfg.announcement) || {}) };
+      out.defaultFilters = { ...def.defaultFilters, ...((cfg && cfg.defaultFilters) || {}) };
       ['partOrder','cardOverrides','platformParams','datasets','filterOverrides','sectionSources','serviceOverrides','textOverrides','literalTexts'].forEach(k => {
         if (!out[k] || typeof out[k] !== 'object' || Array.isArray(out[k])) out[k] = {};
       });
-      ['deletedServiceIds','customFields','addedServices','customSections','customFilters','editableBlocks','auditLog'].forEach(k => {
+      ['deletedServiceIds','customFields','addedServices','customSections','customFilters','editableBlocks','auditLog','filterPresets'].forEach(k => {
         if (!Array.isArray(out[k])) out[k] = [];
       });
       if (!Array.isArray(out.filterControls) || !out.filterControls.length) out.filterControls = JSON.parse(JSON.stringify(DEFAULT_FILTER_CONTROLS));
@@ -4847,6 +5060,10 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
       if (minB) minB.classList.toggle('hidden', b.showMinistryBadge === false);
       const banner = document.getElementById('noticeBanner');
       if (banner) { banner.style.background = th.bannerBg || ''; banner.style.color = th.bannerText || ''; }
+      const filtToggleBtn = document.getElementById('btnToggleFiltersMobile');
+      if (filtToggleBtn) filtToggleBtn.classList.toggle('sm:hidden', b.filterBarDefaultOpen !== false);
+      if (typeof renderOfficialAnnouncement === 'function') renderOfficialAnnouncement();
+      if (typeof renderFilterPresetsBar === 'function') renderFilterPresetsBar();
       renderEditableBlocks();
       applyLoginBranding();
     }
@@ -5048,13 +5265,208 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
       }
     }
 
+    const CUSTOM_CHART_PALETTE = ['#1b8354', '#14573a', '#2ea36b', '#a67c1a', '#0f766e', '#2563eb', '#c07f13', '#9f2519'];
+
+    function parseNumericMetric(raw) {
+      if (raw === null || raw === undefined || raw === '') return NaN;
+      if (typeof raw === 'number') return Number.isFinite(raw) ? raw : NaN;
+      const arabicToLatin = String(raw).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[,٬\s%٪]/g, '');
+      const m = arabicToLatin.match(/-?\d+(?:\.\d+)?/);
+      return m ? Number(m[0]) : NaN;
+    }
+
+    function evaluateKpiTargetStatus(rawVal, rawTarget, dir, warnPct) {
+      if (rawTarget === undefined || rawTarget === null || String(rawTarget).trim() === '') return null;
+      const val = parseNumericMetric(rawVal);
+      const target = parseNumericMetric(rawTarget);
+      if (!Number.isFinite(val) || !Number.isFinite(target) || target <= 0) return null;
+      const warnRatio = Math.max(0.1, Math.min(0.99, (Number(warnPct) || 85) / 100));
+      let status = 'red';
+      let pct = 0;
+      if (dir === 'lower') {
+        pct = val <= 0 ? 100 : Math.min(100, Math.round((target / val) * 100));
+        if (val <= target) status = 'green';
+        else if (val <= target * (2 - warnRatio)) status = 'amber';
+        else status = 'red';
+      } else {
+        pct = Math.max(0, Math.min(100, Math.round((val / target) * 100)));
+        if (val >= target) status = 'green';
+        else if (val >= target * warnRatio) status = 'amber';
+        else status = 'red';
+      }
+      const meta = {
+        green: { color: '#1b8354', cls: 'sla-green', labelAr: 'محقق المستهدف', labelEn: 'On Target' },
+        amber: { color: '#c07f13', cls: 'sla-amber', labelAr: 'قريب من المستهدف', labelEn: 'Near Target' },
+        red: { color: '#9f2519', cls: 'sla-red', labelAr: 'دون المستهدف', labelEn: 'Below Target' }
+      }[status];
+      return { status, pct, val, target, ...meta };
+    }
+
+    function buildSlaHtml(cf, sla) {
+      if (!sla) return '';
+      const isAr = currentLang === 'ar';
+      const targetTxt = String(cf.target || '').trim();
+      const unitTxt = cf.unit && !targetTxt.includes(cf.unit) ? ' ' + cf.unit : '';
+      const dirHint = cf.targetDir === 'lower' ? '≤' : '≥';
+      return `
+        <div class="sla-row">
+          <span class="sla-badge ${sla.cls}">${isAr ? sla.labelAr : sla.labelEn}</span>
+          <span class="text-[#4d5761] tabular-nums">${isAr ? 'المستهدف' : 'Target'}: ${dirHint} ${escAttr(targetTxt)}${escAttr(unitTxt)}</span>
+        </div>
+        <div class="sla-bar-track" role="progressbar" aria-valuenow="${sla.pct}" aria-valuemin="0" aria-valuemax="100">
+          <div class="sla-bar-fill" style="width:${sla.pct}%;background:${sla.color}"></div>
+        </div>`;
+    }
+
+    function renderCustomCardHtml(cf, opts = {}) {
+      const isAr = currentLang === 'ar';
+      const ctype = cf.cardType || 'kpi';
+      const title = isAr ? (cf.ar || '') : (cf.en || cf.ar || '');
+      const desc = isAr ? (cf.descAr || '') : (cf.descEn || cf.descAr || '');
+      const badgeTxt = isAr ? (cf.badgeAr || '') : (cf.badgeEn || cf.badgeAr || '');
+      const rows = Array.isArray(cf.rows) ? cf.rows : [];
+      const dataAttr = opts.preview ? '' : `data-filter-field="${cf.id}"`;
+      const faBadge = opts.preview ? '' : filterBadgeHtml(cf.id);
+      const titleNode = `${cf.icon ? escAttr(cf.icon) + ' ' : ''}${cf.linkUrl ? `<a href="${safeEditableUrl(cf.linkUrl)}" target="_blank" rel="noopener" class="underline">${escAttr(title)}</a>` : escAttr(title)}${badgeTxt ? ` <span class="badge-source">${escAttr(badgeTxt)}</span>` : ''}`;
+
+      if (ctype === 'bar') {
+        const vals = rows.map(r => Math.max(0, Number(r.value) || 0));
+        const maxVal = Math.max(1, ...vals);
+        const totalVal = vals.reduce((a, b) => a + b, 0) || 1;
+        return `
+          <div class="custom-chart-card custom-chart-span" ${dataAttr} style="border-top:4px solid ${escAttr(cf.accent || '#1b8354')}">
+            ${faBadge}
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm font-extrabold text-[#14573a]">${titleNode}</h3>
+                ${desc ? `<p class="text-[11px] text-[#4d5761] mt-0.5">${escAttr(desc)}</p>` : ''}
+              </div>
+              ${cf.source ? `<span class="badge-source !text-[10.5px]">${escAttr(cf.source)}</span>` : ''}
+            </div>
+            ${rows.length ? `<div class="space-y-2.5">
+              ${rows.map((r, i) => {
+                const v = Math.max(0, Number(r.value) || 0);
+                const w = Math.round((v / maxVal) * 100);
+                const share = Math.round((v / totalVal) * 1000) / 10;
+                const col = r.color || CUSTOM_CHART_PALETTE[i % CUSTOM_CHART_PALETTE.length];
+                const lbl = isAr ? (r.labelAr || r.labelEn || '') : (r.labelEn || r.labelAr || '');
+                return `
+                  <div class="space-y-1">
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                      <span class="font-semibold text-[#161616] truncate">${escAttr(lbl)}</span>
+                      <span class="font-extrabold text-[#14573a] tabular-nums shrink-0">${fmtEnNum(v)}${cf.unit ? ' ' + escAttr(cf.unit) : ''} <span class="text-[10.5px] font-semibold text-[#4d5761]">(${share}%)</span></span>
+                    </div>
+                    <div class="h-2.5 rounded-full bg-[#f1f5f3] overflow-hidden">
+                      <div class="bar-fill h-full rounded-full" style="width:${w}%;background:${escAttr(col)}"></div>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>` : `<div class="text-xs text-[#4d5761] py-4 text-center">${isAr ? 'لا توجد صفوف بيانات بعد' : 'No data rows yet'}</div>`}
+          </div>`;
+      }
+
+      if (ctype === 'donut') {
+        const vals = rows.map(r => Math.max(0, Number(r.value) || 0));
+        const total = vals.reduce((a, b) => a + b, 0);
+        const radius = 52;
+        const circ = 2 * Math.PI * radius;
+        let offset = 0;
+        const slices = rows.map((r, i) => {
+          const v = Math.max(0, Number(r.value) || 0);
+          const frac = total > 0 ? v / total : 0;
+          const dash = frac * circ;
+          const seg = `<circle cx="68" cy="68" r="${radius}" fill="none" stroke="${escAttr(r.color || CUSTOM_CHART_PALETTE[i % CUSTOM_CHART_PALETTE.length])}" stroke-width="20" stroke-dasharray="${dash.toFixed(2)} ${(circ - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 68 68)" />`;
+          offset += dash;
+          return seg;
+        }).join('');
+        return `
+          <div class="custom-chart-card custom-chart-span" ${dataAttr} style="border-top:4px solid ${escAttr(cf.accent || '#1b8354')}">
+            ${faBadge}
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm font-extrabold text-[#14573a]">${titleNode}</h3>
+                ${desc ? `<p class="text-[11px] text-[#4d5761] mt-0.5">${escAttr(desc)}</p>` : ''}
+              </div>
+              ${cf.source ? `<span class="badge-source !text-[10.5px]">${escAttr(cf.source)}</span>` : ''}
+            </div>
+            ${rows.length ? `<div class="custom-donut-wrap">
+              <svg width="136" height="136" viewBox="0 0 136 136" class="shrink-0" role="img" aria-label="${escAttr(title)}">
+                <circle cx="68" cy="68" r="${radius}" fill="none" stroke="#e5e7eb" stroke-width="20" />
+                ${slices}
+                <text x="68" y="65" text-anchor="middle" font-size="14" font-weight="800" fill="#14573a">${fmtEnNum(total)}</text>
+                <text x="68" y="81" text-anchor="middle" font-size="10" font-weight="600" fill="#4d5761">${isAr ? 'الإجمالي' : 'Total'}</text>
+              </svg>
+              <div class="custom-donut-legend">
+                ${rows.map((r, i) => {
+                  const v = Math.max(0, Number(r.value) || 0);
+                  const pct = total > 0 ? Math.round((v / total) * 1000) / 10 : 0;
+                  const col = r.color || CUSTOM_CHART_PALETTE[i % CUSTOM_CHART_PALETTE.length];
+                  const lbl = isAr ? (r.labelAr || r.labelEn || '') : (r.labelEn || r.labelAr || '');
+                  return `<div class="flex items-center justify-between gap-2 text-xs">
+                    <span class="flex items-center gap-1.5 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${escAttr(col)}"></span><span class="truncate text-[#161616] font-semibold">${escAttr(lbl)}</span></span>
+                    <span class="font-bold text-[#14573a] tabular-nums shrink-0">${fmtEnNum(v)} <span class="text-[10.5px] text-[#4d5761]">(${pct}%)</span></span>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>` : `<div class="text-xs text-[#4d5761] py-4 text-center">${isAr ? 'لا توجد صفوف بيانات بعد' : 'No data rows yet'}</div>`}
+          </div>`;
+      }
+
+      if (ctype === 'table') {
+        const c1 = isAr ? (cf.col1Ar || 'البند') : (cf.col1En || cf.col1Ar || 'Item');
+        const c2 = isAr ? (cf.col2Ar || 'القيمة') : (cf.col2En || cf.col2Ar || 'Value');
+        const c3 = isAr ? (cf.col3Ar || '') : (cf.col3En || cf.col3Ar || '');
+        const hasCol3 = Boolean(c3.trim()) || rows.some(r => String(r.noteAr || r.noteEn || '').trim());
+        return `
+          <div class="custom-chart-card custom-chart-span" ${dataAttr} style="border-top:4px solid ${escAttr(cf.accent || '#1b8354')}">
+            ${faBadge}
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm font-extrabold text-[#14573a]">${titleNode}</h3>
+                ${desc ? `<p class="text-[11px] text-[#4d5761] mt-0.5">${escAttr(desc)}</p>` : ''}
+              </div>
+              ${cf.source ? `<span class="badge-source !text-[10.5px]">${escAttr(cf.source)}</span>` : ''}
+            </div>
+            ${rows.length ? `<div class="overflow-x-auto">
+              <table class="custom-table">
+                <thead><tr><th>${escAttr(c1)}</th><th>${escAttr(c2)}</th>${hasCol3 ? `<th>${escAttr(c3 || (isAr ? 'ملاحظة / حالة' : 'Note / Status'))}</th>` : ''}</tr></thead>
+                <tbody>
+                  ${rows.map(r => {
+                    const lbl = isAr ? (r.labelAr || r.labelEn || '') : (r.labelEn || r.labelAr || '');
+                    const note = isAr ? (r.noteAr || r.noteEn || '') : (r.noteEn || r.noteAr || '');
+                    const valDisp = (r.value !== '' && r.value !== null && r.value !== undefined && !isNaN(Number(r.value))) ? fmtEnNum(Number(r.value)) : (r.value ?? '');
+                    return `<tr><td class="font-semibold">${escAttr(lbl)}</td><td class="font-bold text-[#14573a] tabular-nums">${escAttr(valDisp)}${cf.unit ? ' ' + escAttr(cf.unit) : ''}</td>${hasCol3 ? `<td class="text-[#4d5761]">${escAttr(note)}</td>` : ''}</tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>` : `<div class="text-xs text-[#4d5761] py-4 text-center">${isAr ? 'لا توجد صفوف بيانات بعد' : 'No data rows yet'}</div>`}
+          </div>`;
+      }
+
+      // Default: KPI card (with optional SLA Target)
+      const sla = evaluateKpiTargetStatus(cf.value, cf.target, cf.targetDir, cf.warnRatio);
+      const accentColor = sla ? sla.color : (cf.accent || '#1b8354');
+      return `
+        <div class="kpi-tile" ${dataAttr}>
+          ${faBadge}
+          <div class="kpi-accent-bar" style="background:${escAttr(accentColor)}"></div>
+          ${cf.imageDataUrl ? `<img class="card-media" src="${safeEditableUrl(cf.imageDataUrl)}" alt="">` : ''}
+          <div class="text-[11.5px] font-semibold text-[#4d5761]">${titleNode}</div>
+          <div class="text-xl font-extrabold text-[#14573a] mt-1 tabular-nums">${isNaN(Number(cf.value)) ? escAttr(cf.value) : fmtEnNum(Number(cf.value))}${cf.unit ? ` <span class="text-[11px] font-bold text-[#4d5761]">${escAttr(cf.unit)}</span>` : ''}</div>
+          ${buildSlaHtml(cf, sla)}
+          ${desc ? `<div class="text-[11px] text-[#4d5761] mt-1 leading-relaxed">${escAttr(desc)}</div>` : ''}
+          ${cf.source ? `<div class="mt-2"><span class="badge-source !text-[10.5px]">${escAttr(cf.source)}</span></div>` : ''}
+        </div>`;
+    }
+
     function renderCustomFieldsInSections() {
       const customFields = (ADMIN_CONFIG.customFields || []).filter(cf => !cf.hidden);
-      [...DEFAULT_SECTIONS.filter(s => s.id !== 'sec-overview'), ...(ADMIN_CONFIG.customSections || [])].forEach(s => {
+      [...DEFAULT_SECTIONS, ...(ADMIN_CONFIG.customSections || [])].forEach(s => {
         const secEl = document.getElementById(s.id);
         if (!secEl) return;
         let wrap = secEl.querySelector('.admin-custom-strip');
-        const list = customFields.filter(cf => cf.section === s.id);
+        // In sec-overview, KPI tiles render inside #kpiGrid; only chart/table cards render in the strip below it
+        const list = customFields.filter(cf => cf.section === s.id && (s.id !== 'sec-overview' || (cf.cardType && cf.cardType !== 'kpi')));
         if (!list.length) {
           if (wrap) wrap.remove();
           return;
@@ -5064,17 +5476,7 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
           wrap.className = 'admin-custom-strip grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1';
           secEl.appendChild(wrap);
         }
-        wrap.innerHTML = list.map(cf => `
-          <div class="kpi-tile" data-filter-field="${cf.id}">
-            ${filterBadgeHtml(cf.id)}
-            <div class="kpi-accent-bar" style="background:${cf.accent || '#1b8354'}"></div>
-            ${cf.imageDataUrl ? `<img class="card-media" src="${safeEditableUrl(cf.imageDataUrl)}" alt="">` : ''}
-            <div class="text-[11.5px] font-semibold text-[#4d5761]">${cf.icon ? cf.icon + ' ' : ''}${cf.linkUrl ? `<a href="${safeEditableUrl(cf.linkUrl)}" target="_blank" rel="noopener" class="underline">${currentLang === 'ar' ? cf.ar : (cf.en || cf.ar)}</a>` : (currentLang === 'ar' ? cf.ar : (cf.en || cf.ar))}${(currentLang === 'ar' ? cf.badgeAr : (cf.badgeEn || cf.badgeAr)) ? ` <span class="badge-source">${currentLang === 'ar' ? cf.badgeAr : (cf.badgeEn || cf.badgeAr)}</span>` : ''}</div>
-            <div class="text-xl font-extrabold text-[#14573a] mt-1 tabular-nums">${isNaN(Number(cf.value)) ? cf.value : fmtEnNum(Number(cf.value))}${cf.unit ? ` <span class="text-[11px] font-bold text-[#4d5761]">${cf.unit}</span>` : ''}</div>
-            <div class="text-[11px] text-[#4d5761] mt-1 leading-relaxed">${currentLang === 'ar' ? (cf.descAr || '') : (cf.descEn || cf.descAr || '')}</div>
-            ${cf.source ? `<div class="mt-2"><span class="badge-source !text-[10.5px]">${cf.source}</span></div>` : ''}
-          </div>
-        `).join('');
+        wrap.innerHTML = list.map(cf => renderCustomCardHtml(cf)).join('');
       });
     }
 
@@ -6873,34 +7275,51 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
       } else if (activePart.kind === 'custom') {
         const cfIdx = activePart.cfIndex;
         const cf = ADMIN_CONFIG.customFields[cfIdx];
+        const ctype = cf.cardType || 'kpi';
+        const rows = Array.isArray(cf.rows) ? cf.rows : [];
+        const sla = ctype === 'kpi' ? evaluateKpiTargetStatus(cf.value, cf.target, cf.targetDir, cf.warnRatio) : null;
+        const typeOpts = [
+          ['kpi', isAr ? '📊 مؤشر KPI ومستهدف SLA' : '📊 KPI + SLA Target'],
+          ['bar', isAr ? '📶 رسم أعمدة مخصص' : '📶 Custom Bar Chart'],
+          ['donut', isAr ? '🍩 رسم دائري مخصص' : '🍩 Custom Donut Chart'],
+          ['table', isAr ? '📋 جدول بيانات مخصص' : '📋 Custom Data Table']
+        ];
         partEditorHtml = `
-          <div class="space-y-4">
+          <div id="customCardBuilderPanel" class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#e5e7eb]">
               <div>
-                <div class="text-[11px] font-bold text-[#1b8354]">${isAr ? 'تحرير الحقل المخصص داخل القسم' : 'Edit Custom Field'}</div>
-                <h4 class="text-sm font-extrabold text-[#14573a]">${isAr ? cf.ar : (cf.en || cf.ar)}</h4>
+                <div class="text-[11px] font-bold text-[#1b8354]">${isAr ? 'منشئ المؤشرات والرسوم المخصصة والمستهدفات (SLA)' : 'Custom KPI, SLA Target & Chart Builder'}</div>
+                <h4 class="text-sm font-extrabold text-[#14573a]">${escAttr(isAr ? cf.ar : (cf.en || cf.ar))}</h4>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
                 <button type="button" class="admin-btn admin-btn-sm ${cf.hidden ? 'admin-btn-danger' : 'admin-btn-outline'}" onclick="adminUpdateCustomFieldProp(${cfIdx},'hidden',${!cf.hidden})">${cf.hidden ? (isAr ? 'مخفي — إظهار' : 'Hidden — Show') : (isAr ? 'ظاهر — إخفاء' : 'Visible — Hide')}</button>
                 ${canFilters ? `<button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="adminJumpToFiltersForPart('${cf.id}')">🔗 ${isAr ? 'الفلاتر والمصدر' : 'Filters & Source'}</button>` : ''}
-                <button type="button" class="admin-btn admin-btn-danger admin-btn-sm" onclick="adminDeleteCustomField(${cfIdx})">${isAr ? 'حذف الحقل' : 'Delete'}</button>
+                <button type="button" class="admin-btn admin-btn-danger admin-btn-sm" onclick="adminDeleteCustomField(${cfIdx})">${isAr ? 'حذف البطاقة' : 'Delete'}</button>
               </div>
             </div>
+
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-bold text-[#4d5761]">${isAr ? 'نوع البطاقة المخصصة' : 'Custom Card Visualization Type'}</div>
+              <div class="cb-type-tabs">
+                ${typeOpts.map(([k, lbl]) => `<button type="button" class="cb-type-btn ${ctype === k ? 'is-active' : ''}" onclick="adminSetCustomCardType(${cfIdx},'${k}')">${lbl}</button>`).join('')}
+              </div>
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
               <div>
-                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'اسم الحقل (عربي)' : 'Field Name (AR)'}</label>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'عنوان البطاقة (عربي)' : 'Card Title (AR)'}</label>
                 <input class="admin-input" value="${escAttr(cf.ar)}" onchange="adminUpdateCustomFieldProp(${cfIdx},'ar',this.value)" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'اسم الحقل (إنجليزي)' : 'Field Name (EN)'}</label>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'عنوان البطاقة (إنجليزي)' : 'Card Title (EN)'}</label>
                 <input class="admin-input" value="${escAttr(cf.en || '')}" onchange="adminUpdateCustomFieldProp(${cfIdx},'en',this.value)" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'القيمة' : 'Value'}</label>
-                <input class="admin-input" value="${escAttr(cf.value)}" onchange="adminUpdateCustomFieldProp(${cfIdx},'value',this.value)" />
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'الوحدة (اختياري، مثل: % أو يوم أو طلب)' : 'Unit (optional, e.g. %, days)'}</label>
+                <input class="admin-input" value="${escAttr(cf.unit || '')}" placeholder="%" onchange="adminUpdateCustomFieldProp(${cfIdx},'unit',this.value)" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'لون الشريط' : 'Accent Color'}</label>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'لون الشريط العلوي' : 'Accent Color'}</label>
                 <input type="color" class="admin-input !h-[34px] !p-1 cursor-pointer" value="${escAttr(cf.accent || '#1b8354')}" onchange="adminUpdateCustomFieldProp(${cfIdx},'accent',this.value)" />
               </div>
               <div>
@@ -6911,6 +7330,90 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
                 <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'الوصف (إنجليزي)' : 'Description (EN)'}</label>
                 <input class="admin-input" value="${escAttr(cf.descEn || '')}" onchange="adminUpdateCustomFieldProp(${cfIdx},'descEn',this.value)" />
               </div>
+            </div>
+
+            ${ctype === 'kpi' ? `
+              <div class="p-4 rounded-xl bg-[#f9fafb] border border-[#e5e7eb] space-y-3 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-extrabold text-[#14573a]">🎯 ${isAr ? 'القيمة الحالية ومستهدف الأداء (Target / SLA)' : 'Actual Value & SLA Target'}</span>
+                  ${sla ? `<span class="sla-badge ${sla.cls}">${isAr ? sla.labelAr : sla.labelEn} (${sla.pct}%)</span>` : `<span class="text-[11px] text-[#4d5761]">${isAr ? 'أدخل رقم المستهدف لتفعيل التلوين التلقائي (أخضر / أصفر / أحمر)' : 'Enter a numeric Target to enable automatic Green/Amber/Red coloring'}</span>`}
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'القيمة الحالية' : 'Current Value'}</label>
+                    <input class="admin-input" value="${escAttr(cf.value)}" placeholder="92.5" onchange="adminUpdateCustomFieldProp(${cfIdx},'value',this.value)" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'المستهدف (Target / SLA)' : 'Target / SLA'}</label>
+                    <input class="admin-input" value="${escAttr(cf.target ?? '')}" placeholder="${isAr ? 'مثال: 90' : 'e.g. 90'}" onchange="adminUpdateCustomFieldProp(${cfIdx},'target',this.value)" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'اتجاه تحقق المستهدف' : 'Target Direction'}</label>
+                    <select class="admin-select" onchange="adminUpdateCustomFieldProp(${cfIdx},'targetDir',this.value)">
+                      <option value="higher" ${cf.targetDir !== 'lower' ? 'selected' : ''}>${isAr ? 'الأعلى أفضل (≥ المستهدف)' : 'Higher is better (≥ Target)'}</option>
+                      <option value="lower" ${cf.targetDir === 'lower' ? 'selected' : ''}>${isAr ? 'الأقل أفضل (≤ المستهدف، مثل زمن الإنجاز)' : 'Lower is better (≤ Target, e.g. SLA days)'}</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'عتبة التحذير الأصفر (%)' : 'Amber Warning Threshold (%)'}</label>
+                    <input type="number" min="10" max="99" class="admin-input" value="${escAttr(cf.warnRatio ?? 85)}" onchange="adminUpdateCustomFieldProp(${cfIdx},'warnRatio',Number(this.value)||85)" />
+                  </div>
+                </div>
+              </div>
+            ` : `
+              <div class="p-4 rounded-xl bg-[#f9fafb] border border-[#e5e7eb] space-y-3 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-extrabold text-[#14573a]">${ctype === 'table' ? (isAr ? '📋 صفوف وأعمدة الجدول المخصص' : '📋 Custom Table Columns & Rows') : (isAr ? '📊 صفوف بيانات الرسم البياني' : '📊 Chart Data Rows')} (${rows.length})</span>
+                  <button type="button" class="admin-btn admin-btn-primary admin-btn-sm" onclick="adminAddCustomCardRow(${cfIdx})">+ ${isAr ? 'إضافة صف جديد' : 'Add Row'}</button>
+                </div>
+                ${ctype === 'table' ? `
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <input class="admin-input" placeholder="${isAr ? 'عنوان العمود 1 (عربي)' : 'Col 1 Header (AR)'}" value="${escAttr(cf.col1Ar || '')}" onchange="adminUpdateCustomFieldProp(${cfIdx},'col1Ar',this.value)" />
+                    <input class="admin-input" placeholder="${isAr ? 'عنوان العمود 2 (عربي)' : 'Col 2 Header (AR)'}" value="${escAttr(cf.col2Ar || '')}" onchange="adminUpdateCustomFieldProp(${cfIdx},'col2Ar',this.value)" />
+                    <input class="admin-input" placeholder="${isAr ? 'عنوان العمود 3 (اختياري)' : 'Col 3 Header (optional)'}" value="${escAttr(cf.col3Ar || '')}" onchange="adminUpdateCustomFieldProp(${cfIdx},'col3Ar',this.value)" />
+                    <input class="admin-input" placeholder="Col 1 Header (EN)" value="${escAttr(cf.col1En || '')}" onchange="adminUpdateCustomFieldProp(${cfIdx},'col1En',this.value)" />
+                    <input class="admin-input" placeholder="Col 2 Header (EN)" value="${escAttr(cf.col2En || '')}" onchange="adminUpdateCustomFieldProp(${cfIdx},'col2En',this.value)" />
+                    <input class="admin-input" placeholder="Col 3 Header (EN)" value="${escAttr(cf.col3En || '')}" onchange="adminUpdateCustomFieldProp(${cfIdx},'col3En',this.value)" />
+                  </div>
+                ` : ''}
+                <div class="overflow-x-auto">
+                  <table class="w-full text-xs border-collapse">
+                    <thead>
+                      <tr class="bg-[#e8f5ee] text-[#14573a]">
+                        <th class="p-1.5 text-start">${isAr ? 'التسمية (عربي)' : 'Label (AR)'}</th>
+                        <th class="p-1.5 text-start">${isAr ? 'التسمية (EN)' : 'Label (EN)'}</th>
+                        <th class="p-1.5 text-start w-28">${isAr ? 'القيمة' : 'Value'}</th>
+                        ${ctype === 'table'
+                          ? `<th class="p-1.5 text-start">${isAr ? 'ملاحظة / حالة (عربي)' : 'Note (AR)'}</th><th class="p-1.5 text-start">${isAr ? 'ملاحظة (EN)' : 'Note (EN)'}</th>`
+                          : `<th class="p-1.5 text-center w-16">${isAr ? 'اللون' : 'Color'}</th>`}
+                        <th class="p-1.5 text-center w-24">${isAr ? 'إجراء' : 'Action'}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${rows.map((r, rIdx) => `
+                        <tr class="border-b border-[#e5e7eb]">
+                          <td class="p-1"><input class="admin-input" value="${escAttr(r.labelAr || '')}" onchange="adminUpdateCustomCardRow(${cfIdx},${rIdx},'labelAr',this.value)" /></td>
+                          <td class="p-1"><input class="admin-input" value="${escAttr(r.labelEn || '')}" onchange="adminUpdateCustomCardRow(${cfIdx},${rIdx},'labelEn',this.value)" /></td>
+                          <td class="p-1"><input ${ctype === 'table' ? '' : 'type="number" step="any"'} class="admin-input tabular-nums" value="${escAttr(r.value ?? 0)}" onchange="adminUpdateCustomCardRow(${cfIdx},${rIdx},'value',${ctype === 'table' ? 'this.value' : 'Number(this.value)||0'})" /></td>
+                          ${ctype === 'table'
+                            ? `<td class="p-1"><input class="admin-input" value="${escAttr(r.noteAr || '')}" onchange="adminUpdateCustomCardRow(${cfIdx},${rIdx},'noteAr',this.value)" /></td>
+                               <td class="p-1"><input class="admin-input" value="${escAttr(r.noteEn || '')}" onchange="adminUpdateCustomCardRow(${cfIdx},${rIdx},'noteEn',this.value)" /></td>`
+                            : `<td class="p-1 text-center"><input type="color" class="admin-input !h-[32px] !p-0.5 cursor-pointer" value="${escAttr(r.color || CUSTOM_CHART_PALETTE[rIdx % CUSTOM_CHART_PALETTE.length])}" onchange="adminUpdateCustomCardRow(${cfIdx},${rIdx},'color',this.value)" /></td>`}
+                          <td class="p-1 text-center whitespace-nowrap">
+                            <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" ${rIdx === 0 ? 'disabled style="opacity:.35"' : ''} onclick="adminMoveCustomCardRow(${cfIdx},${rIdx},-1)">↑</button>
+                            <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" ${rIdx === rows.length - 1 ? 'disabled style="opacity:.35"' : ''} onclick="adminMoveCustomCardRow(${cfIdx},${rIdx},1)">↓</button>
+                            <button type="button" class="admin-btn admin-btn-danger admin-btn-sm" onclick="adminDeleteCustomCardRow(${cfIdx},${rIdx})">×</button>
+                          </td>
+                        </tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            `}
+
+            <div class="p-4 rounded-xl bg-[#f4fbf7] border border-[#c8e2d2] space-y-2">
+              <div class="text-[11px] font-extrabold text-[#14573a]">👁 ${isAr ? 'معاينة فورية كما ستظهر للمستفيد' : 'Live Preview as Viewed on Dashboard'}</div>
+              <div class="${ctype === 'kpi' ? 'max-w-[300px]' : ''}">${renderCustomCardHtml(cf, { preview: true })}</div>
             </div>
           </div>`;
       } else {
@@ -7031,19 +7534,36 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
 
                 ${showInlineAddField ? `
                   <div class="p-4 rounded-xl bg-[#f0f8f4] border border-[#94c7ab] space-y-3 mt-2">
-                    <div class="text-xs font-extrabold text-[#14573a]">+ ${isAr ? `إضافة حقل / مؤشر مخصص جديد داخل «${activeSec.ar}»` : `Add New Custom Field to "${activeSec.en || activeSec.ar}"`}</div>
+                    <div class="text-xs font-extrabold text-[#14573a]">+ ${isAr ? `إضافة مؤشر SLA أو رسم بياني / جدول مخصص داخل «${activeSec.ar}»` : `Add Custom SLA KPI / Chart / Table to "${activeSec.en || activeSec.ar}"`}</div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
                       <div>
-                        <label class="block text-[10.5px] font-semibold text-[#14573a] mb-1">${isAr ? 'اسم الحقل (عربي) *' : 'Field Name (AR) *'}</label>
-                        <input id="cfAr" class="admin-input" placeholder="${isAr ? 'مثال: نسبة رضا المستفيدين' : 'e.g. CSAT Rate'}" />
+                        <label class="block text-[10.5px] font-semibold text-[#14573a] mb-1">${isAr ? 'نوع البطاقة *' : 'Card Type *'}</label>
+                        <select id="cfType" class="admin-select" onchange="const isK=this.value==='kpi';document.getElementById('cfKpiValsWrap')?.classList.toggle('hidden',!isK);document.getElementById('cfTargetWrap')?.classList.toggle('hidden',!isK);">
+                          <option value="kpi">${isAr ? '📊 مؤشر KPI مع مستهدف (SLA)' : '📊 KPI + SLA Target'}</option>
+                          <option value="bar">${isAr ? '📶 رسم بياني أعمدة مخصص' : '📶 Custom Bar Chart'}</option>
+                          <option value="donut">${isAr ? '🍩 رسم بياني دائري مخصص' : '🍩 Custom Donut Chart'}</option>
+                          <option value="table">${isAr ? '📋 جدول بيانات مخصص' : '📋 Custom Data Table'}</option>
+                        </select>
                       </div>
                       <div>
-                        <label class="block text-[10.5px] font-semibold text-[#14573a] mb-1">${isAr ? 'اسم الحقل (إنجليزي)' : 'Field Name (EN)'}</label>
-                        <input id="cfEn" class="admin-input" placeholder="e.g. Satisfaction Rate" />
+                        <label class="block text-[10.5px] font-semibold text-[#14573a] mb-1">${isAr ? 'اسم البطاقة (عربي) *' : 'Card Title (AR) *'}</label>
+                        <input id="cfAr" class="admin-input" placeholder="${isAr ? 'مثال: نسبة الالتزام باتفاقية مستوى الخدمة' : 'e.g. SLA Compliance Rate'}" />
                       </div>
                       <div>
-                        <label class="block text-[10.5px] font-semibold text-[#14573a] mb-1">${isAr ? 'القيمة (رقم أو نسبة) *' : 'Value *'}</label>
-                        <input id="cfValue" class="admin-input" placeholder="94.5%" />
+                        <label class="block text-[10.5px] font-semibold text-[#14573a] mb-1">${isAr ? 'اسم البطاقة (إنجليزي)' : 'Card Title (EN)'}</label>
+                        <input id="cfEn" class="admin-input" placeholder="e.g. SLA Compliance Rate" />
+                      </div>
+                      <div id="cfKpiValsWrap">
+                        <label class="block text-[10.5px] font-semibold text-[#14573a] mb-1">${isAr ? 'القيمة الحالية *' : 'Current Value *'}</label>
+                        <input id="cfValue" class="admin-input" placeholder="94.5" />
+                      </div>
+                      <div id="cfTargetWrap">
+                        <label class="block text-[10.5px] font-semibold text-[#14573a] mb-1">${isAr ? 'المستهدف (Target / SLA اختياري)' : 'Target / SLA (optional)'}</label>
+                        <input id="cfTarget" class="admin-input" placeholder="90" />
+                      </div>
+                      <div>
+                        <label class="block text-[10.5px] font-semibold text-[#14573a] mb-1">${isAr ? 'الوحدة (اختياري)' : 'Unit (optional)'}</label>
+                        <input id="cfUnit" class="admin-input" placeholder="%" />
                       </div>
                       <div>
                         <label class="block text-[10.5px] font-semibold text-[#14573a] mb-1">${isAr ? 'الوصف (عربي)' : 'Description (AR)'}</label>
@@ -7058,7 +7578,7 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
                           <label class="block text-[10.5px] font-semibold text-[#14573a] mb-1">${isAr ? 'اللون' : 'Color'}</label>
                           <input id="cfAccent" type="color" value="#1b8354" class="admin-input !h-[34px] !p-1 cursor-pointer" />
                         </div>
-                        <button type="button" onclick="adminAddCustomField('${activeSec.id}')" class="admin-btn admin-btn-primary h-[34px] shrink-0">+ ${isAr ? 'حفظ' : 'Save'}</button>
+                        <button type="button" onclick="adminAddCustomField('${activeSec.id}')" class="admin-btn admin-btn-primary h-[34px] shrink-0">+ ${isAr ? 'إنشاء وتحرير' : 'Create & Edit'}</button>
                       </div>
                     </div>
                   </div>
@@ -7091,22 +7611,37 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
       saveAdminConfig(currentLang === 'ar' ? 'تم حفظ تعديلات القسم' : 'Section updated');
       renderAdminPage();
     }
+    function defaultCustomChartRows() {
+      return [
+        { labelAr: 'البند الأول', labelEn: 'Item 1', value: 45, color: '#1b8354', noteAr: 'مكتمل', noteEn: 'Completed' },
+        { labelAr: 'البند الثاني', labelEn: 'Item 2', value: 35, color: '#2ea36b', noteAr: 'جاري', noteEn: 'In Progress' },
+        { labelAr: 'البند الثالث', labelEn: 'Item 3', value: 20, color: '#a67c1a', noteAr: 'متابعة', noteEn: 'Follow-up' }
+      ];
+    }
     function adminAddCustomField(targetSecId) {
+      const cardType = document.getElementById('cfType')?.value || 'kpi';
       const ar = (document.getElementById('cfAr')?.value || '').trim();
       const value = (document.getElementById('cfValue')?.value || '').trim();
-      if (!ar || !value) {
-        showAdminToast(currentLang === 'ar' ? 'يرجى إدخال اسم الحقل والقيمة أولاً' : 'Please enter Field Name and Value');
+      if (!ar || (cardType === 'kpi' && !value)) {
+        showAdminToast(currentLang === 'ar' ? 'يرجى إدخال اسم البطاقة والقيمة أولاً' : 'Please enter Card Title and Value');
         return;
       }
       const cf = {
         id: 'custom_' + Date.now(),
         section: targetSecId || selectedCmsSecId || 'sec-overview',
+        cardType,
         ar,
         en: (document.getElementById('cfEn')?.value || '').trim() || ar,
-        value,
+        value: cardType === 'kpi' ? value : 0,
+        target: cardType === 'kpi' ? (document.getElementById('cfTarget')?.value || '').trim() : '',
+        targetDir: 'higher',
+        warnRatio: 85,
+        unit: (document.getElementById('cfUnit')?.value || '').trim(),
         descAr: (document.getElementById('cfDescAr')?.value || '').trim(),
         descEn: (document.getElementById('cfDescEn')?.value || '').trim(),
         accent: document.getElementById('cfAccent')?.value || '#1b8354',
+        rows: cardType === 'kpi' ? [] : defaultCustomChartRows(),
+        col1Ar: 'البند', col1En: 'Item', col2Ar: 'القيمة', col2En: 'Value', col3Ar: 'الحالة', col3En: 'Status',
         applies: ['date'],
         conditional: [],
         hidden: false
@@ -7114,7 +7649,56 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
       ADMIN_CONFIG.customFields.push(cf);
       selectedCmsPartId = cf.id;
       showInlineAddField = false;
-      saveAdminConfig(currentLang === 'ar' ? 'تمت إضافة الحقل المخصص داخل القسم بنجاح' : 'Custom field added');
+      saveAdminConfig(currentLang === 'ar' ? 'تمت إضافة البطاقة المخصصة بنجاح — يمكنك تعديل الصفوف والمستهدف أدناه' : 'Custom card added — customize rows & targets below');
+      renderAdminPage();
+    }
+    function adminSetCustomCardType(cfIdx, nextType) {
+      const cf = ADMIN_CONFIG.customFields?.[cfIdx];
+      if (!cf || !['kpi','bar','donut','table'].includes(nextType)) return;
+      cf.cardType = nextType;
+      if (nextType !== 'kpi' && (!Array.isArray(cf.rows) || !cf.rows.length)) {
+        cf.rows = defaultCustomChartRows();
+      }
+      saveAdminConfig(currentLang === 'ar' ? 'تم تغيير نوع البطاقة المخصصة' : 'Custom card type updated');
+      renderAdminPage();
+    }
+    function adminAddCustomCardRow(cfIdx) {
+      const cf = ADMIN_CONFIG.customFields?.[cfIdx];
+      if (!cf) return;
+      if (!Array.isArray(cf.rows)) cf.rows = [];
+      const n = cf.rows.length + 1;
+      cf.rows.push({
+        labelAr: `بند جديد ${n}`,
+        labelEn: `New Item ${n}`,
+        value: 10,
+        color: CUSTOM_CHART_PALETTE[(n - 1) % CUSTOM_CHART_PALETTE.length],
+        noteAr: '',
+        noteEn: ''
+      });
+      saveAdminConfig(currentLang === 'ar' ? 'تمت إضافة صف جديد' : 'Row added');
+      renderAdminPage();
+    }
+    function adminUpdateCustomCardRow(cfIdx, rIdx, prop, val) {
+      const cf = ADMIN_CONFIG.customFields?.[cfIdx];
+      if (!cf || !Array.isArray(cf.rows) || !cf.rows[rIdx]) return;
+      cf.rows[rIdx][prop] = val;
+      saveAdminConfig(currentLang === 'ar' ? 'تم تحديث بيانات الصف' : 'Row updated');
+      renderAdminPage();
+    }
+    function adminMoveCustomCardRow(cfIdx, rIdx, dir) {
+      const cf = ADMIN_CONFIG.customFields?.[cfIdx];
+      if (!cf || !Array.isArray(cf.rows)) return;
+      const target = rIdx + dir;
+      if (target < 0 || target >= cf.rows.length) return;
+      [cf.rows[rIdx], cf.rows[target]] = [cf.rows[target], cf.rows[rIdx]];
+      saveAdminConfig(currentLang === 'ar' ? 'تم تحديث ترتيب الصفوف' : 'Row order updated');
+      renderAdminPage();
+    }
+    function adminDeleteCustomCardRow(cfIdx, rIdx) {
+      const cf = ADMIN_CONFIG.customFields?.[cfIdx];
+      if (!cf || !Array.isArray(cf.rows)) return;
+      cf.rows.splice(rIdx, 1);
+      saveAdminConfig(currentLang === 'ar' ? 'تم حذف الصف' : 'Row deleted');
       renderAdminPage();
     }
     function adminDeleteCustomField(idx) {
@@ -7866,12 +8450,373 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
         </div>`;
     }
 
+    // =========================================================================
+    // FEATURE 1: AUTOMATED DATA HEALTH & CONSISTENCY CHECKER
+    // =========================================================================
+    let selectedHealthCat = 'all';
+
+    function runDataHealthCheck() {
+      const issues = [];
+      let totalChecks = 0;
+      const passCheck = () => { totalChecks++; };
+      const addIssue = (sev, cat, titleAr, titleEn, detailAr, detailEn, fix) => {
+        totalChecks++;
+        issues.push({ id: 'dh_' + issues.length, severity: sev, category: cat, titleAr, titleEn, detailAr, detailEn, fix });
+      };
+
+      // 1) Percentage share consistency across datasets (expect ~100% ± 2%)
+      const checkShareList = (list, labelAr, labelEn, node, prop = 'pct', isUnit1 = true) => {
+        const active = (list || []).filter(x => !x.hidden);
+        if (!active.length) {
+          addIssue('error', 'consistency',
+            `قائمة «${labelAr}» فارغة`, `"${labelEn}" dataset is empty`,
+            'لا توجد صفوف ظاهرة في هذه المجموعة التحليلية، ما يسبب فراغ البطاقة.',
+            'No visible rows exist in this dataset, causing an empty card.',
+            { tab: 'data', node });
+          return;
+        }
+        const sum = active.reduce((s, x) => s + (Number(x[prop]) || 0), 0);
+        const pctSum = isUnit1 ? Math.round(sum * 1000) / 10 : Math.round(sum * 10) / 10;
+        if (Math.abs(pctSum - 100) > 2) {
+          addIssue('warning', 'consistency',
+            `مجموع نسب «${labelAr}» يساوي ${pctSum}% (المتوقع 100%)`,
+            `"${labelEn}" shares sum to ${pctSum}% (expected 100%)`,
+            'اختلاف مجموع النسب عن 100% يؤثر على دقة التوزيع النسبي في الرسوم والبطاقات.',
+            'Share totals diverging from 100% can skew proportional charts and breakdowns.',
+            { tab: 'data', node });
+        } else {
+          passCheck();
+        }
+      };
+      checkShareList(BEN_CATEGORIES, 'فئات المستفيدين', 'Beneficiary Categories', 'ds:ben_categories_waqar', 'pct', true);
+      checkShareList(RESIDENCY_ITEMS, 'نوع الإقامة', 'Residency Types', 'ds:residency_gender_age', 'pct', true);
+      checkShareList(CHANNELS, 'قنوات تقديم الخدمة', 'Delivery Channels', 'ds:channels', 'pct', true);
+      checkShareList(DELEGATION_STATUSES, 'حالات التفويض', 'Delegation Statuses', 'ds:delegation_status', 'pct', true);
+      checkShareList(DELEGATION_TYPES, 'أنواع التفويض', 'Delegation Types', 'ds:delegation_type', 'pct', true);
+      checkShareList(LICENSE_TYPES, 'أنواع التراخيص', 'License Types', 'ds:license_type', 'pct', true);
+
+      // Age groups weight sum
+      const ageOpts = (FILTER_OPTS.ageGroup || []).filter(o => o.id !== 'all' && !o.hidden);
+      const ageSum = Math.round(ageOpts.reduce((s, o) => s + (Number(o.w) || 0), 0) * 1000) / 10;
+      if (Math.abs(ageSum - 100) > 2) {
+        addIssue('warning', 'consistency',
+          `مجموع أوزان الفئات العمرية يساوي ${ageSum}% (المتوقع 100%)`,
+          `Age group weights sum to ${ageSum}% (expected 100%)`,
+          'يرجى ضبط أوزان الفئات العمرية لتقترب من 100% لضمان دقة التصفية الديموغرافية.',
+          'Adjust age group weights closer to 100% for accurate demographic filtering.',
+          { tab: 'data', node: 'filter_opts' });
+      } else passCheck();
+
+      // 2) Services numeric & bilingual integrity
+      const activeSvcs = (SERVICES || []).filter(s => !s.hidden);
+      if (!activeSvcs.length) {
+        addIssue('error', 'consistency',
+          'لا توجد أي خدمات ظاهرة في ملف الخدمات', 'No visible services in catalog',
+          'جميع الخدمات مخفية أو محذوفة مما يؤدي لإظهار أصفار في معظم المؤشرات.',
+          'All services are hidden or deleted, causing most KPIs to display zeros.',
+          { tab: 'data', node: 'services' });
+      } else {
+        passCheck();
+        activeSvcs.forEach(svc => {
+          if (Number(svc.requests) < 0 || Number(svc.complaints) < 0) {
+            addIssue('error', 'consistency',
+              `قيم سالبة في خدمة «${svc.ar}»`, `Negative numeric values in "${svc.en || svc.ar}"`,
+              'تحتوي الخدمة على عدد طلبات أو شكاوى بالسالب.',
+              'Service has negative requests or complaints.',
+              { tab: 'data', node: 'services', svcId: svc.id });
+          } else passCheck();
+          if (Number(svc.rating) < 0 || Number(svc.rating) > 5) {
+            addIssue('error', 'consistency',
+              `تقييم خارج النطاق (0–5) في «${svc.ar}»`, `Out-of-range rating (0–5) in "${svc.en || svc.ar}"`,
+              `القيمة الحالية للتقييم هي ${svc.rating} ويجب أن تكون بين 0 و 5.`,
+              `Current rating is ${svc.rating}; must be between 0 and 5.`,
+              { tab: 'data', node: 'services', svcId: svc.id });
+          } else passCheck();
+          if (!String(svc.en || '').trim() || String(svc.en).trim() === String(svc.ar).trim()) {
+            addIssue('warning', 'translation',
+              `ترجمة إنجليزية ناقصة لخدمة «${svc.ar}»`, `Missing English name for "${svc.ar}"`,
+              'الاسم الإنجليزي فارغ أو مطابق للنص العربي عند التبديل للواجهة الإنجليزية.',
+              'English label is empty or identical to Arabic when switching language.',
+              { tab: 'data', node: 'services', svcId: svc.id });
+          } else passCheck();
+        });
+      }
+
+      // 3) Custom KPI / Chart / Table cards validation
+      (ADMIN_CONFIG.customFields || []).filter(cf => !cf.hidden).forEach(cf => {
+        const ctype = cf.cardType || 'kpi';
+        if (ctype === 'kpi' && cf.target !== undefined && cf.target !== '' && cf.target !== null) {
+          const nv = parseNumericMetric(cf.value);
+          const nt = parseNumericMetric(cf.target);
+          if (!Number.isFinite(nv) || !Number.isFinite(nt) || nt <= 0) {
+            addIssue('error', 'consistency',
+              `قيمة أو مستهدف غير رقمي في البطاقة «${cf.ar}»`,
+              `Non-numeric value or target in "${cf.en || cf.ar}"`,
+              'عند تحديد مستهدف (SLA) لبطاقة KPI يجب أن تكون القيمة والمستهدف أرقاماً صالحة.',
+              'KPI cards with an SLA Target require valid numeric value and positive target.',
+              { tab: 'structure', secId: cf.section || 'sec-overview', partId: cf.id });
+          } else passCheck();
+        }
+        if (['bar', 'donut', 'table'].includes(ctype)) {
+          const rows = Array.isArray(cf.rows) ? cf.rows : [];
+          if (!rows.length) {
+            addIssue('error', 'consistency',
+              `البطاقة المخصصة «${cf.ar}» لا تحتوي على صفوف بيانات`,
+              `Custom ${ctype} card "${cf.en || cf.ar}" has no data rows`,
+              'أضف صفاً واحداً على الأقل لعرض الرسم البياني أو الجدول للمستفيد.',
+              'Add at least one row so the custom chart/table renders cleanly.',
+              { tab: 'structure', secId: cf.section || 'sec-overview', partId: cf.id });
+          } else if (ctype !== 'table' && rows.some(r => Number(r.value) < 0)) {
+            addIssue('warning', 'consistency',
+              `قيم سالبة في الرسم المخصص «${cf.ar}»`,
+              `Negative values in custom chart "${cf.en || cf.ar}"`,
+              'تحتوي بعض الصفوف على قيم سالبة قد تشوّه عرض الأعمدة أو الرسم الدائري.',
+              'Some rows contain negative values which may distort bar/donut proportions.',
+              { tab: 'structure', secId: cf.section || 'sec-overview', partId: cf.id });
+          } else passCheck();
+        }
+        if (!String(cf.en || '').trim()) {
+          addIssue('warning', 'translation',
+            `ترجمة إنجليزية ناقصة للبطاقة المخصصة «${cf.ar}»`,
+            `Missing English title for custom card "${cf.ar}"`,
+            'يرجى إدخال عنوان إنجليزي للبطاقة لضمان تكامل الوضع الثنائي.',
+            'Please provide an English title for bilingual consistency.',
+            { tab: 'structure', secId: cf.section || 'sec-overview', partId: cf.id });
+        } else passCheck();
+      });
+
+      // 4) Sections bilingual & source linkage checks
+      const validSourceIds = new Set(getSourcesCatalog().map(s => s.id));
+      [...(ADMIN_CONFIG.sections || []), ...(ADMIN_CONFIG.customSections || [])].filter(s => !s.hidden).forEach(sec => {
+        if (!String(sec.en || '').trim()) {
+          addIssue('warning', 'translation',
+            `القسم «${sec.ar}» بدون عنوان إنجليزي`, `Section "${sec.ar}" missing English title`,
+            'عند تحويل اللوحة إلى الإنجليزية سيظهر العنوان العربي كما هو.',
+            'Arabic title will fall back when viewing the English dashboard.',
+            { tab: 'structure', secId: sec.id });
+        } else passCheck();
+
+        const secSrcs = ADMIN_CONFIG.sectionSources?.[sec.id] || [];
+        const brokenSrcs = secSrcs.filter(id => !validSourceIds.has(id));
+        if (brokenSrcs.length) {
+          addIssue('error', 'sources',
+            `مصدر معلومة محذوف أو غير معرّف في قسم «${sec.ar}»`,
+            `Undefined data source linked to "${sec.en || sec.ar}"`,
+            `المعرفات غير الموجودة في القائمة: ${brokenSrcs.join(', ')}`,
+            `Missing source IDs: ${brokenSrcs.join(', ')}`,
+            { tab: 'filters', secId: sec.id });
+        } else if (!secSrcs.length && sec.id !== 'page-integrations') {
+          addIssue('info', 'sources',
+            `القسم «${sec.ar}» غير مرتبط بمصدر معلومة`,
+            `Section "${sec.en || sec.ar}" has no assigned data source`,
+            'ربط القسم بمصدر معلومة يسهّل حوكمة البطاقات التابعة له وتوضيح المرجع للمستفيد.',
+            'Assigning a data source improves data lineage and transparency.',
+            { tab: 'filters', secId: sec.id });
+        } else passCheck();
+      });
+
+      // 5) Announcement & Default Filters checks
+      const ann = ADMIN_CONFIG.announcement || {};
+      const todayIso = new Date().toISOString().slice(0, 10);
+      if (ann.enabled) {
+        if (!String(ann.textAr || ann.titleAr || '').trim()) {
+          addIssue('warning', 'content',
+            'شريط الإعلان الرسمي مفعّل لكنه بدون نص', 'Official announcement banner is enabled with empty text',
+            'لن يظهر الشريط للمستفيد حتى يتم إدخال عنوان أو نص الإعلان.',
+            'The banner stays hidden until a title or message body is entered.',
+            { tab: 'settings', focusId: 'adminViewerControlsCard' });
+        } else passCheck();
+        if (ann.expiresAt && ann.expiresAt < todayIso) {
+          addIssue('info', 'content',
+            `انتهت صلاحية شريط الإعلان الرسمي (${ann.expiresAt})`,
+            `Official announcement banner expired (${ann.expiresAt})`,
+            'تم إخفاء الشريط تلقائياً عن المستفيدين؛ يمكنك تحديث تاريخ الانتهاء أو تعطيله.',
+            'Banner is auto-hidden from viewers; update expiry date or disable it.',
+            { tab: 'settings', focusId: 'adminViewerControlsCard' });
+        } else passCheck();
+        if (String(ann.textAr || '').trim() && !String(ann.textEn || '').trim()) {
+          addIssue('warning', 'translation',
+            'شريط الإعلان الرسمي بدون ترجمة إنجليزية', 'Official announcement missing English translation',
+            'النص الإنجليزي للإعلان فارغ؛ سيظهر النص العربي للمستخدمين بالإنجليزية.',
+            'English announcement message is blank and will fall back to Arabic.',
+            { tab: 'settings', focusId: 'adminViewerControlsCard' });
+        } else passCheck();
+      }
+
+      const df = ADMIN_CONFIG.defaultFilters || {};
+      if (df.dateFrom && df.dateTo && df.dateFrom > df.dateTo) {
+        addIssue('error', 'consistency',
+          'نطاق التاريخ الافتراضي غير صحيح (من تاريخ أكبر من إلى تاريخ)',
+          'Invalid default date range (Date From > Date To)',
+          `من ${df.dateFrom} إلى ${df.dateTo}. يرجى عكس التواريخ في إعدادات الفلاتر الافتراضية.`,
+          `From ${df.dateFrom} to ${df.dateTo}. Please correct default filter dates.`,
+          { tab: 'settings', focusId: 'adminViewerControlsCard' });
+      } else passCheck();
+      if (['seniors', 'waqar_seniors'].includes(df.special) && df.ageGroup && df.ageGroup !== 'all' && df.ageGroup !== '60+') {
+        addIssue('error', 'consistency',
+          'تعارض ديموغرافي في الفلاتر الافتراضية (كبار السن مع فئة عمرية أصغر)',
+          'Demographic conflict in default filters (Seniors + younger age group)',
+          'اختيار فئة كبار السن مع فئة عمرية غير 60+ سيفتح اللوحة بنتائج فارغة للمستفيد.',
+          'Combining Seniors with an age group other than 60+ yields zero results on load.',
+          { tab: 'settings', focusId: 'adminViewerControlsCard' });
+      } else passCheck();
+
+      // 6) Internal / Demo wording audit on public texts
+      const internalRe = /\b(power\s*bi|naamaservices|demo|sample)\b|تجريبي|عينة\s+\d+/i;
+      const kpiSubKeys = ['kpi1Sub','kpi2Sub','kpi3Sub','kpi4Sub','kpi5Sub','kpi6Sub','kpi7Sub','kpi8Sub','kpi9Sub','kpi10Sub','kpi11Sub','kpi12Sub'];
+      const flaggedSubs = [];
+      kpiSubKeys.forEach(k => {
+        const arTxt = textOverrideValue(k, 'ar') || '';
+        const enTxt = textOverrideValue(k, 'en') || '';
+        if (internalRe.test(arTxt) || internalRe.test(enTxt)) flaggedSubs.push(k);
+      });
+      if (flaggedSubs.length) {
+        addIssue('warning', 'content',
+          `تم رصد عبارات تقنية أو تجريبية في ${flaggedSubs.length} وصف لمؤشرات KPI`,
+          `Internal/technical wording detected in ${flaggedSubs.length} KPI subtitle(s)`,
+          `العبارات مثل (Power BI / NaamaServices / عينة) ظاهرة للمستفيد في: ${flaggedSubs.join(', ')}. يُفضّل تنظيفها من محرر النصوص.`,
+          `Terms like Power BI / NaamaServices / sample appear in: ${flaggedSubs.join(', ')}. Clean them up via Texts & Badges.`,
+          { tab: 'quick', qeTarget: '__texts' });
+      } else passCheck();
+
+      // Score calculation: errors penalize more than warnings, info is advisory
+      const errorCount = issues.filter(i => i.severity === 'error').length;
+      const warnCount = issues.filter(i => i.severity === 'warning').length;
+      const infoCount = issues.filter(i => i.severity === 'info').length;
+      const passCount = Math.max(0, totalChecks - issues.length);
+      const rawScore = totalChecks > 0 ? Math.max(0, Math.round(100 - ((errorCount * 10 + warnCount * 4 + infoCount * 1) / Math.max(1, totalChecks)) * 25)) : 100;
+      const score = Math.min(100, Math.max(0, rawScore));
+
+      return { score, totalChecks, passCount, errorCount, warnCount, infoCount, checkedAt: new Date().toISOString(), issues };
+    }
+
+    function adminHealthFix(idx) {
+      const report = runDataHealthCheck();
+      const item = report.issues[idx];
+      if (!item || !item.fix) return;
+      const f = item.fix;
+      if (f.qeTarget) {
+        if (typeof qeOpenItem === 'function') qeOpenItem('card', f.qeTarget, 'sec-overview');
+        return;
+      }
+      if (f.tab === 'data') {
+        selectedDataHubNode = f.node || 'services';
+        if (f.svcId) selectedServiceProfileId = f.svcId;
+        switchAdminTab('data');
+      } else if (f.tab === 'structure') {
+        if (f.secId) selectedCmsSecId = f.secId;
+        if (f.partId) selectedCmsPartId = f.partId;
+        switchAdminTab('structure');
+      } else if (f.tab === 'filters') {
+        if (f.secId) selectedFaSectionId = f.secId;
+        switchAdminTab('filters');
+      } else if (f.tab === 'settings') {
+        switchAdminTab('settings');
+        if (f.focusId) setTimeout(() => {
+          const el = document.getElementById(f.focusId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      }
+    }
+
+    function exportDataHealthCsv() {
+      const isAr = currentLang === 'ar';
+      const rep = runDataHealthCheck();
+      const headers = isAr ? ['الخطورة', 'التصنيف', 'العنوان', 'التفاصيل'] : ['Severity', 'Category', 'Title', 'Details'];
+      const rows = rep.issues.map(i => [
+        i.severity,
+        i.category,
+        isAr ? i.titleAr : i.titleEn,
+        isAr ? i.detailAr : i.detailEn
+      ]);
+      const escCsv = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(escCsv).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `naama-data-health-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a); a.click(); a.remove();
+      showAdminToast(isAr ? 'تم تصدير تقرير فحص صحة البيانات (CSV)' : 'Data health report exported (CSV)');
+    }
+
+    function buildDataHealthCheckHtml(isAr) {
+      const rep = runDataHealthCheck();
+      const scoreCls = rep.score >= 85 ? '' : (rep.score >= 65 ? 'dh-mid' : 'dh-low');
+      const cats = [
+        { id: 'all', ar: `الكل (${rep.issues.length})`, en: `All (${rep.issues.length})` },
+        { id: 'consistency', ar: `اتساق الأرقام (${rep.issues.filter(i => i.category === 'consistency').length})`, en: `Numeric Consistency (${rep.issues.filter(i => i.category === 'consistency').length})` },
+        { id: 'translation', ar: `الترجمة AR/EN (${rep.issues.filter(i => i.category === 'translation').length})`, en: `Bilingual AR/EN (${rep.issues.filter(i => i.category === 'translation').length})` },
+        { id: 'sources', ar: `المصادر والفلاتر (${rep.issues.filter(i => i.category === 'sources').length})`, en: `Sources & Filters (${rep.issues.filter(i => i.category === 'sources').length})` },
+        { id: 'content', ar: `جودة المحتوى (${rep.issues.filter(i => i.category === 'content').length})`, en: `Content Quality (${rep.issues.filter(i => i.category === 'content').length})` }
+      ];
+      const filtered = selectedHealthCat === 'all' ? rep.issues.map((it, idx) => ({ it, idx })) : rep.issues.map((it, idx) => ({ it, idx })).filter(x => x.it.category === selectedHealthCat);
+      const sevLabel = sev => sev === 'error' ? (isAr ? 'خطأ حرج' : 'Critical') : (sev === 'warning' ? (isAr ? 'تنبيه' : 'Warning') : (isAr ? 'تحسين' : 'Advisory'));
+      const sevBadgeCls = sev => sev === 'error' ? 'sla-red' : (sev === 'warning' ? 'sla-amber' : 'sla-green');
+      return `
+        <div id="adminDataHealthPanel" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#e5e7eb]">
+            <div>
+              <h3 class="text-sm font-extrabold text-[#14573a]">🩺 ${isAr ? 'مدقق صحة واتساق البيانات التلقائي (Data Health Check)' : 'Automated Data Health & Consistency Inspector'}</h3>
+              <p class="text-[11px] text-[#4d5761] mt-0.5">${isAr ? 'يفحص اتساق النسب والأرقام، اكتمال الترجمة العربية/الإنجليزية، ارتباط المصادر، وجاهزية النصوص قبل النشر.' : 'Scans percentage totals, numeric bounds, bilingual completeness, data source links, and production text readiness.'}</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="admin-btn admin-btn-primary admin-btn-sm" onclick="renderAdminPage()">↻ ${isAr ? 'إعادة الفحص الآن' : 'Re-scan Now'}</button>
+              <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="exportDataHealthCsv()">⬇ ${isAr ? 'تصدير التقرير CSV' : 'Export Report CSV'}</button>
+            </div>
+          </div>
+
+          <div class="dh-summary-grid">
+            <div class="dh-stat-box flex flex-col items-center justify-center">
+              <div class="dh-score-badge ${scoreCls}">${rep.score}%</div>
+              <div class="text-[11px] font-bold text-[#14573a] mt-1.5">${isAr ? 'مؤشر جاهزية البيانات' : 'Data Readiness Score'}</div>
+            </div>
+            <div class="dh-stat-box flex flex-col items-center justify-center">
+              <div class="text-2xl font-extrabold text-[#9f2519] tabular-nums">${rep.errorCount}</div>
+              <div class="text-[11px] font-bold text-[#4d5761] mt-1">${isAr ? 'أخطاء حرجة' : 'Critical Errors'}</div>
+            </div>
+            <div class="dh-stat-box flex flex-col items-center justify-center">
+              <div class="text-2xl font-extrabold text-[#c07f13] tabular-nums">${rep.warnCount}</div>
+              <div class="text-[11px] font-bold text-[#4d5761] mt-1">${isAr ? 'تنبيهات للتحسين' : 'Warnings'}</div>
+            </div>
+            <div class="dh-stat-box flex flex-col items-center justify-center">
+              <div class="text-2xl font-extrabold text-[#1b8354] tabular-nums">${rep.passCount} / ${rep.totalChecks}</div>
+              <div class="text-[11px] font-bold text-[#4d5761] mt-1">${isAr ? 'فحوصات سليمة' : 'Checks Passed'}</div>
+            </div>
+          </div>
+
+          <div class="dh-filter-pills" role="tablist">
+            ${cats.map(c => `<button type="button" class="dh-pill ${selectedHealthCat === c.id ? 'is-active' : ''}" onclick="selectedHealthCat='${c.id}';renderAdminPage()">${isAr ? c.ar : c.en}</button>`).join('')}
+          </div>
+
+          <div class="space-y-2">
+            ${filtered.length ? filtered.map(({ it, idx }) => `
+              <div class="dh-issue-card dh-sev-${it.severity}">
+                <div class="space-y-0.5 flex-1 min-w-[220px]">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="sla-badge ${sevBadgeCls(it.severity)}">${sevLabel(it.severity)}</span>
+                    <span class="text-xs font-extrabold text-[#161616]">${escAttr(isAr ? it.titleAr : it.titleEn)}</span>
+                  </div>
+                  <p class="text-[11px] text-[#4d5761]">${escAttr(isAr ? it.detailAr : it.detailEn)}</p>
+                </div>
+                ${it.fix ? `<button type="button" class="admin-btn admin-btn-outline admin-btn-sm shrink-0" onclick="adminHealthFix(${idx})">${isAr ? 'انتقال للإصلاح ←' : 'Jump to Fix →'}</button>` : ''}
+              </div>
+            `).join('') : `
+              <div class="p-6 text-center rounded-xl bg-[#f0f8f4] border border-[#b7dac7] text-[#14573a] text-xs font-bold">
+                ✓ ${isAr ? 'ممتاز! لا توجد أي ملاحظات أو تعارضات في هذه الفئة.' : 'Excellent! Zero issues detected in this category.'}
+              </div>
+            `}
+          </div>
+        </div>`;
+    }
+
     function buildAdminDataHubTab() {
       const isAr = currentLang === 'ar';
+      const healthSnap = runDataHealthCheck();
       const navGroups = [
         {
           title: isAr ? '1. البيانات الأساسية' : '1. Master Data',
           items: [
+            { id: 'health', ar: `🩺 فحص صحة البيانات (${healthSnap.score}%)`, en: `🩺 Data Health Check (${healthSnap.score}%)` },
             { id: 'services', ar: `ملف الخدمات ورحلات هوت جار (${SERVICES.length})`, en: `Services & Hotjar (${SERVICES.length})` },
             { id: 'params', ar: 'ثوابت ومعادلات المنصة', en: 'Platform Base Constants' },
             { id: 'excel', ar: 'استيراد/تصدير Excel', en: 'Excel Import/Export' }
@@ -7907,7 +8852,9 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
       ];
 
       let contentHtml = '';
-      if (selectedDataHubNode === 'excel') {
+      if (selectedDataHubNode === 'health') {
+        contentHtml = buildDataHealthCheckHtml(isAr);
+      } else if (selectedDataHubNode === 'excel') {
         contentHtml = buildExcelImportHtml();
       } else if (selectedDataHubNode === 'services') {
         contentHtml = buildServiceProfileEditorHtml(isAr);
@@ -8011,6 +8958,384 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
       showInlineAddService = false;
       saveAdminConfig(isAr ? `تمت إضافة خدمة «${nameAr}» بنجاح` : `Added service "${nameEn}"`);
       renderAdminPage();
+    }
+
+    // =========================================================================
+    // FEATURE 3: OFFICIAL ANNOUNCEMENT, DEFAULT FILTERS, PRESETS & UI CONTROLS
+    // =========================================================================
+    function adminUpdateAnnouncement(prop, val) {
+      if (!ADMIN_CONFIG.announcement || typeof ADMIN_CONFIG.announcement !== 'object') {
+        ADMIN_CONFIG.announcement = makeDefaultAdminConfig().announcement;
+      }
+      ADMIN_CONFIG.announcement[prop] = val;
+      if (typeof recordAudit === 'function') recordAudit('announcement', prop);
+      saveAdminConfig(currentLang === 'ar' ? 'تم تحديث إعدادات شريط الإعلان الرسمي' : 'Announcement banner updated');
+      renderAdminPage();
+    }
+
+    function adminUpdateDefaultFilter(key, val) {
+      if (!ADMIN_CONFIG.defaultFilters || typeof ADMIN_CONFIG.defaultFilters !== 'object') {
+        ADMIN_CONFIG.defaultFilters = makeDefaultAdminConfig().defaultFilters;
+      }
+      ADMIN_CONFIG.defaultFilters[key] = val;
+      if (key === 'mainClass') ADMIN_CONFIG.defaultFilters.subClass = 'all';
+      saveAdminConfig(currentLang === 'ar' ? 'تم تحديث الفلاتر الافتراضية' : 'Default filters updated');
+      renderAdminPage();
+    }
+
+    function adminCaptureActiveDefaultFilters() {
+      const f = getActiveFilters();
+      ADMIN_CONFIG.defaultFilters = {
+        dateFrom: f.dateFrom || '', dateTo: f.dateTo || '',
+        benCat: f.benCat || 'all', residency: f.residency || 'all', gender: f.gender || 'all',
+        special: f.special || 'all', ageGroup: f.ageGroup || 'all', svcCat: f.svcCat || 'all',
+        mainClass: f.mainClass || 'all', subClass: f.subClass || 'all', status: f.status || 'all', channel: f.channel || 'all'
+      };
+      saveAdminConfig(currentLang === 'ar' ? 'تم اعتماد الفلاتر النشطة حالياً كافتراضية عند فتح اللوحة' : 'Captured active filters as initial defaults');
+      renderAdminPage();
+    }
+
+    function adminClearDefaultFilters() {
+      ADMIN_CONFIG.defaultFilters = makeDefaultAdminConfig().defaultFilters;
+      applyDefaultFiltersConfig(false);
+      saveAdminConfig(currentLang === 'ar' ? 'تم إعادة الفلاتر الافتراضية إلى الوضع المفتوح (الكل)' : 'Default filters reset to open (All)');
+      renderAdminPage();
+    }
+
+    function adminAddFilterPreset(useActiveFilters) {
+      const isAr = currentLang === 'ar';
+      const nameAr = (document.getElementById('presetNameAr')?.value || '').trim();
+      const nameEn = (document.getElementById('presetNameEn')?.value || '').trim();
+      const icon = (document.getElementById('presetIcon')?.value || '').trim();
+      if (!nameAr) {
+        showAdminToast(isAr ? 'يرجى إدخال اسم العرض الجاهز بالعربية أولاً' : 'Please enter an Arabic preset name');
+        return;
+      }
+      let filters = {};
+      if (useActiveFilters) {
+        const f = getActiveFilters();
+        filters = {
+          dateFrom: f.dateFrom || '', dateTo: f.dateTo || '',
+          benCat: f.benCat || 'all', residency: f.residency || 'all', gender: f.gender || 'all',
+          special: f.special || 'all', ageGroup: f.ageGroup || 'all', svcCat: f.svcCat || 'all',
+          mainClass: f.mainClass || 'all', subClass: f.subClass || 'all', status: f.status || 'all', channel: f.channel || 'all'
+        };
+      } else {
+        filters = {
+          dateFrom: document.getElementById('presetDateFrom')?.value || '',
+          dateTo: document.getElementById('presetDateTo')?.value || '',
+          benCat: document.getElementById('presetBenCat')?.value || 'all',
+          special: document.getElementById('presetSpecial')?.value || 'all',
+          svcCat: document.getElementById('presetSvcCat')?.value || 'all',
+          mainClass: document.getElementById('presetMainClass')?.value || 'all',
+          status: document.getElementById('presetStatus')?.value || 'all',
+          channel: document.getElementById('presetChannel')?.value || 'all'
+        };
+      }
+      if (!Array.isArray(ADMIN_CONFIG.filterPresets)) ADMIN_CONFIG.filterPresets = [];
+      ADMIN_CONFIG.filterPresets.push({
+        id: 'preset_' + Date.now().toString(36),
+        nameAr,
+        nameEn: nameEn || nameAr,
+        icon: icon || '⚡',
+        hidden: false,
+        filters
+      });
+      saveAdminConfig(isAr ? `تمت إضافة العرض الجاهز «${nameAr}»` : `Added quick preset "${nameEn || nameAr}"`);
+      renderAdminPage();
+    }
+
+    function adminSeedSuggestedPresets() {
+      const isAr = currentLang === 'ar';
+      if (!Array.isArray(ADMIN_CONFIG.filterPresets)) ADMIN_CONFIG.filterPresets = [];
+      const existingIds = new Set(ADMIN_CONFIG.filterPresets.map(p => p.id));
+      const starters = [
+        { id: 'preset_agri', nameAr: 'قطاع الزراعة', nameEn: 'Agriculture Sector', icon: '🌱', hidden: false, filters: { mainClass: 'agriculture' } },
+        { id: 'preset_mobile', nameAr: 'تطبيق نما فقط', nameEn: 'Naama Mobile App', icon: '📱', hidden: false, filters: { channel: 'naama_app' } },
+        { id: 'preset_waqar', nameAr: 'كبار السن وبطاقة وقار', nameEn: 'Seniors & Waqar', icon: '🤝', hidden: false, filters: { special: 'waqar_seniors' } }
+      ];
+      let added = 0;
+      starters.forEach(s => { if (!existingIds.has(s.id)) { ADMIN_CONFIG.filterPresets.push(s); added++; } });
+      if (added) {
+        saveAdminConfig(isAr ? `تمت إضافة ${added} عروض جاهزة مقترحة للمستفيد` : `Added ${added} suggested presets`);
+        renderAdminPage();
+      } else {
+        showAdminToast(isAr ? 'العروض المقترحة مضافة مسبقاً' : 'Suggested presets are already added');
+      }
+    }
+
+    function adminToggleFilterPreset(idx) {
+      const p = ADMIN_CONFIG.filterPresets?.[idx];
+      if (!p) return;
+      p.hidden = !p.hidden;
+      saveAdminConfig(currentLang === 'ar' ? 'تم تحديث ظهور العرض الجاهز' : 'Preset visibility updated');
+      renderAdminPage();
+    }
+
+    function adminMoveFilterPreset(idx, dir) {
+      const arr = ADMIN_CONFIG.filterPresets;
+      const target = idx + dir;
+      if (!Array.isArray(arr) || target < 0 || target >= arr.length) return;
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      saveAdminConfig(currentLang === 'ar' ? 'تم تحديث ترتيب العروض الجاهزة' : 'Preset order updated');
+      renderAdminPage();
+    }
+
+    function adminDeleteFilterPreset(idx) {
+      if (!Array.isArray(ADMIN_CONFIG.filterPresets)) return;
+      ADMIN_CONFIG.filterPresets.splice(idx, 1);
+      saveAdminConfig(currentLang === 'ar' ? 'تم حذف العرض الجاهز' : 'Preset deleted');
+      renderAdminPage();
+    }
+
+    function adminPreviewFilterPreset(id) {
+      applyFilterPreset(id);
+      switchPage('main');
+    }
+
+    function summarizeFilterObj(filters, isAr) {
+      const f = filters || {};
+      const parts = [];
+      const optLabel = (group, val) => {
+        if (!val || val === 'all') return '';
+        const found = (FILTER_OPTS[group] || []).find(o => o.id === val);
+        return found ? (isAr ? found.ar : (found.en || found.ar)) : val;
+      };
+      if (f.dateFrom || f.dateTo) parts.push(`${f.dateFrom || '...'} → ${f.dateTo || '...'}`);
+      [['benCat','benCat'],['residency','residency'],['gender','gender'],['special','special'],['ageGroup','ageGroup'],['svcCat','svcCat'],['mainClass','mainClass'],['subClass','subClass'],['status','status'],['channel','channel']].forEach(([k, g]) => {
+        const lbl = optLabel(g, f[k]);
+        if (lbl) parts.push(lbl);
+      });
+      return parts.length ? parts.join(' • ') : (isAr ? 'الكل (بدون تقييد)' : 'All (Unfiltered)');
+    }
+
+    function buildViewerControlsCardHtml(isAr) {
+      const b = ADMIN_CONFIG.branding || {};
+      const ann = ADMIN_CONFIG.announcement || makeDefaultAdminConfig().announcement;
+      const df = ADMIN_CONFIG.defaultFilters || makeDefaultAdminConfig().defaultFilters;
+      const presets = Array.isArray(ADMIN_CONFIG.filterPresets) ? ADMIN_CONFIG.filterPresets : [];
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const isExpired = Boolean(ann.enabled && ann.expiresAt && ann.expiresAt < todayIso);
+      const isLive = isAnnouncementActiveNow(ann);
+      const annStatusBadge = !ann.enabled
+        ? `<span class="badge-source">${isAr ? 'معطّل' : 'Disabled'}</span>`
+        : isExpired
+          ? `<span class="sla-badge sla-amber">${isAr ? 'منتهي الصلاحية — مخفي تلقائياً' : 'Expired — Auto-hidden'}</span>`
+          : isLive
+            ? `<span class="sla-badge sla-green">${isAr ? 'نشط وظاهر للمستفيد' : 'Live on Dashboard'}</span>`
+            : `<span class="sla-badge sla-amber">${isAr ? 'مفعّل — بانتظار إدخال نص' : 'Enabled — Needs text'}</span>`;
+
+      const optsHtml = (group, selected) => (FILTER_OPTS[group] || []).filter(o => !o.hidden || o.id === 'all').map(o =>
+        `<option value="${escAttr(o.id)}" ${(selected || 'all') === o.id ? 'selected' : ''}>${escAttr(isAr ? o.ar : (o.en || o.ar))}</option>`
+      ).join('');
+
+      const uiToggles = [
+        ['showExportButton', b.showExportButton !== false, isAr ? 'إظهار زر تصدير CSV في الهيدر' : 'Show CSV Export Button', isAr ? 'يتيح للمستفيد تنزيل جدول الخدمات المفلتر' : 'Allows visitors to export filtered services CSV'],
+        ['showLanguageButton', b.showLanguageButton !== false, isAr ? 'إظهار زر تبديل اللغة (عربي / English)' : 'Show Language Switcher (AR / EN)', isAr ? 'إظهار أو إخفاء التبديل بين العربية والإنجليزية' : 'Toggle bilingual switch button in header'],
+        ['showIntegrationsButton', b.showIntegrationsButton !== false, isAr ? 'إظهار صفحة «التكاملات» في القائمة العلوية' : 'Show Integrations Page in Top Nav', isAr ? 'إظهار أو إخفاء تبويب التكاملات والترابط' : 'Show or hide the Integrations & CDC page tab'],
+        ['showFilterBar', b.showFilterBar !== false, isAr ? 'إظهار شريط الفلاتر المترابطة بالكامل' : 'Show Global Filter Bar', isAr ? 'عند الإخفاء تُعرض المؤشرات بدون شريط الفلاتر العلوي' : 'Hide or show the entire sticky filter bar'],
+        ['filterBarDefaultOpen', b.filterBarDefaultOpen !== false, isAr ? 'فتح شبكة الفلاتر مفتوحة افتراضياً' : 'Expand Filter Grid by Default', isAr ? 'عند إلغاء التفعيل يفتح شريط الفلاتر مطوياً مع زر إظهار/إخفاء' : 'When unchecked, filter inputs start collapsed with a toggle button'],
+        ['showFilterPresets', b.showFilterPresets !== false, isAr ? 'إظهار شريط «العروض الجاهزة» للمستفيد' : 'Show Quick Filter Presets Bar', isAr ? 'يعرض أزرار السيناريوهات الجاهزة أسفل عنوان الفلاتر' : 'Displays admin-curated quick preset buttons in filter bar'],
+        ['enableFilterCompatFeature', b.enableFilterCompatFeature !== false, isAr ? 'إظهار خاصية «توافق الفلاتر» وشارات (ⓘ)' : 'Show "Filter Applicability" & (ⓘ) Badges', isAr ? 'عند إلغاء التفعيل تختفي الخاصية نهائياً من شاشة المستفيد' : 'Hides the filter applicability toggle and all (ⓘ) badges from viewers']
+      ];
+
+      return `
+        <div id="adminViewerControlsCard" class="naama-card p-5 space-y-5 border-[#94c7ab]">
+          <div class="pb-2 border-b border-[#e5e7eb]">
+            <h3 class="text-sm font-extrabold text-[#14573a]">📢 ${isAr ? 'لوحة تحكم شريط الإعلانات، الفلاتر الافتراضية، العروض الجاهزة وميزات المستفيد' : 'Official Announcement, Default Filters, Quick Presets & Public UI Controls'}</h3>
+            <p class="text-[11px] text-[#4d5761] mt-0.5">${isAr ? 'تحكم مركزي كامل في الإعلان الرسمي وتاريخ انتهائه، الفلاتر التي تفتح عليها اللوحة أول مرة، أزرار العروض السريعة، وميزات الواجهة المتاحة للمستفيد.' : 'Centralized control over the official announcement banner with auto-expiry, initial default filters, curated preset views, and public UI toggles.'}</p>
+          </div>
+
+          <!-- 1. Official Announcement Banner -->
+          <div class="p-4 rounded-xl bg-[#f9fafb] border border-[#e5e7eb] space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-extrabold text-[#14573a]">1) ${isAr ? 'شريط التنبيه / الإعلان الرسمي أعلى الداشبورد' : 'Official Top Announcement Banner'}</span>
+                ${annStatusBadge}
+              </div>
+              <label class="inline-flex items-center gap-2 text-xs font-bold text-[#14573a] cursor-pointer">
+                <input type="checkbox" ${ann.enabled ? 'checked' : ''} onchange="adminUpdateAnnouncement('enabled', this.checked)" class="w-4 h-4 accent-[#1b8354]" />
+                <span>${isAr ? 'تفعيل الإعلان الرسمي' : 'Enable Banner'}</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'مستوى التنبيه واللون' : 'Alert Level & Color'}</label>
+                <select class="admin-select" onchange="adminUpdateAnnouncement('level', this.value)">
+                  <option value="info" ${ann.level === 'info' ? 'selected' : ''}>🟢 ${isAr ? 'تحديث رسمي / معلومة (أخضر نما)' : 'Official Update / Info (Green)'}</option>
+                  <option value="warning" ${ann.level === 'warning' ? 'selected' : ''}>🟡 ${isAr ? 'تنبيه (ذهبي)' : 'Notice / Warning (Amber)'}</option>
+                  <option value="urgent" ${ann.level === 'urgent' ? 'selected' : ''}>🔴 ${isAr ? 'هام / صيانة مجدولة (أحمر)' : 'Urgent / Maintenance (Red)'}</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'تاريخ الانتهاء التلقائي (اختياري)' : 'Auto-Expiry Date (optional)'}</label>
+                <input type="date" class="admin-input" value="${escAttr(ann.expiresAt || '')}" onchange="adminUpdateAnnouncement('expiresAt', this.value)" />
+              </div>
+              <div class="flex items-end pb-1.5">
+                <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#384250] cursor-pointer">
+                  <input type="checkbox" ${ann.dismissible !== false ? 'checked' : ''} onchange="adminUpdateAnnouncement('dismissible', this.checked)" class="w-4 h-4 accent-[#1b8354]" />
+                  <span>${isAr ? 'السماح للمستفيد بإغلاق الشريط مؤقتاً' : 'Allow visitor to dismiss'}</span>
+                </label>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'عنوان الإعلان (عربي)' : 'Banner Title (AR)'}</label>
+                <input class="admin-input" placeholder="${isAr ? 'مثال: تحديث بيانات الربع الرابع' : 'e.g. Q4 Data Refresh'}" value="${escAttr(ann.titleAr || '')}" onchange="adminUpdateAnnouncement('titleAr', this.value)" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'نص الإعلان (عربي)' : 'Message Body (AR)'}</label>
+                <input class="admin-input" placeholder="${isAr ? 'البيانات محدثة حتى تاريخ ... وتشمل كافة خدمات منصة نما.' : 'Data updated through...'}" value="${escAttr(ann.textAr || '')}" onchange="adminUpdateAnnouncement('textAr', this.value)" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'عنوان الإعلان (إنجليزي)' : 'Banner Title (EN)'}</label>
+                <input class="admin-input" placeholder="e.g. Q4 Data Refresh" value="${escAttr(ann.titleEn || '')}" onchange="adminUpdateAnnouncement('titleEn', this.value)" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'نص الإعلان (إنجليزي)' : 'Message Body (EN)'}</label>
+                <input class="admin-input" placeholder="Latest DXP metrics updated across all Naama services." value="${escAttr(ann.textEn || '')}" onchange="adminUpdateAnnouncement('textEn', this.value)" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'نص رابط اختياري (عربي)' : 'Optional Link Text (AR)'}</label>
+                <input class="admin-input" placeholder="${isAr ? 'عرض التفاصيل' : 'View details'}" value="${escAttr(ann.linkLabelAr || '')}" onchange="adminUpdateAnnouncement('linkLabelAr', this.value)" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'نص رابط اختياري (EN)' : 'Optional Link Text (EN)'}</label>
+                <input class="admin-input" placeholder="View details" value="${escAttr(ann.linkLabelEn || '')}" onchange="adminUpdateAnnouncement('linkLabelEn', this.value)" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4d5761] mb-1">${isAr ? 'عنوان الرابط (HTTPS أو مسار)' : 'Link URL (HTTPS or path)'}</label>
+                <input class="admin-input" placeholder="https://..." value="${escAttr(ann.linkUrl || '')}" onchange="adminUpdateAnnouncement('linkUrl', this.value)" />
+              </div>
+            </div>
+
+            ${(ann.titleAr || ann.textAr || ann.titleEn || ann.textEn) ? `
+              <div class="rounded-lg overflow-hidden border border-[#d1d5db]">
+                <div class="ann-bar ann-${['info','warning','urgent'].includes(ann.level) ? ann.level : 'info'}">${buildOfficialAnnouncementInnerHtml(ann, true)}</div>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- 2. Default Initial Filters -->
+          <div class="p-4 rounded-xl bg-[#f9fafb] border border-[#e5e7eb] space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-[#14573a]">2) ${isAr ? 'الفلاتر الافتراضية عند فتح اللوحة للمستفيد أول مرة' : 'Default Initial Filters on Dashboard Load'}</div>
+                <div class="text-[11px] text-[#4d5761]">${isAr ? 'الإعداد الحالي:' : 'Current default:'} <strong class="text-[#14573a]">${escAttr(summarizeFilterObj(df, isAr))}</strong></div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="admin-btn admin-btn-primary admin-btn-sm" onclick="adminCaptureActiveDefaultFilters()">📌 ${isAr ? 'اعتماد الفلاتر النشطة حالياً' : 'Capture Active Filters'}</button>
+                <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="adminClearDefaultFilters()">↺ ${isAr ? 'إعادة للوضع المفتوح (الكل)' : 'Reset to All'}</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 text-xs">
+              <div>
+                <label class="block text-[10.5px] font-semibold text-[#4d5761] mb-0.5">${isAr ? 'من تاريخ' : 'Date From'}</label>
+                <input type="date" class="admin-input" value="${escAttr(df.dateFrom || '')}" onchange="adminUpdateDefaultFilter('dateFrom', this.value)" />
+              </div>
+              <div>
+                <label class="block text-[10.5px] font-semibold text-[#4d5761] mb-0.5">${isAr ? 'إلى تاريخ' : 'Date To'}</label>
+                <input type="date" class="admin-input" value="${escAttr(df.dateTo || '')}" onchange="adminUpdateDefaultFilter('dateTo', this.value)" />
+              </div>
+              <div>
+                <label class="block text-[10.5px] font-semibold text-[#4d5761] mb-0.5">${isAr ? 'فئة المستفيد' : 'Beneficiary Cat.'}</label>
+                <select class="admin-select" onchange="adminUpdateDefaultFilter('benCat', this.value)">${optsHtml('benCat', df.benCat)}</select>
+              </div>
+              <div>
+                <label class="block text-[10.5px] font-semibold text-[#4d5761] mb-0.5">${isAr ? 'الفئات الخاصة / وقار' : 'Special / Waqar'}</label>
+                <select class="admin-select" onchange="adminUpdateDefaultFilter('special', this.value)">${optsHtml('special', df.special)}</select>
+              </div>
+              <div>
+                <label class="block text-[10.5px] font-semibold text-[#4d5761] mb-0.5">${isAr ? 'الفئة العمرية' : 'Age Group'}</label>
+                <select class="admin-select" onchange="adminUpdateDefaultFilter('ageGroup', this.value)">${optsHtml('ageGroup', df.ageGroup)}</select>
+              </div>
+              <div>
+                <label class="block text-[10.5px] font-semibold text-[#4d5761] mb-0.5">${isAr ? 'فئة الخدمة' : 'Service Category'}</label>
+                <select class="admin-select" onchange="adminUpdateDefaultFilter('svcCat', this.value)">${optsHtml('svcCat', df.svcCat)}</select>
+              </div>
+              <div>
+                <label class="block text-[10.5px] font-semibold text-[#4d5761] mb-0.5">${isAr ? 'التصنيف الرئيسي' : 'Main Sector'}</label>
+                <select class="admin-select" onchange="adminUpdateDefaultFilter('mainClass', this.value)">${optsHtml('mainClass', df.mainClass)}</select>
+              </div>
+              <div>
+                <label class="block text-[10.5px] font-semibold text-[#4d5761] mb-0.5">${isAr ? 'حالة الطلب' : 'Request Status'}</label>
+                <select class="admin-select" onchange="adminUpdateDefaultFilter('status', this.value)">${optsHtml('status', df.status)}</select>
+              </div>
+              <div>
+                <label class="block text-[10.5px] font-semibold text-[#4d5761] mb-0.5">${isAr ? 'القناة' : 'Channel'}</label>
+                <select class="admin-select" onchange="adminUpdateDefaultFilter('channel', this.value)">${optsHtml('channel', df.channel)}</select>
+              </div>
+              <div>
+                <label class="block text-[10.5px] font-semibold text-[#4d5761] mb-0.5">${isAr ? 'نوع الإقامة' : 'Residency'}</label>
+                <select class="admin-select" onchange="adminUpdateDefaultFilter('residency', this.value)">${optsHtml('residency', df.residency)}</select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Curated Quick Filter Presets -->
+          <div class="p-4 rounded-xl bg-[#f9fafb] border border-[#e5e7eb] space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-[#14573a]">3) ${isAr ? `أزرار العروض الجاهزة للمستفيد (Presets) (${presets.length})` : `Admin-Curated Quick Filter Presets (${presets.length})`}</div>
+                <div class="text-[11px] text-[#4d5761]">${isAr ? 'تظهر كأزرار سريعة داخل شريط الفلاتر لتمكين المستفيد من التبديل بين تقارير جاهزة بضغطة واحدة.' : 'Appear as 1-click quick-view pills inside the global filter bar.'}</div>
+              </div>
+              <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="adminSeedSuggestedPresets()">✨ ${isAr ? 'إضافة 3 عروض مقترحة' : 'Add 3 Suggested Presets'}</button>
+            </div>
+
+            ${presets.length ? `<div class="space-y-2">
+              ${presets.map((p, idx) => `
+                <div class="p-2.5 rounded-lg bg-white border border-[#e5e7eb] flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="min-w-0">
+                    <div class="font-extrabold text-[#14573a]">${escAttr(p.icon || '⚡')} ${escAttr(isAr ? p.nameAr : (p.nameEn || p.nameAr))} ${p.hidden ? `<span class="sla-badge sla-amber">${isAr ? 'مخفي' : 'Hidden'}</span>` : ''}</div>
+                    <div class="text-[11px] text-[#4d5761]">${escAttr(summarizeFilterObj(p.filters, isAr))}</div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1">
+                    <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="adminPreviewFilterPreset('${escAttr(p.id)}')">👁 ${isAr ? 'معاينة' : 'Test'}</button>
+                    <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" ${idx === 0 ? 'disabled style="opacity:.35"' : ''} onclick="adminMoveFilterPreset(${idx},-1)">↑</button>
+                    <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" ${idx === presets.length - 1 ? 'disabled style="opacity:.35"' : ''} onclick="adminMoveFilterPreset(${idx},1)">↓</button>
+                    <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="adminToggleFilterPreset(${idx})">${p.hidden ? (isAr ? 'إظهار' : 'Show') : (isAr ? 'إخفاء' : 'Hide')}</button>
+                    <button type="button" class="admin-btn admin-btn-danger admin-btn-sm" onclick="adminDeleteFilterPreset(${idx})">×</button>
+                  </div>
+                </div>`).join('')}
+            </div>` : `<div class="text-xs text-[#4d5761] bg-white border border-dashed border-[#cbd5e1] rounded-lg p-3 text-center">${isAr ? 'لا توجد عروض جاهزة بعد — أنشئ عرضاً أدناه أو اضغط «إضافة 3 عروض مقترحة».' : 'No presets yet — create one below or click "Add 3 Suggested Presets".'}</div>`}
+
+            <div class="p-3 rounded-lg bg-[#f0f8f4] border border-[#b7dac7] space-y-2.5 text-xs">
+              <div class="font-bold text-[#14573a]">+ ${isAr ? 'إضافة عرض جاهز جديد' : 'Add New Quick Preset'}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                <input id="presetNameAr" class="admin-input" placeholder="${isAr ? 'اسم العرض (عربي) *' : 'Preset Name (AR) *'}" />
+                <input id="presetNameEn" class="admin-input" placeholder="${isAr ? 'الاسم (إنجليزي)' : 'Preset Name (EN)'}" />
+                <input id="presetIcon" class="admin-input" placeholder="${isAr ? 'أيقونة (مثل 🌱 أو 📱)' : 'Icon (e.g. 🌱)'}" />
+                <select id="presetMainClass" class="admin-select" aria-label="Main sector">${optsHtml('mainClass', 'all')}</select>
+                <select id="presetChannel" class="admin-select" aria-label="Channel">${optsHtml('channel', 'all')}</select>
+                <select id="presetSpecial" class="admin-select" aria-label="Special">${optsHtml('special', 'all')}</select>
+                <select id="presetSvcCat" class="admin-select" aria-label="Service category">${optsHtml('svcCat', 'all')}</select>
+                <select id="presetStatus" class="admin-select" aria-label="Status">${optsHtml('status', 'all')}</select>
+                <select id="presetBenCat" class="admin-select" aria-label="Beneficiary category">${optsHtml('benCat', 'all')}</select>
+                <input id="presetDateFrom" type="date" class="admin-input" title="${isAr ? 'من تاريخ' : 'Date From'}" />
+                <input id="presetDateTo" type="date" class="admin-input" title="${isAr ? 'إلى تاريخ' : 'Date To'}" />
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="admin-btn admin-btn-primary admin-btn-sm" onclick="adminAddFilterPreset(false)">+ ${isAr ? 'حفظ العرض بالفلاتر أعلاه' : 'Save Preset with Above Filters'}</button>
+                <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="adminAddFilterPreset(true)">📌 ${isAr ? 'حفظ بالفلاتر النشطة حالياً في اللوحة' : 'Save Using Current Active Filters'}</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Public UI Feature Flags -->
+          <div class="space-y-2.5">
+            <div class="text-xs font-extrabold text-[#14573a]">4) ${isAr ? 'تفعيل وإخفاء ميزات واجهة المستفيد' : 'Public Dashboard UI Feature Toggles'}</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${uiToggles.map(([key, checked, title, hint]) => `
+                <label class="p-3 rounded-xl bg-[#f9fafb] border border-[#e5e7eb] flex items-center justify-between gap-3 cursor-pointer text-xs">
+                  <div>
+                    <div class="font-bold text-[#14573a]">${title}</div>
+                    <div class="text-[10.5px] text-[#4d5761] mt-0.5">${hint}</div>
+                  </div>
+                  <input type="checkbox" ${checked ? 'checked' : ''} onchange="adminUpdateBranding('${key}', this.checked)" class="w-4 h-4 accent-[#1b8354] shrink-0" />
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        </div>`;
     }
 
     // =========================================================================
@@ -8256,21 +9581,15 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+          <div class="pt-2">
             <label class="p-3 rounded-xl bg-[#f9fafb] border border-[#e5e7eb] flex items-center justify-between gap-3 cursor-pointer text-xs">
-              <span class="font-bold text-[#14573a]">${isAr ? 'إظهار شريط الإعلان والتنبيه العلوي (الأصفر)' : 'Show Top Announcement Banner'}</span>
+              <span class="font-bold text-[#14573a]">${isAr ? 'إظهار شريط الملاحظة النصية العلوي (القديم / اختياري)' : 'Show Legacy Top Notice Strip (Optional)'}</span>
               <input type="checkbox" ${b.showDemoBanner === true ? 'checked' : ''} onchange="adminUpdateBranding('showDemoBanner', this.checked)" class="w-4 h-4 accent-[#1b8354]" />
-            </label>
-            <label class="p-3 rounded-xl bg-[#f9fafb] border border-[#e5e7eb] flex items-center justify-between gap-3 cursor-pointer text-xs">
-              <div>
-                <div class="font-bold text-[#14573a]">${isAr ? 'إظهار خاصية «توافق الفلاتر» في الداش بورد للمستفيد' : 'Show "Filter Applicability" Feature on Public Dashboard'}</div>
-                <div class="text-[10.5px] text-[#4d5761] mt-0.5">${isAr ? 'عند إلغاء التفعيل يختفي زر «إظهار مدى انطباق الفلاتر» وشارات (ⓘ) نهائياً من شاشة المستفيد الخارجي' : 'When unchecked, both the dashboard toggle and all (ⓘ) badges are completely hidden from external viewers'}</div>
-              </div>
-              <input type="checkbox" ${faFeatureEnabled ? 'checked' : ''} onchange="adminUpdateBranding('enableFilterCompatFeature', this.checked)" class="w-4 h-4 accent-[#1b8354] shrink-0" />
             </label>
           </div>
         </div>
 
+        ${buildViewerControlsCardHtml(isAr)}
         ${usersCardHtml}
         ${backupsCardHtml}
 
@@ -8346,6 +9665,12 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
     function adminUpdateBranding(prop, val) {
       if (!canAccessAdminTab('settings') || !canAdminAction('branding')) { showAdminToast(currentLang === 'ar' ? 'ليس لديك صلاحية الهوية' : 'You do not have branding permission'); renderAdminPage(); return; }
       ADMIN_CONFIG.branding[prop] = val;
+      if (prop === 'filterBarDefaultOpen') {
+        filtersCollapsedMobile = (val === false);
+        const fg = document.getElementById('filtersGrid');
+        if (fg) fg.classList.toggle('hidden', filtersCollapsedMobile);
+        syncFilterToggleBtnLabel();
+      }
       recordAudit('branding', prop);
       saveAdminConfig(currentLang === 'ar' ? 'تم حفظ الإعدادات العامة' : 'Global settings saved');
     }
@@ -8394,10 +9719,24 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
       const scanErr = scanConfigValue(parsed, 'config', 0);
       if (scanErr) errors.push(scanErr);
       if (parsed.version !== undefined && (!Number.isFinite(Number(parsed.version)) || Number(parsed.version) < 1 || Number(parsed.version) > 5)) errors.push('unsupported config version');
-      const arrayKeys = ['users','sections','kpiOrder','customFields','addedServices','deletedServiceIds','dataSourcesCatalog','tableColumns','customSections','surveys','customFilters','filterControls','editableBlocks','auditLog'];
-      const objectKeys = ['partOrder','kpiOverrides','cardOverrides','platformParams','datasets','filterOverrides','sectionSources','serviceOverrides','branding','backend','textOverrides','literalTexts','integrations','filterOpts','integrationsPage','adminUi'];
+      const arrayKeys = ['users','sections','kpiOrder','customFields','addedServices','deletedServiceIds','dataSourcesCatalog','tableColumns','customSections','surveys','customFilters','filterControls','editableBlocks','auditLog','filterPresets'];
+      const objectKeys = ['partOrder','kpiOverrides','cardOverrides','platformParams','datasets','filterOverrides','sectionSources','serviceOverrides','branding','backend','textOverrides','literalTexts','integrations','filterOpts','integrationsPage','adminUi','announcement','defaultFilters'];
       arrayKeys.forEach(k => { if (parsed[k] !== undefined && parsed[k] !== null && !Array.isArray(parsed[k])) errors.push(k + ' must be a list'); });
       objectKeys.forEach(k => { if (parsed[k] !== undefined && parsed[k] !== null && !isPlainConfigObject(parsed[k])) errors.push(k + ' must be an object'); });
+      if (isPlainConfigObject(parsed.announcement)) {
+        if (parsed.announcement.level !== undefined && !['info','warning','urgent'].includes(parsed.announcement.level)) errors.push('announcement.level must be info, warning, or urgent');
+        if (parsed.announcement.expiresAt !== undefined && parsed.announcement.expiresAt !== '' && !/^\d{4}-\d{2}-\d{2}$/.test(String(parsed.announcement.expiresAt))) errors.push('announcement.expiresAt must be YYYY-MM-DD');
+      }
+      if (Array.isArray(parsed.filterPresets)) parsed.filterPresets.forEach((p, i) => {
+        if (!isPlainConfigObject(p) || !String(p.id || '').trim()) errors.push('filterPresets[' + i + '] needs an id');
+        if (p && p.filters !== undefined && !isPlainConfigObject(p.filters)) errors.push('filterPresets[' + i + '].filters must be an object');
+      });
+      if (Array.isArray(parsed.customFields)) parsed.customFields.forEach((cf, i) => {
+        if (!isPlainConfigObject(cf)) { errors.push('customFields[' + i + '] must be an object'); return; }
+        if (cf.cardType !== undefined && !['kpi','bar','donut','table'].includes(cf.cardType)) errors.push('customFields[' + i + '].cardType is invalid');
+        if (cf.targetDir !== undefined && !['higher','lower'].includes(cf.targetDir)) errors.push('customFields[' + i + '].targetDir is invalid');
+        if (cf.rows !== undefined && !Array.isArray(cf.rows)) errors.push('customFields[' + i + '].rows must be a list');
+      });
       if (Array.isArray(parsed.users)) {
         if (parsed.users.length > 100) errors.push('too many users');
         const seen = new Set();
@@ -11251,13 +12590,15 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
           <div class="qe-tasks" role="group" aria-label="${qeText('مهام شائعة','Common tasks')}">
             <button type="button" class="qe-task ${quickMode === 'all' ? 'is-active' : ''}" onclick="qeSetMode('all')">${qeText('كل المحتوى','All content')}</button>
             ${tasks.map(([mode, ar, en]) => `<button type="button" class="qe-task ${quickMode === mode ? 'is-active' : ''}" onclick="qeSetMode('${mode}')">${isAr ? ar : en}</button>`).join('')}
+            ${qeCan('data') ? `<button type="button" class="qe-task" onclick="qeOpenDataNode('health')">🩺 ${qeText('فحص صحة البيانات','Data Health Check')} (${typeof runDataHealthCheck === 'function' ? runDataHealthCheck().score : 100}%)</button>` : ''}
             ${qeCan('data') ? `<button type="button" class="qe-task" onclick="qeOpenDataNode('services')">${qeText('بيانات الخدمات','Service data')}</button>` : ''}
             ${qeCan('data') ? `<button type="button" class="qe-task" onclick="qeOpenExcel()">${qeText('استيراد بيانات Excel','Excel data import')}</button>` : ''}
+            ${qeCan('settings') ? `<button type="button" class="qe-task" onclick="qeOpenSettings('viewerControls')">📢 ${qeText('الإعلانات والفلاتر الافتراضية','Announcements & Presets')}</button>` : ''}
             ${qeCan('settings') ? `<button type="button" class="qe-task" onclick="qeOpenSettings('users')">${qeText('المستخدمون والصلاحيات','Users & permissions')}</button>` : ''}
           </div>
           <div class="qe-tasks" role="group" aria-label="${qeText('إضافة ومحتوى عام','Add and global content')}">
             ${qeCan('structure') ? `<button type="button" class="qe-task" onclick="qeAddSection()">＋ ${qeText('إضافة قسم', 'Add section')}</button>
-            <button type="button" class="qe-task" onclick="qeAddCustomCard()">＋ ${qeText('إضافة بطاقة للقسم الحالي', 'Add card to current section')}</button>
+            <button type="button" class="qe-task" onclick="qeAddCustomCard()">＋ ${qeText('إضافة مؤشر SLA / رسم مخصص', 'Add SLA KPI / Custom Chart')}</button>
             <button type="button" class="qe-task" onclick="qeOpenItem('card','__texts','sec-overview')">${qeText('نصوص الواجهة والشارات', 'Texts & badges')}</button>` : ''}
             ${(qeCan('data') || qeCan('structure')) ? `<button type="button" class="qe-task" onclick="qeOpenItem('card','__filters','sec-overview')">${qeText('خيارات الفلاتر', 'Filter options')}</button>
             <button type="button" class="qe-task" onclick="qeOpenItem('card','__params','sec-overview')">${qeText('ثوابت المنصة', 'Platform constants')}</button>` : ''}
@@ -11315,7 +12656,7 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
       if (!qeCan('settings')) { showAdminToast(qeText('ليس لديك صلاحية الهوية والأمان','You do not have settings permission')); return; }
       switchAdminTab('settings');
       setTimeout(() => {
-        const ids = { users:'adminUsersCard', branding:'adminBrandingCard', backend:'adminBackendCard', backups:'adminBackupsCard', audit:'adminAuditCard', adminUi:'adminUiCard' };
+        const ids = { users:'adminUsersCard', branding:'adminBrandingCard', viewerControls:'adminViewerControlsCard', backend:'adminBackendCard', backups:'adminBackupsCard', audit:'adminAuditCard', adminUi:'adminUiCard' };
         const el = document.getElementById(ids[target] || '');
         if (el) { el.scrollIntoView({ behavior:'smooth', block:'start' }); return; }
         const headings = [...document.querySelectorAll('#adminTabContent h3')];
@@ -11653,13 +12994,27 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
     function qeCustomFieldsCollection(sectionId) {
       const items = (ADMIN_CONFIG.customFields || []).filter(cf => cf.section === sectionId);
       const sectionOptions = qeAllSections().filter(s => s.id !== 'page-integrations').map(s => ({ value: s.id, ar: s.ar, en: s.en || s.ar }));
+      const cardTypeOptions = [
+        { value: 'kpi', ar: 'مؤشر KPI ومستهدف SLA', en: 'KPI + SLA Target' },
+        { value: 'bar', ar: 'رسم أعمدة مخصص', en: 'Custom Bar Chart' },
+        { value: 'donut', ar: 'رسم دائري مخصص', en: 'Custom Donut Chart' },
+        { value: 'table', ar: 'جدول بيانات مخصص', en: 'Custom Data Table' }
+      ];
+      const dirOptions = [
+        { value: 'higher', ar: 'الأعلى أفضل (≥ المستهدف)', en: 'Higher is better (≥ Target)' },
+        { value: 'lower', ar: 'الأقل أفضل (≤ المستهدف)', en: 'Lower is better (≤ Target)' }
+      ];
       return qeCollection('customFields:' + sectionId, 'بطاقات مخصصة في هذا القسم', 'Custom cards in this section',
         { type: 'customFields', sectionId }, items,
-        [qeF('ar'), qeF('en'), qeF('value'), qeF('unit'), qeF('descAr', 'textarea'), qeF('descEn', 'textarea'),
+        [qeF('cardType', 'select', { labelAr: 'نوع البطاقة', labelEn: 'Card type', options: cardTypeOptions }),
+         qeF('ar'), qeF('en'), qeF('value'), qeF('target', 'text', { labelAr: 'المستهدف (Target / SLA)', labelEn: 'Target / SLA' }),
+         qeF('targetDir', 'select', { labelAr: 'اتجاه المستهدف', labelEn: 'Target direction', options: dirOptions }),
+         qeF('warnRatio', 'number', { labelAr: 'عتبة التحذير الأصفر (%)', labelEn: 'Warning threshold (%)' }),
+         qeF('unit'), qeF('descAr', 'textarea'), qeF('descEn', 'textarea'),
          qeF('accent', 'color'), qeF('icon'), qeF('imageDataUrl', 'textarea'), qeF('linkUrl'), qeF('badgeAr'), qeF('badgeEn'), qeF('source'), qeF('section', 'select', { options: sectionOptions })],
         { perm: 'structure', sectionId,
-          helpAr: 'أضف بطاقة جديدة لهذا القسم أو احذف وكرر ورتّب وأخفِ البطاقات المخصصة. البطاقات الأساسية تُخفى من قائمة بطاقات القسم ولا تُحذف تعريفاتها.',
-          helpEn: 'Add a new card to this section, or delete, duplicate, reorder and hide custom cards. Built-in cards are hidden from the section card list; their definitions are not deleted.' });
+          helpAr: 'أضف مؤشر KPI بمستهدف SLA أو رسم بياني مخصص (لتعديل صفوف الرسوم والجداول افتح المحرر التفصيلي في «1. الهيكلة والعرض»).',
+          helpEn: 'Add KPI cards with SLA targets or custom charts (open "1. Structure & Display" to edit chart/table rows with live preview).' });
     }
     function qeSectionCardsCollection(sectionId) {
       if (sectionId === 'sec-overview') {
@@ -13502,6 +14857,13 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
     applyStaticI18n();
     applyAdminBrandingAndSections();
     populateFilterSelects();
+    applyDefaultFiltersConfig(true);
+    if (ADMIN_CONFIG.branding?.filterBarDefaultOpen === false) {
+      filtersCollapsedMobile = true;
+      const fgInit = document.getElementById('filtersGrid');
+      if (fgInit) fgInit.classList.add('hidden');
+      syncFilterToggleBtnLabel();
+    }
     applyFilters();
     renderIntegrationsPage();
     renderAdminDataStatus();
