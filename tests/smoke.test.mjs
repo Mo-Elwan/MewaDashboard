@@ -633,9 +633,11 @@ check('config v5 accepts announcement, defaultFilters, filterPresets, and custom
 });
 
 check('Data Health Check inspector wiring is present', () => {
-  for (const token of ['runDataHealthCheck', 'buildDataHealthCheckHtml', 'adminHealthFix', 'exportDataHealthCsv', 'adminDataHealthPanel', "selectedDataHubNode === 'health'"]) {
+  for (const token of ['runDataHealthCheck', 'buildDataHealthCheckHtml', 'adminHealthFix', 'exportDataHealthCsv', 'adminDataHealthPanel', "selectedDataHubNode === 'health'", 'checkShareList(CHANNELS_LIST,', 'selectedServiceId = f.svcId']) {
     assert.ok(html.includes(token), 'missing health check token ' + token);
   }
+  assert.ok(!html.includes('checkShareList(CHANNELS,'), 'CHANNELS typo must not exist');
+  assert.ok(!html.includes('selectedServiceProfileId'), 'selectedServiceProfileId typo must not exist');
 });
 
 check('Custom KPI SLA evaluator scores higher/lower targets into green, amber, and red', () => {

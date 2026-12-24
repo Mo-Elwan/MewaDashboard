@@ -8490,7 +8490,7 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
       };
       checkShareList(BEN_CATEGORIES, 'فئات المستفيدين', 'Beneficiary Categories', 'ds:ben_categories_waqar', 'pct', true);
       checkShareList(RESIDENCY_ITEMS, 'نوع الإقامة', 'Residency Types', 'ds:residency_gender_age', 'pct', true);
-      checkShareList(CHANNELS, 'قنوات تقديم الخدمة', 'Delivery Channels', 'ds:channels', 'pct', true);
+      checkShareList(CHANNELS_LIST, 'قنوات تقديم الخدمة', 'Delivery Channels', 'ds:channels', 'pct', true);
       checkShareList(DELEGATION_STATUSES, 'حالات التفويض', 'Delegation Statuses', 'ds:delegation_status', 'pct', true);
       checkShareList(DELEGATION_TYPES, 'أنواع التفويض', 'Delegation Types', 'ds:delegation_type', 'pct', true);
       checkShareList(LICENSE_TYPES, 'أنواع التراخيص', 'License Types', 'ds:license_type', 'pct', true);
@@ -8701,7 +8701,7 @@ footer .qe-context-edit{position:absolute;top:4px;inset-inline-end:4px;inset-inl
       }
       if (f.tab === 'data') {
         selectedDataHubNode = f.node || 'services';
-        if (f.svcId) selectedServiceProfileId = f.svcId;
+        if (f.svcId) selectedServiceId = f.svcId;
         switchAdminTab('data');
       } else if (f.tab === 'structure') {
         if (f.secId) selectedCmsSecId = f.secId;
