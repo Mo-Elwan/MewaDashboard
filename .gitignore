@@ -1,0 +1,23 @@
+# Local tooling / dependencies
+node_modules/
+.next/
+dist/
+coverage/
+
+# Environment & secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Exported admin configs may contain sensitive settings — keep out of git
+naama_dxp_admin_config_*.json
+naama_dxp_dashboard_published_*.html
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
